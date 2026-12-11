@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { brainSignals, getBrain } from "@/lib/brain/server";
 import { SIGNAL_TONE, type Component } from "@/lib/brain/signal";
+import { CanslimPanel } from "./CanslimPanel";
 
 const line = (label: string, c: Component | null) => (
   <div className="flex items-baseline gap-2 text-[12.5px]">
@@ -41,11 +42,12 @@ export async function BrainCard({ symbol }: { symbol: string }) {
               ))}
             </ul>
           )}
+          {s.canslim && <CanslimPanel rating={s.canslim} close={s.row.close} invalidation={s.row.glance_hold} gate={s.gate} />}
         </>
       ) : (
         <p className="text-[12.5px] leading-snug text-fg-3">None of your theses touch {symbol.toUpperCase()} yet. Share research about it with Viridia in chat and it will be filed here.</p>
       )}
-      <p className="text-[11px] text-fg-3">Equal thirds of your theses, value and technicals. Research signal, not advice.</p>
+      <p className="text-[11px] text-fg-3">Equal thirds of your theses, value and technicals; CAN SLIM is shown beside it and gates growth-name Buys on market direction. Research signal, not advice.</p>
     </section>
   );
 }

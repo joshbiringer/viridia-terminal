@@ -23,8 +23,8 @@ export async function GET(req: Request) {
   const { data: inputs, error } = await db().rpc("brain_daily_inputs_for", { p_key: key, p_date: date });
   if (error || !inputs) return NextResponse.json({ error: "invalid key" }, { status: 401 });
   const { theses, screens, previous } = inputs as { theses: Thesis[]; screens: Screen[]; previous: DailyList | null };
-  const { signals, valueLive } = await brainSignals(theses, [], screens, { sectorPicks: true });
-  const list = buildDailyList(signals, { date, valueLive, previous });
+  const { signals, valueLive, market } = await brainSignals(theses, [], screens, { sectorPicks: true });
+  const list = buildDailyList(signals, { date, valueLive, previous, market });
   const email = formatDailyEmail(list, SITE);
   const save = await db().rpc("brain_daily_save", { p_key: key, p_date: date, p_payload: list, p_email: email });
   if (save.error) return NextResponse.json({ error: save.error.message }, { status: 500 });

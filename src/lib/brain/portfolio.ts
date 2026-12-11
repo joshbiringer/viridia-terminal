@@ -5,6 +5,7 @@
  */
 import { thesisWeight, type BrainSignal, type MarketRow, type Thesis } from "./signal";
 import { METRICS, type CompanyFigures } from "./screens";
+import { stopLevel, type MarketDirection } from "./canslim";
 
 export const RULES = {
   maxStocks: 20, maxEtfs: 10,
@@ -26,6 +27,12 @@ export interface Pick {
   invalidation: number | null;
   thesis: number | null; value: number | null; technical: number | null;
   why: string[]; conflict: boolean;
+  /** CAN SLIM letters passed out of those checked (stocks only), e.g. "4 of 6". */
+  canslim?: string | null;
+  /** Stop for a buy at today's price: the tighter of O'Neil's 8% and the Elliott invalidation. */
+  stop?: number | null; stopRule?: "canslim" | "elliott" | null;
+  /** Set when the CAN SLIM market gate held a Buy back to Accumulate. */
+  gate?: string | null;
 }
 export interface Change { symbol: string; sleeve: Sleeve; kind: "new" | "add" | "trim" | "drop"; from: number; to: number }
 export interface DailyList {
@@ -34,6 +41,8 @@ export interface DailyList {
   buyToday: Change[]; changes: Change[];
   avoid: { symbol: string; label: BrainSignal["label"]; score: number; why: string }[];
   universe: number;
+  /** CAN SLIM market direction (M) on the day. */
+  market?: { state: MarketDirection["state"]; detail: string } | null;
 }
 
 type Sig = BrainSignal & { row: MarketRow };
@@ -128,14 +137,21 @@ export function size(picks: { symbol: string; score: number; sector: string | nu
 
 const round = (x: number) => Math.round(x * 1000) / 1000;
 
+const round2 = (x: number) => Math.round(x * 100) / 100;
+
 function toPick(s: Sig, weight: number): Pick {
+  const inv = s.row.glance_hold ?? null;
+  const stop = stopLevel(s.row.close, inv);
   const why = [...(s.thesis?.reasons.slice(0, 2) ?? []), ...(s.value?.reasons.slice(0, 2) ?? []), ...(s.technical?.reasons.slice(0, 1) ?? [])];
   return {
     symbol: s.symbol, name: s.row.name, sleeve: isEtf(s) ? "etf" : "stock", sector: s.row.sector,
     label: s.label, score: round(s.score), weight: round(weight), close: s.row.close,
-    invalidation: s.row.glance_hold ?? null,
+    invalidation: inv,
     thesis: s.thesis ? round(s.thesis.score) : null, value: s.value ? round(s.value.score) : null, technical: s.technical ? round(s.technical.score) : null,
     why, conflict: s.conflict,
+    canslim: s.canslim?.rating ?? null,
+    stop: stop ? round2(stop.level) : null, stopRule: stop?.rule ?? null,
+    gate: s.gate ?? null,
   };
 }
 
@@ -154,7 +170,7 @@ export function diff(prev: Pick[], next: Pick[]): Change[] {
   return out;
 }
 
-export function buildDailyList(signals: Sig[], opts: { date: string; valueLive: boolean; previous?: DailyList | null; now?: Date }): DailyList {
+export function buildDailyList(signals: Sig[], opts: { date: string; valueLive: boolean; previous?: DailyList | null; now?: Date; market?: MarketDirection | null }): DailyList {
   const pool = signals.filter((s) => eligible(s, opts.valueLive)).sort((a, b) => b.score - a.score);
   const stocks = pool.filter((s) => !isEtf(s)).slice(0, RULES.maxStocks);
   const etfs = pool.filter(isEtf).slice(0, RULES.maxEtfs);
@@ -174,6 +190,7 @@ export function buildDailyList(signals: Sig[], opts: { date: string; valueLive: 
     stocks: sp, etfs: ep, cash: round(Math.max(0, 1 - invested)),
     buyToday: changes.filter((c) => c.kind === "new" || c.kind === "add"),
     changes, avoid, universe: signals.length,
+    market: opts.market ? { state: opts.market.state, detail: opts.market.detail } : null,
   };
 }
 
@@ -186,6 +203,7 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
   L.push(`Viridia daily buy list — ${d.date}`);
   L.push(`Research list from your Brain for you to review. Nothing has been bought.`);
   if (!d.valueLive) L.push(`Note: SEC fundamentals are still loading, so stock picks rest on your theses and technicals only.`);
+  if (d.market) L.push(`Market (CAN SLIM M): ${d.market.state}${d.market.state === "Confirmed uptrend" ? "" : " — no new Buys on growth names today"}. ${d.market.detail}`);
   L.push("");
   L.push(`TO REVIEW BUYING TODAY (${d.buyToday.length})`);
   if (!d.buyToday.length) L.push("  No new names or adds today. The model is unchanged.");
@@ -193,6 +211,8 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
   for (const c of d.buyToday) {
     const p = all.get(c.symbol)!;
     L.push(`  ${c.kind === "new" ? "NEW" : "ADD"} ${p.symbol} (${p.sleeve === "etf" ? "ETF" : "stock"}) — target ${pc(c.to)}${c.kind === "add" ? ` from ${pc(c.from)}` : ""}, ${p.label}, last ${px(p.close)}${p.invalidation ? `, Elliott invalidation ${px(p.invalidation)}` : ""}`);
+    if (p.stop) L.push(`      Stop ${px(p.stop)} (${p.stopRule === "elliott" ? "Elliott invalidation, tighter than 8%" : "8% below today's price"})${p.canslim ? `; CAN SLIM ${p.canslim}` : ""}`);
+    if (p.gate) L.push(`      ${p.gate}`);
     if (p.why[0]) L.push(`      ${p.why.slice(0, 2).join("; ")}`);
   }
   const exits = d.changes.filter((c) => c.kind === "drop" || c.kind === "trim");
@@ -204,7 +224,7 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
   const table = (title: string, rows: Pick[]) => {
     L.push("");
     L.push(`${title} (${rows.length})`);
-    for (const p of rows) L.push(`  ${p.symbol.padEnd(6)} ${pc(p.weight).padStart(6)}  ${p.label.padEnd(10)} score ${p.score >= 0 ? "+" : ""}${p.score.toFixed(2)}  ${p.sector ?? ""}${p.conflict ? "  (your theses disagree)" : ""}`);
+    for (const p of rows) L.push(`  ${p.symbol.padEnd(6)} ${pc(p.weight).padStart(6)}  ${p.label.padEnd(10)} score ${p.score >= 0 ? "+" : ""}${p.score.toFixed(2)}  ${p.sector ?? ""}${p.canslim ? `  CAN SLIM ${p.canslim}` : ""}${p.stop ? `  stop ${px(p.stop)}` : ""}${p.conflict ? "  (your theses disagree)" : ""}`);
   };
   table("MODEL PORTFOLIO — STOCKS", d.stocks);
   table("MODEL PORTFOLIO — ETFs", d.etfs);
@@ -215,7 +235,7 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
     for (const a of d.avoid) L.push(`  ${a.symbol.padEnd(6)} ${a.label.padEnd(7)} ${a.why}`);
   }
   L.push("");
-  L.push(`Rules: equal thirds of your theses, value and technicals; stocks need your theses not against them and support from a thesis or fundamentals; max 5% per stock, 10% per ETF, 25% per sector; leveraged and inverse products excluded. ${d.universe} securities scored.`);
+  L.push(`Rules: equal thirds of your theses, value and technicals; stocks need your theses not against them and support from a thesis or fundamentals; max 5% per stock, 10% per ETF, 25% per sector; leveraged and inverse products excluded; CAN SLIM market gate holds growth-name Buys at Accumulate unless the market is in a confirmed uptrend; stops are the tighter of 8% and the Elliott invalidation. ${d.universe} securities scored.`);
   L.push(`Full list with reasons: ${siteUrl}/brain/portfolio`);
   L.push(`Research output, not investment advice.`);
   return L.join("\n");

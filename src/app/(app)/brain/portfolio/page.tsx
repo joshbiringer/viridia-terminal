@@ -28,9 +28,9 @@ function Holdings({ title, rows }: { title: string; rows: Pick[] }) {
       </header>
       {rows.length === 0 ? <p className="px-4 py-4 text-[13px] text-fg-3">None qualify today.</p> : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-[13px]">
+          <table className="w-full min-w-[880px] text-[13px]">
             <thead className="text-left text-[11.5px] text-fg-3">
-              <tr><th className="px-4 py-2 font-medium">Name</th><th className="px-2 py-2 text-right font-medium">Target</th><th className="px-2 py-2 font-medium">Signal</th><th className="px-2 py-2 text-right font-medium">Theses</th><th className="px-2 py-2 text-right font-medium">Value</th><th className="px-2 py-2 text-right font-medium">Technicals</th><th className="px-2 py-2 text-right font-medium">Last</th><th className="px-4 py-2 text-right font-medium">Invalidation</th></tr>
+              <tr><th className="px-4 py-2 font-medium">Name</th><th className="px-2 py-2 text-right font-medium">Target</th><th className="px-2 py-2 font-medium">Signal</th><th className="px-2 py-2 text-right font-medium">Theses</th><th className="px-2 py-2 text-right font-medium">Value</th><th className="px-2 py-2 text-right font-medium">Technicals</th><th className="px-2 py-2 text-right font-medium">CAN SLIM</th><th className="px-2 py-2 text-right font-medium">Last</th><th className="px-2 py-2 text-right font-medium">Invalidation</th><th className="px-4 py-2 text-right font-medium">Stop</th></tr>
             </thead>
             <tbody>
               {rows.map((p) => (
@@ -38,14 +38,17 @@ function Holdings({ title, rows }: { title: string; rows: Pick[] }) {
                   <td className="px-4 py-2.5">
                     <span className="flex items-baseline gap-2"><TickerButton symbol={p.symbol} className="tk hover:text-brand" /><span className="truncate text-[12.5px] text-fg-2">{p.name}</span>{p.conflict && <span className="text-[11px] font-medium" style={{ color: "var(--warn)" }}>conflict</span>}</span>
                     <span className="mt-0.5 block text-[12px] leading-snug text-fg-3">{p.why.slice(0, 3).join(" · ")}</span>
+                    {p.gate && <span className="mt-0.5 block text-[12px] leading-snug" style={{ color: "var(--warn)" }}>{p.gate}</span>}
                   </td>
                   <td className="num px-2 py-2.5 text-right font-medium">{pc(p.weight)}</td>
                   <td className="px-2 py-2.5 font-[650]" style={{ color: SIGNAL_TONE[p.label] }}>{p.label} <span className="num font-normal text-fg-3">{sc(p.score)}</span></td>
                   <td className={`num px-2 py-2.5 text-right ${tone(p.thesis)}`}>{sc(p.thesis)}</td>
                   <td className={`num px-2 py-2.5 text-right ${tone(p.value)}`}>{sc(p.value)}</td>
                   <td className={`num px-2 py-2.5 text-right ${tone(p.technical)}`}>{sc(p.technical)}</td>
+                  <td className="num px-2 py-2.5 text-right text-fg-2">{p.canslim ? p.canslim.replace(" of ", "/") : "—"}</td>
                   <td className="num px-2 py-2.5 text-right">{p.close != null ? fmtPrice(p.close) : "—"}</td>
-                  <td className="num px-4 py-2.5 text-right text-fg-2">{p.invalidation != null ? fmtPrice(p.invalidation) : "—"}</td>
+                  <td className="num px-2 py-2.5 text-right text-fg-2">{p.invalidation != null ? fmtPrice(p.invalidation) : "—"}</td>
+                  <td className="num px-4 py-2.5 text-right" title={p.stopRule === "elliott" ? "Elliott invalidation, tighter than 8%" : p.stopRule === "canslim" ? "8% below today's price" : undefined}>{p.stop != null ? fmtPrice(p.stop) : "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -76,6 +79,7 @@ export default async function BrainPortfolioPage() {
         <section className="card p-5 text-[13.5px] text-fg-2">The first list is built at 6:30 AM ET on the next weekday and emailed at 8:30 AM.</section>
       ) : (
         <div className="flex flex-col gap-5">
+          {d.market && <p className="text-[13px] text-fg-2"><span className="font-medium text-fg-3">Market (CAN SLIM M):</span> <span className="font-[650]" style={{ color: d.market.state === "Confirmed uptrend" ? "var(--pos)" : d.market.state === "Market in correction" ? "var(--neg)" : "var(--warn)" }}>{d.market.state}</span>{d.market.state !== "Confirmed uptrend" && " · no new Buys on growth names"}<span className="block text-[12px] text-fg-3">{d.market.detail}</span></p>}
           <p className="text-[13px] text-fg-2">{fmtDay(d.date)} · {d.universe} securities scored · {d.stocks.length} stocks, {d.etfs.length} ETFs, {pc(d.cash)} cash{!d.valueLive && " · SEC fundamentals still loading, so stock picks rest on theses and technicals"}</p>
 
           <section className="card p-4" aria-label="Changes today">
@@ -104,7 +108,7 @@ export default async function BrainPortfolioPage() {
           )}
 
           <p className="text-[12px] leading-relaxed text-fg-3">
-            Rules: equal thirds of your theses, value and technicals. Buy or Accumulate signals only. A stock needs your theses not against it and support from a thesis or its fundamentals; an ETF needs a supportive thesis. Sized by signal strength, at most {pc(RULES.maxStockWeight)} per stock, {pc(RULES.maxEtfWeight)} per ETF and {pc(RULES.maxSectorWeight)} per sector, with {pc(RULES.stockSleeve)} in stocks when both have names. Leveraged and inverse products are left out. Research output, not investment advice.
+            Rules: equal thirds of your theses, value and technicals. Buy or Accumulate signals only. A stock needs your theses not against it and support from a thesis or its fundamentals; an ETF needs a supportive thesis. Sized by signal strength, at most {pc(RULES.maxStockWeight)} per stock, {pc(RULES.maxEtfWeight)} per ETF and {pc(RULES.maxSectorWeight)} per sector, with {pc(RULES.stockSleeve)} in stocks when both have names. Leveraged and inverse products are left out. CAN SLIM: Buys on growth names are held at Accumulate unless the market is in a confirmed uptrend, and the stop is the tighter of 8% below today&apos;s price and the Elliott invalidation. Research output, not investment advice.
           </p>
         </div>
       )}

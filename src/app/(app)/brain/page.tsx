@@ -9,6 +9,8 @@ import { SIGNAL_TONE, thesisWeight, type BrainSignal, type Component, type Thesi
 import { fmtPrice } from "@/lib/market-data/bars";
 import { fmtCriterion } from "@/lib/brain/screens";
 import type { ScreenRun } from "@/lib/brain/server";
+import type { MarketDirection } from "@/lib/brain/canslim";
+import { CanslimPanel } from "@/components/brain/CanslimPanel";
 
 export const metadata: Metadata = { title: "Brain" };
 export const dynamic = "force-dynamic";
@@ -34,11 +36,11 @@ function Meter({ v }: { v: number }) {
   );
 }
 
-function SignalRow({ s }: { s: BrainSignal & { row: { name: string | null; close: number | null; last_ts: string | null } } }) {
+function SignalRow({ s }: { s: BrainSignal & { row: { name: string | null; close: number | null; last_ts: string | null; glance_hold: number | null } } }) {
   const parts: [string, Component | null][] = [["Your theses", s.thesis], ["Value", s.value], ["Technicals", s.technical]];
   return (
     <details className="group border-b border-line last:border-b-0">
-      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_88px] items-center gap-x-3 gap-y-1 px-4 py-2.5 transition-colors hover:bg-hover md:grid-cols-[minmax(0,1.6fr)_96px_minmax(0,1fr)_64px_64px_64px_20px] [&::-webkit-details-marker]:hidden">
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_88px] items-center gap-x-3 gap-y-1 px-4 py-2.5 transition-colors hover:bg-hover md:grid-cols-[minmax(0,1.6fr)_96px_minmax(0,1fr)_64px_64px_64px_64px_20px] [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           <span className="flex items-baseline gap-2">
             <TickerButton symbol={s.symbol} className="tk text-[13.5px] hover:text-brand" />
@@ -52,6 +54,7 @@ function SignalRow({ s }: { s: BrainSignal & { row: { name: string | null; close
         <span className="hidden text-center text-[12.5px] md:block"><Score c={s.thesis} label="Thesis" /></span>
         <span className="hidden text-center text-[12.5px] md:block"><Score c={s.value} label="Value" /></span>
         <span className="hidden text-center text-[12.5px] md:block"><Score c={s.technical} label="Technical" /></span>
+        <span className="num hidden text-center text-[12.5px] text-fg-2 md:block" title={s.canslim ? s.canslim.letters.map((l) => `${l.letter} ${l.ok === true ? "pass" : l.ok === false ? "fail" : "not checked"}`).join("\n") : "CAN SLIM is for stocks"}>{s.canslim ? s.canslim.rating.replace(" of ", "/") : "—"}</span>
         <Icon name="chevronRight" className="hidden h-[13px] w-[13px] text-fg-3 transition-transform group-open:rotate-90 md:block" />
       </summary>
       <div className="grid gap-3 bg-panel-2 px-4 py-3 md:grid-cols-3">
@@ -67,6 +70,8 @@ function SignalRow({ s }: { s: BrainSignal & { row: { name: string | null; close
             )}
           </div>
         ))}
+        {s.canslim && <div className="md:col-span-3"><CanslimPanel rating={s.canslim} close={s.row.close} invalidation={s.row.glance_hold} gate={s.gate} /></div>}
+        {s.gate && !s.canslim && <p className="text-[12px] md:col-span-3" style={{ color: "var(--warn)" }}>{s.gate}</p>}
         <p className="text-[12px] text-fg-3 md:col-span-3">
           <Link href={`/terminal/${s.symbol}`} className="text-brand hover:underline">Open {s.symbol} research</Link> · equal thirds over {s.components} of 3 inputs{s.components < 2 ? "; one input alone can't make a Buy or Sell" : ""}.
         </p>
@@ -115,7 +120,7 @@ export default async function BrainPage() {
   if (!brain.signedIn) redirect("/signin?next=/brain");
   const live = brain.theses.filter((t) => t.status === "active" || t.status === "watching");
   const past = brain.theses.filter((t) => t.status === "retired" || t.status === "invalidated");
-  const { signals, valueLive, runs } = await brainSignals(live, [], brain.screens).catch(() => ({ signals: [], valueLive: false, runs: [] as ScreenRun[] }));
+  const { signals, valueLive, runs, market } = await brainSignals(live, [], brain.screens).catch(() => ({ signals: [], valueLive: false, runs: [] as ScreenRun[], market: null as MarketDirection | null }));
   const conflicts = signals.filter((s) => s.conflict).length;
   const stats: [string, number][] = [["Active theses", live.filter((t) => t.status === "active").length], ["Screens", brain.screens.filter((x) => x.active).length], ["Sources", brain.sources.length], ["Securities signalled", signals.length], ["Conflicts", conflicts]];
   const bySym = new Map(signals.map((x) => [x.symbol, x]));
@@ -143,10 +148,18 @@ export default async function BrainPage() {
           <h2 id="sig-t" className="card-t">Signals</h2>
           <span className="text-[12px] text-fg-3">Equal thirds: your theses, value, technicals · strongest first · open a row for the reasons</span>
         </header>
+        {market && (
+          <p className="border-b border-line px-4 py-2 text-[12.5px] leading-snug">
+            <span className="font-medium text-fg-3">Market (CAN SLIM M)</span>{" "}
+            <span className="font-[650]" style={{ color: market.ok ? "var(--pos)" : market.state === "Market in correction" ? "var(--neg)" : "var(--warn)" }}>{market.state}</span>
+            {!market.ok && <span className="text-fg-2"> · Buys on growth names are held at Accumulate</span>}
+            <span className="block text-[11.5px] text-fg-3">{market.detail}</span>
+          </p>
+        )}
         {signals.length ? (
           <>
             <div className="hidden grid-cols-[minmax(0,1.6fr)_96px_minmax(0,1fr)_64px_64px_64px_20px] gap-x-3 border-b border-line bg-panel-2 px-4 py-1.5 text-[11.5px] text-fg-3 md:grid">
-              <span>Security</span><span>Signal</span><span>Score (−1 to +1)</span><span className="text-center">Theses</span><span className="text-center">Value</span><span className="text-center">Technical</span><span />
+              <span>Security</span><span>Signal</span><span>Score (−1 to +1)</span><span className="text-center">Theses</span><span className="text-center">Value</span><span className="text-center">Technical</span><span className="text-center">CAN SLIM</span><span />
             </div>
             {signals.map((s) => <SignalRow key={s.symbol} s={s} />)}
           </>
@@ -156,7 +169,7 @@ export default async function BrainPage() {
           </p>
         )}
         <p className="border-t border-line px-4 py-2.5 text-[11.5px] leading-relaxed text-fg-3">
-          {valueLive ? "Value compares earnings, sales and cash flow with sector peers from SEC filings." : "The value third is off until company fundamentals from SEC filings are loaded; until then signals use your theses and technicals."} Prices are end-of-day closes. Research signals, not investment advice.
+          {valueLive ? "Value compares earnings, sales and cash flow with sector peers from SEC filings." : "The value third is off until company fundamentals from SEC filings are loaded; until then signals use your theses and technicals."} CAN SLIM shows letters passed out of those checkable (institutional sponsorship isn&apos;t in the data yet); it doesn&apos;t change the score, but the market gate holds growth-name Buys at Accumulate outside a confirmed uptrend. Prices are end-of-day closes. Research signals, not investment advice.
         </p>
       </section>
 

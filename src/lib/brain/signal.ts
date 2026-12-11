@@ -5,6 +5,8 @@
  * built on fewer than two components can't reach Buy or Sell. Research output, not advice.
  */
 
+import type { CanslimRating } from "./canslim";
+
 export type Stance = "bullish" | "bearish" | "neutral";
 export type Horizon = "weeks" | "months" | "year" | "multi-year";
 export type ThesisStatus = "active" | "watching" | "retired" | "invalidated";
@@ -42,6 +44,10 @@ export interface BrainSignal {
   thesis: Component | null; value: Component | null; technical: Component | null;
   theses: { id: string; title: string; stance: Stance; contribution: number }[];
   conflict: boolean;
+  /** CAN SLIM rating for stocks (growth lens); not part of the equal-thirds score. */
+  canslim?: CanslimRating | null;
+  /** Set when the CAN SLIM market gate held a Buy back to Accumulate. */
+  gate?: string | null;
 }
 
 /** Sector to its SPDR sector ETF, so a sector thesis reaches the ETF even before company sectors are loaded. */

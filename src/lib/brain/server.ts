@@ -8,6 +8,7 @@ import { unstable_cache } from "next/cache";
 import { brainSignal, thesisUniverse, type BrainSignal, type MarketRow, type Thesis, type ValueInputs } from "./signal";
 import { evaluate, runScreens, type CompanyFigures, type Screen } from "./screens";
 import { sectorCandidates } from "./portfolio";
+import { canslimRating, marketDirection, marketGate, type Bar, type CanslimInputs, type MarketDirection } from "./canslim";
 
 export interface BrainSource { id: string; kind: string; title: string; publisher: string | null; author: string | null; published_on: string | null; summary: string | null; created_at: string }
 export interface Brain { signedIn: boolean; theses: Thesis[]; sources: BrainSource[]; screens: Screen[] }
@@ -74,6 +75,29 @@ const screenUniverse = unstable_cache(async (): Promise<CompanyFigures[]> => {
   return out;
 }, ["fundamentals-universe-v2"], { revalidate: 21_600 });
 
+/** CAN SLIM inputs (mv_canslim, refreshed twice a day) for a list of stocks. */
+export async function canslimInputs(symbols: string[]): Promise<Map<string, CanslimInputs>> {
+  const out = new Map<string, CanslimInputs>();
+  if (!symbols.length) return out;
+  const chunks = Array.from({ length: Math.ceil(symbols.length / 200) }, (_, i) => symbols.slice(i * 200, i * 200 + 200));
+  const lists = await Promise.all(chunks.map(async (c) => {
+    const { data, error } = await withTimeout(db().rpc("canslim_for", { p_symbols: c }), 8_000, "canslim");
+    if (error) throw new Error(error.message);
+    return (data ?? []) as CanslimInputs[];
+  }));
+  for (const r of lists.flat()) out.set(r.symbol, r);
+  return out;
+}
+
+/** The CAN SLIM market read (M) from SPY, QQQ and DIA daily bars; the same for everyone, cached 30 minutes. */
+export const getMarketDirection = unstable_cache(async (): Promise<MarketDirection | null> => {
+  const { data, error } = await db().rpc("canslim_market");
+  if (error) throw new Error(error.message);
+  const by: Record<string, Bar[]> = {};
+  for (const r of (data ?? []) as (Bar & { symbol: string })[]) (by[r.symbol] ??= []).push({ ts: r.ts, high: r.high, low: r.low, close: r.close, volume: r.volume });
+  return marketDirection(by);
+}, ["canslim-market-v1"], { revalidate: 1_800 });
+
 export interface ScreenRun { screen: Screen; passing: string[]; checkable: number }
 
 /** Run the reader's screens: who passes each, and how many companies had every figure to check. */
@@ -91,18 +115,29 @@ export async function runBrainScreens(screens: Screen[]): Promise<{ runs: Screen
  * Signals for every security the theses touch, every company passing one of the reader's screens
  * (largest first, up to 25 per screen) and any extra symbols asked for.
  */
-export async function brainSignals(theses: Thesis[], extra: string[] = [], screens: Screen[] = [], opts: { screenPasses?: boolean; sectorPicks?: boolean } = {}): Promise<{ signals: (BrainSignal & { row: MarketRow })[]; valueLive: boolean; runs: ScreenRun[] }> {
+export async function brainSignals(theses: Thesis[], extra: string[] = [], screens: Screen[] = [], opts: { screenPasses?: boolean; sectorPicks?: boolean } = {}): Promise<{ signals: (BrainSignal & { row: MarketRow })[]; valueLive: boolean; runs: ScreenRun[]; market: MarketDirection | null }> {
   const { runs, universe: figs } = screens.length || opts.sectorPicks ? await runBrainScreens(screens) : { runs: [] as ScreenRun[], universe: new Map<string, CompanyFigures>() };
   const picks = opts.sectorPicks ? sectorCandidates(theses, [...figs.values()]) : [];
   const universe = [...new Set([...thesisUniverse(theses), ...(opts.screenPasses === false ? [] : runs.flatMap((r) => r.passing.slice(0, 25))), ...picks, ...extra.map((s) => s.toUpperCase())])];
-  const [rows, values] = await Promise.all([marketRows(universe).catch(() => []), valueInputs(universe)]);
+  const [rows, values, market] = await Promise.all([
+    marketRows(universe).catch(() => []), valueInputs(universe),
+    withTimeout(getMarketDirection(), 8_000, "market direction").catch(() => null),
+  ]);
+  const stocks = rows.filter((r) => r.asset_subtype !== "etf").map((r) => r.symbol);
+  const cs = await canslimInputs(stocks).catch(() => new Map<string, CanslimInputs>());
   const active = screens.filter((s) => s.active);
   const signals = rows.map((row) => {
     const f = figs.get(row.symbol);
     const sc = f ? active.map((s) => { const r = evaluate(s, f); return { name: s.name, philosophy: s.philosophy, passed: r.passed, met: r.met, total: r.total }; }) : [];
     const v = values.get(row.symbol) ?? (sc.length ? {} : null);
-    return { ...brainSignal(row, theses, v ? { ...v, screens: sc } : null), row };
+    const sig = brainSignal(row, theses, v ? { ...v, screens: sc } : null);
+    const ci = row.asset_subtype === "etf" ? undefined : cs.get(row.symbol);
+    const canslim = ci ? canslimRating(ci, market) : null;
+    // A growth name: passes C and A, or the reader's growth screen
+    const growthName = !!canslim?.growthName || sc.some((x) => x.philosophy === "growth" && x.passed);
+    const gate = marketGate(sig.label, growthName, market);
+    return { ...sig, label: gate ? ("Accumulate" as const) : sig.label, canslim, gate, row };
   });
   signals.sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
-  return { signals, valueLive: FUNDAMENTALS_LIVE, runs };
+  return { signals, valueLive: FUNDAMENTALS_LIVE, runs, market };
 }
