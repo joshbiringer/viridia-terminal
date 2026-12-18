@@ -30,9 +30,19 @@ describe("eligibility", () => {
   });
   it("needs the theses not against a stock and fundamentals not negative once live", () => {
     expect(eligible(sig({ thesis: comp(-0.2) }), true)).toBe(false);
-    expect(eligible(sig({ value: comp(-0.3) }), true)).toBe(false);
+    expect(eligible(sig({ value: comp(-0.3), technical: comp(0.1) }), true)).toBe(false);
     expect(eligible(sig({ thesis: null, value: comp(0.5) }), true)).toBe(true);
     expect(eligible(sig({ thesis: null, value: comp(0.1) }), true)).toBe(false);
+  });
+  it("lets a richly valued stock in on a growth case", () => {
+    // strong technicals plus a strong thesis
+    expect(eligible(sig({ value: comp(-0.3), thesis: comp(0.4), technical: comp(0.5) }), true)).toBe(true);
+    // strong technicals plus a growth-name pass, thesis neutral
+    expect(eligible(sig({ value: comp(-0.3), thesis: null, technical: comp(0.5), growthName: true }), true)).toBe(true);
+    // strong technicals alone are not enough
+    expect(eligible(sig({ value: comp(-0.3), thesis: comp(0.1), technical: comp(0.5) }), true)).toBe(false);
+    // a thesis against it still blocks
+    expect(eligible(sig({ value: comp(-0.3), thesis: comp(-0.1), technical: comp(0.6), growthName: true }), true)).toBe(false);
   });
   it("requires a supportive thesis for ETFs and skips leveraged or inverse products", () => {
     expect(eligible(sig({ symbol: "XLE", row: { asset_subtype: "etf", name: "Energy Select Sector SPDR" } }), true)).toBe(true);
@@ -70,6 +80,17 @@ describe("sector candidates", () => {
       { symbol: "TECH", sector: "Information Technology", market_cap: 50e9, net_income: 6e9 },
     ];
     expect(sectorCandidates(t, figs, NOW)).toEqual(["CHEAP", "DEAR"]);
+  });
+  it("adds the fastest-growing profitable names beside the cheapest", () => {
+    const figs = Array.from({ length: 7 }, (_, i) => ({ symbol: `V${i}`, sector: "Energy", market_cap: 50e9, net_income: (7 - i) * 1e9, equity: 30e9 }));
+    figs.push(
+      { symbol: "FAST", sector: "Energy", market_cap: 200e9, net_income: 1e9, equity: 10e9, eps: 5, eps_5y_ago: 1, eps_q: 2, eps_q_year_ago: 1, revenue_q: 3e9, revenue_q_year_ago: 2e9 } as never,
+      { symbol: "SHRINK", sector: "Energy", market_cap: 200e9, net_income: 1e9, equity: 10e9, eps: 1, eps_5y_ago: 2 } as never,
+    );
+    const out = sectorCandidates([thesis()], figs, NOW);
+    expect(out.slice(0, 6)).toEqual(["V0", "V1", "V2", "V3", "V4", "V5"]);
+    expect(out).toContain("FAST");
+    expect(out).not.toContain("SHRINK");
   });
 });
 

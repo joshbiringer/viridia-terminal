@@ -136,7 +136,7 @@ export async function brainSignals(theses: Thesis[], extra: string[] = [], scree
     // A growth name: passes C and A, or the reader's growth screen
     const growthName = !!canslim?.growthName || sc.some((x) => x.philosophy === "growth" && x.passed);
     const gate = marketGate(sig.label, growthName, market);
-    return { ...sig, label: gate ? ("Accumulate" as const) : sig.label, canslim, gate, row };
+    return { ...sig, label: gate ? ("Accumulate" as const) : sig.label, canslim, gate, growthName, row };
   });
   signals.sort((a, b) => Math.abs(b.score) - Math.abs(a.score));
   return { signals, valueLive: FUNDAMENTALS_LIVE, runs, market };

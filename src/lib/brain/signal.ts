@@ -48,6 +48,8 @@ export interface BrainSignal {
   canslim?: CanslimRating | null;
   /** Set when the CAN SLIM market gate held a Buy back to Accumulate. */
   gate?: string | null;
+  /** Passes CAN SLIM's C and A or one of the reader's growth screens. */
+  growthName?: boolean;
 }
 
 /** Sector to its SPDR sector ETF, so a sector thesis reaches the ETF even before company sectors are loaded. */

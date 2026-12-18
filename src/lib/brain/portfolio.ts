@@ -14,6 +14,12 @@ export const RULES = {
   stockSleeve: 0.6,
   minDollarVolume: 5e6, minMarketCap: 2e9,
   perSectorCandidates: 6, favouredSectorMin: 0.3,
+  /** Fastest-growing profitable companies added per favoured sector, beside the cheapest. */
+  perSectorGrowth: 3,
+  /** A stock can join on a growth case despite a negative value score: technicals at least this strong... */
+  growthTechnicalMin: 0.3,
+  /** ...plus a thesis at least this strong, or a growth-name pass (CAN SLIM C and A, or a growth screen). */
+  growthThesisMin: 0.3,
 } as const;
 
 /** Leveraged, inverse and volatility products are trading tools, not portfolio holdings. */
@@ -33,6 +39,8 @@ export interface Pick {
   stop?: number | null; stopRule?: "canslim" | "elliott" | null;
   /** Set when the CAN SLIM market gate held a Buy back to Accumulate. */
   gate?: string | null;
+  /** "growth" when the stock joined on a growth case despite a rich valuation. */
+  lens?: "growth" | null;
 }
 export interface Change { symbol: string; sleeve: Sleeve; kind: "new" | "add" | "trim" | "drop"; from: number; to: number }
 export interface DailyList {
@@ -78,19 +86,38 @@ function quickValue(f: CompanyFigures): number | null {
   return s;
 }
 
-/** Companies in the sectors the theses favour, cheapest first, for the signal engine to judge. */
+/** Quick growth rank: five-year EPS growth and the latest quarter's EPS and sales growth; needs positive earnings. */
+function quickGrowth(f: CompanyFigures): number | null {
+  if (!f.eps || f.eps <= 0) return null;
+  const parts = [
+    [METRICS.eps_growth_5y.compute(f), 0.4],
+    [METRICS.eps_growth_qoq.compute(f), 0.5],
+    [METRICS.sales_growth_qoq.compute(f), 0.4],
+  ] as const;
+  let s = 0, n = 0;
+  for (const [g, cap] of parts) if (g != null) { s += Math.max(-1, Math.min(g, cap) / cap); n++; }
+  return n ? s / n : null;
+}
+
+/**
+ * Companies in the sectors the theses favour for the signal engine to judge: the cheapest, plus the
+ * fastest-growing profitable names, so the list isn't value-only.
+ */
 export function sectorCandidates(theses: Thesis[], figs: CompanyFigures[], now = new Date()): string[] {
   const tilt = sectorTilt(theses, now);
   const out: string[] = [];
+  const rank = (pool: CompanyFigures[], by: (f: CompanyFigures) => number | null, n: number, min = -Infinity) => pool
+    .map((f) => ({ f, s: by(f) }))
+    .filter((x): x is { f: CompanyFigures; s: number } => x.s != null && x.s > min)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, n)
+    .map((x) => x.f.symbol);
   for (const [sector, w] of tilt) {
     if (w < RULES.favouredSectorMin) continue;
-    const ranked = figs
-      .filter((f) => f.sector && tc(f.sector) === sector && (f.market_cap ?? 0) >= RULES.minMarketCap)
-      .map((f) => ({ f, s: quickValue(f) }))
-      .filter((x): x is { f: CompanyFigures; s: number } => x.s != null)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, RULES.perSectorCandidates);
-    out.push(...ranked.map((x) => x.f.symbol));
+    const pool = figs.filter((f) => f.sector && tc(f.sector) === sector && (f.market_cap ?? 0) >= RULES.minMarketCap);
+    const cheap = rank(pool, quickValue, RULES.perSectorCandidates);
+    const growth = rank(pool.filter((f) => !cheap.includes(f.symbol)), quickGrowth, RULES.perSectorGrowth, 0);
+    out.push(...cheap, ...growth);
   }
   return out;
 }
@@ -106,8 +133,17 @@ export function eligible(s: Sig, valueLive: boolean): boolean {
   if (isEtf(s)) return (s.thesis?.score ?? 0) > 0;
   // Stocks: the theses must not be against it, and something must argue for it (a thesis or the fundamentals)
   if (s.thesis && s.thesis.score < 0) return false;
-  if (valueLive && s.value && s.value.score < 0) return false;
-  return (s.thesis?.score ?? 0) > 0 || (s.value?.score ?? 0) > 0.2;
+  if (valueLive && s.value && s.value.score < 0 && !growthCase(s)) return false;
+  return (s.thesis?.score ?? 0) > 0 || (s.value?.score ?? 0) > 0.2 || growthCase(s);
+}
+
+/**
+ * A growth case lets a stock in despite a rich valuation: strong technicals plus either a strong thesis
+ * or a growth-name pass (CAN SLIM C and A, or one of the reader's growth screens).
+ */
+export function growthCase(s: Sig): boolean {
+  if ((s.technical?.score ?? 0) < RULES.growthTechnicalMin) return false;
+  return (s.thesis?.score ?? 0) >= RULES.growthThesisMin || !!s.growthName || !!s.canslim?.growthName;
 }
 
 /** Weights proportional to signal score, capped per position and per sector; whatever the caps leave is cash. */
@@ -152,6 +188,7 @@ function toPick(s: Sig, weight: number): Pick {
     canslim: s.canslim?.rating ?? null,
     stop: stop ? round2(stop.level) : null, stopRule: stop?.rule ?? null,
     gate: s.gate ?? null,
+    lens: !isEtf(s) && s.value && s.value.score < 0 ? "growth" : null,
   };
 }
 
@@ -213,6 +250,7 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
     L.push(`  ${c.kind === "new" ? "NEW" : "ADD"} ${p.symbol} (${p.sleeve === "etf" ? "ETF" : "stock"}) — target ${pc(c.to)}${c.kind === "add" ? ` from ${pc(c.from)}` : ""}, ${p.label}, last ${px(p.close)}${p.invalidation ? `, Elliott invalidation ${px(p.invalidation)}` : ""}`);
     if (p.stop) L.push(`      Stop ${px(p.stop)} (${p.stopRule === "elliott" ? "Elliott invalidation, tighter than 8%" : "8% below today's price"})${p.canslim ? `; CAN SLIM ${p.canslim}` : ""}`);
     if (p.gate) L.push(`      ${p.gate}`);
+    if (p.lens === "growth") L.push(`      Growth case: valuation is rich, in on strong technicals plus a strong thesis or growth profile`);
     if (p.why[0]) L.push(`      ${p.why.slice(0, 2).join("; ")}`);
   }
   const exits = d.changes.filter((c) => c.kind === "drop" || c.kind === "trim");
@@ -224,7 +262,7 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
   const table = (title: string, rows: Pick[]) => {
     L.push("");
     L.push(`${title} (${rows.length})`);
-    for (const p of rows) L.push(`  ${p.symbol.padEnd(6)} ${pc(p.weight).padStart(6)}  ${p.label.padEnd(10)} score ${p.score >= 0 ? "+" : ""}${p.score.toFixed(2)}  ${p.sector ?? ""}${p.canslim ? `  CAN SLIM ${p.canslim}` : ""}${p.stop ? `  stop ${px(p.stop)}` : ""}${p.conflict ? "  (your theses disagree)" : ""}`);
+    for (const p of rows) L.push(`  ${p.symbol.padEnd(6)} ${pc(p.weight).padStart(6)}  ${p.label.padEnd(10)} score ${p.score >= 0 ? "+" : ""}${p.score.toFixed(2)}  ${p.sector ?? ""}${p.canslim ? `  CAN SLIM ${p.canslim}` : ""}${p.stop ? `  stop ${px(p.stop)}` : ""}${p.lens === "growth" ? "  (growth case)" : ""}${p.conflict ? "  (your theses disagree)" : ""}`);
   };
   table("MODEL PORTFOLIO — STOCKS", d.stocks);
   table("MODEL PORTFOLIO — ETFs", d.etfs);
@@ -235,7 +273,7 @@ export function formatDailyEmail(d: DailyList, siteUrl: string): string {
     for (const a of d.avoid) L.push(`  ${a.symbol.padEnd(6)} ${a.label.padEnd(7)} ${a.why}`);
   }
   L.push("");
-  L.push(`Rules: equal thirds of your theses, value and technicals; stocks need your theses not against them and support from a thesis or fundamentals; max 5% per stock, 10% per ETF, 25% per sector; leveraged and inverse products excluded; CAN SLIM market gate holds growth-name Buys at Accumulate unless the market is in a confirmed uptrend; stops are the tighter of 8% and the Elliott invalidation. ${d.universe} securities scored.`);
+  L.push(`Rules: equal thirds of your theses, value and technicals; stocks need your theses not against them and support from a thesis or fundamentals; a stock with a negative value score can still join on a growth case (technicals +0.3 or better plus a thesis +0.3 or better, or a CAN SLIM/growth-screen pass); candidates include each favoured sector's cheapest and fastest-growing profitable companies; max 5% per stock, 10% per ETF, 25% per sector; leveraged and inverse products excluded; CAN SLIM market gate holds growth-name Buys at Accumulate unless the market is in a confirmed uptrend; stops are the tighter of 8% and the Elliott invalidation. ${d.universe} securities scored.`);
   L.push(`Full list with reasons: ${siteUrl}/brain/portfolio`);
   L.push(`Research output, not investment advice.`);
   return L.join("\n");
