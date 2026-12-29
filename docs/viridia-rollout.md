@@ -899,3 +899,9 @@ The brief asked the product to show the sophistication the engine already has. O
   - Scenarios A/B/C and redundancy.
   - Speed: 1,500 hourly bars well under 1.5 s.
 - **Not in this release:** alerts and stored signal history, the multi-timeframe synthesis table, 5- and 15-minute data, and scanner columns for confluence.
+
+## Crawler protection (2026-12-29)
+
+- **Why:** the site answered 402 `DEPLOYMENT_DISABLED` during an outage; page visits stopped Nov 24 and resumed Dec 24. Vercel's Hobby quota is the likely cause (the dashboard for the hosting account has the exact limit). Page views look automated: 2,644 security-page views since Dec 24 carried 2,643 different visitor ids.
+- **What:** `src/app/robots.ts` disallows the on-request research pages, and `src/proxy.ts` answers declared crawlers there with 403 before any session or database work. Landing, Learn and Rulebook stay crawlable. The lists are in `src/lib/crawlers.ts`.
+- **Limit:** crawlers that present a normal browser user agent still get through. Those need a firewall rule on Vercel.

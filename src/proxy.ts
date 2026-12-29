@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isCrawler, isCrawlerBlocked } from "@/lib/crawlers";
 
 /**
  * Keeps the Supabase session fresh (rotating the access token into cookies) and protects the
@@ -9,6 +10,12 @@ import { NextResponse, type NextRequest } from "next/server";
 const PROTECTED = ["/account", "/onboarding", "/watchlist"];
 
 export async function proxy(request: NextRequest) {
+  // before any session or database work: crawlers don't get the on-request research pages
+  if (isCrawlerBlocked(request.nextUrl.pathname) && isCrawler(request.headers.get("user-agent"))) {
+    return new NextResponse("Automated crawling of research pages is not allowed. See /robots.txt.", {
+      status: 403, headers: { "Content-Type": "text/plain; charset=utf-8", "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
   let response = NextResponse.next({ request });
   const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
     cookies: {
@@ -41,5 +48,5 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Skip static assets, images and the public JSON APIs (which never use a session).
-  matcher: ["/((?!_next/static|_next/image|icon.svg|api/bars|api/securities|api/backtest|api/sec|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|icon.svg|robots.txt|api/bars|api/securities|api/backtest|api/sec|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };
