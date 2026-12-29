@@ -120,7 +120,7 @@ export const LESSONS: Lesson[] = [
     },
     diagram: {
       path: [[14, 112], [62, 58], [92, 92], [150, 35], [172, 86], [190, 66], [224, 120]],
-      labels: [{ at: 1, text: "A" }, { at: 2, text: "B", below: true }, { at: 3, text: "C" }, { at: 5, text: "kiss goodbye", below: true }],
+      labels: [{ at: 1, text: "A" }, { at: 2, text: "B", below: true }, { at: 3, text: "C" }, { at: 5, text: "retest", below: true }],
       lines: [
         { from: [14, 112], to: [232, 55], tone: "neutral", label: "0\u2013B line" },
         { from: [30, 66], to: [232, 14], tone: "neutral", dashed: true, label: "parallel through A" },
@@ -172,7 +172,7 @@ export const LESSONS: Lesson[] = [
     track: "Elliott Wave",
     source: "ewff-2026-11",
     principle:
-      "Corrections, especially fourth waves, tend to end within the price span of the previous fourth wave of one lesser degree, most often near its end. When a five-wave sequence finishes, the move that follows typically retraces at least into that area, which gives a first target. Wave 2 and wave 4 also tend to alternate in form: if one is a sharp or simple correction, the other is usually sideways or complex.",
+      "A pullback often stops where the market last paused. In wave terms, that is the price range of the fourth wave inside the move being corrected, and the spot where that pause finished is the most common stopping point. Once five waves are done, that range is a sensible first target for the move the other way. Wave 2 and wave 4 also tend to alternate in form: if one is a sharp or simple correction, the other is usually sideways or complex.",
     example:
       "EWI counted five Intermediate waves down in the U.S. Treasury long bond from its March 2020 peak, ending at the October 7, 2026 low as Primary wave 1 or A. Wave (2) had been a flat and wave (4) a double three, an example of alternation. The authors' first target for the bond rally was the extreme of the prior wave (4), and they named the October low as the level that keeps that view intact.",
     recognize: [
@@ -192,7 +192,7 @@ export const LESSONS: Lesson[] = [
       q: "After a five-wave decline ends, where does the following rally usually reach at least?",
       options: ["The start of wave 1", "The span of the previous fourth wave", "The 23.6% retracement of wave 5"],
       answer: 1,
-      why: "The previous fourth wave of one lesser degree is the usual first target for the countertrend move.",
+      why: "The market's last pause inside the finished move, its fourth wave, is the usual first target for the move the other way.",
     },
     diagram: {
       path: [[14, 16], [44, 52], [60, 38], [104, 94], [128, 64], [154, 82], [176, 74], [210, 124], [232, 78]],

@@ -1,9 +1,8 @@
 /**
  * Viridia engine, Phase 7: ranking rule-valid counts (Pattern Confidence).
  *
- * Method (Essentials): "the analyst will generally regard as preferred the interpretation that
- * satisfies the largest number of guidelines and will accord top alternate status to the
- * interpretation satisfying the next largest number of guidelines."
+ * Method: prefer the count that meets the most guidelines, and rank the rest the same way (the
+ * approach recommended in Essentials).
  *
  * So a count's evidence is every non-rule check the validator evaluated (guidelines, Fibonacci
  * tendencies and Viridia heuristics from rules.ts) plus wave-personality checks measured here from
@@ -43,29 +42,29 @@ export const PERSONALITY = {
     source: "Article",
   },
   "personality.w4_time": {
-    text: "Waves 2 and 4 alternate in time too: the shallower correction takes at least as long",
+    text: "Of waves 2 and 4, the shallower pullback lasts at least as long as the deeper one",
     source: "Essentials",
   },
   // rank-1.1.0 (appended: FACTOR_IDS positions are part of the stored encoding)
   "fib.alternate_ratio": {
-    text: "Alternate waves are related by a Fibonacci ratio within 5% (wave 5 to wave 1, C to A, or alternate triangle legs at 61.8%, or 161.8% in expanding triangles), the more reliable kind of relationship",
+    text: "Alternate waves are related by a Fibonacci ratio within 5% (wave 5 to wave 1, C to A, or alternate triangle legs at 61.8%, or 161.8% in expanding triangles), which carries more weight than a retracement",
     source: "Essentials",
   },
   "flat.not_running": {
-    text: "The flat is a regular or expanded flat; running flats are a rare variation",
+    text: "The flat is regular or expanded, since running flats seldom occur",
     source: "Essentials",
   },
   // rank-1.2.0: Frost & Prechter, Elliott Wave Principle (appended, same encoding rule as above)
   "ewp.w5_extension_expected": {
-    text: "When waves 1 and 3 are about equal, wave 5 is the extended wave",
+    text: "Waves 1 and 3 came out similar in size, so wave 5 is the one expected to stretch",
     source: "EWP",
   },
   "ewp.w5_volume_extension": {
-    text: "A fifth wave on volume at least as heavy as wave 3's is an extended fifth",
+    text: "Wave 5 is trading on as much volume as wave 3 or more, which points to a stretched fifth wave",
     source: "EWP",
   },
   "ewp.w4_golden_section": {
-    text: "Wave 4 divides the impulse into the Golden Section: the rest of the move is 38.2% of the whole, or 61.8% when wave 5 extends",
+    text: "Wave 4 sits at a Fibonacci split of the whole move: 38.2% of it lies ahead, or 61.8% if wave 5 stretches",
     source: "EWP",
   },
   "ewp.w4_vs_w2": {

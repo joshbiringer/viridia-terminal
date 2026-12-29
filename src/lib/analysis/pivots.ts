@@ -3,11 +3,11 @@
  * so the Edge Function, the app and the tests share one implementation.
  */
 import {
-  DEGREES, PIVOT_ALGORITHM_VERSION, SWING_LABEL, analyzePivots, swingStructure,
+  DEGREES, SWING_LABEL, analyzePivots, swingStructure,
   type Degree, type PendingSwing, type PivotBar, type SwingStructure, type Timeframe,
 } from "@engine/pivots";
 
-export { DEGREES, PIVOT_ALGORITHM_VERSION, SWING_LABEL };
+export { DEGREES, SWING_LABEL };
 export type { Degree, SwingStructure };
 
 export const DEGREE_LABEL: Record<Degree, string> = { minor: "Minor", intermediate: "Intermediate", primary: "Primary" };
@@ -33,8 +33,8 @@ export interface ClientPivotSeries {
   thresholdPct: number | null;
 }
 
+/** Sent to the browser, so it carries no engine version. */
 export interface ClientPivots {
-  version: string;
   degrees: Record<Degree, ClientPivotSeries>;
 }
 
@@ -55,7 +55,7 @@ export function pivotsForClient(bars: PivotBar[], timeframe: Timeframe): ClientP
     });
     return [d, { pivots, pending: s.pending, structure: swingStructure(s.pivots).structure, thresholdPct: s.pending?.threshold ?? null }];
   })) as Record<Degree, ClientPivotSeries>;
-  return { version: PIVOT_ALGORITHM_VERSION, degrees };
+  return { degrees };
 }
 
 /** Rebuilds the client form from a cached analysis_results.pivots_json degree entry. */

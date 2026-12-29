@@ -43,7 +43,7 @@ export const factorText = (id: string) =>
   RULEBOOK.find((r) => r.id === id)?.text ?? (PERSONALITY as Record<string, { text: string }>)[id]?.text ?? id;
 
 export const FIB_METHOD =
-  "Targets come from the Fibonacci relationships the sources describe for the wave in progress, Elliott trend channels, the prior fourth wave of lesser degree, and 38.2–78.6% retracements of the latest swing. A zone is where two or more independent relationships fall within max(¼ ATR, 0.4%) of each other; strength counts them, weighting primary ratios and higher degrees. It is not a probability.";
+  "Targets come from the Fibonacci relationships the sources describe for the wave in progress, Elliott trend channels, the fourth wave inside the move being corrected, and 38.2–78.6% retracements of the latest swing. A zone is where two or more independent relationships fall within max(¼ ATR, 0.4%) of each other; strength counts them, weighting primary ratios and higher degrees. It is not a probability.";
 
 export interface ClientTarget { price: number; label: string; primary: boolean }
 

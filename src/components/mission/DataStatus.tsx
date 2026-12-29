@@ -1,20 +1,18 @@
-import { fmtDateTime, fmtInt } from "@/lib/format";
-import { DATA_SOURCE, sessionLabel, type DataStatusRow, type Freshness } from "@/lib/data-freshness";
+import { DATA_SOURCE, sessionLabel, type Freshness } from "@/lib/data-freshness";
 
 const DOT = { current: "var(--brand)", behind: "var(--warn)", unknown: "var(--text-3)" } as const;
 
 /**
  * Where Viridia's prices come from and how current they are, as a pill that opens a short panel:
- * source and plan, price type (end of day, never real-time), the session shown, coverage, when the
- * last session loaded and when the next one publishes. No JavaScript: a native disclosure.
+ * source, price type (end of day, never real-time), the session shown, coverage and when the next
+ * one publishes. Plan, load times and retries are operating detail and stay on /system. No JavaScript: a native disclosure.
  */
-export function DataStatus({ f, s }: { f: Freshness; s: DataStatusRow | null }) {
+export function DataStatus({ f }: { f: Freshness }) {
   const rows: [string, React.ReactNode][] = [
-    ["Source", `${DATA_SOURCE.name}, ${DATA_SOURCE.plan}`],
+    ["Source", DATA_SOURCE.name],
     ["Price type", <span key="t">End-of-day closes. <span className="text-fg-3">Not real-time or intraday delayed.</span></span>],
     ["Prices shown", f.session ? `Close of ${sessionLabel(f.session)}` : "Unknown"],
-    ["Coverage", s ? `${fmtInt(s.coverage)} ${DATA_SOURCE.coverage}` : DATA_SOURCE.coverage],
-    ["Last loaded", s?.ingested_at ? fmtDateTime(s.ingested_at) : "—"],
+    ["Coverage", DATA_SOURCE.coverage],
     ["Next close", `Publishes after ${DATA_SOURCE.publishesAt}; this page refreshes itself`],
   ];
   return (
@@ -35,9 +33,6 @@ export function DataStatus({ f, s }: { f: Freshness; s: DataStatusRow | null }) 
             </div>
           ))}
         </dl>
-        {s && s.failed_sessions.length > 0 && (
-          <p className="border-t border-line px-3 py-2 text-fg-3">Retrying: {s.failed_sessions.map((d) => sessionLabel(d, false)).join(", ")}.</p>
-        )}
       </div>
     </details>
   );

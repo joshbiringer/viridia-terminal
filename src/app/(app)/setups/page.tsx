@@ -116,7 +116,7 @@ export default async function SetupsPage({ searchParams }: { searchParams: Promi
           {heldBack > 0 && <span className="text-fg-3" title="Scenarios whose levels failed a sanity check (distance, ATR, reward/risk, freshness or a suspected split) are not shown">{fmtInt(heldBack)} held back by level checks</span>}
           {recomputing && (
             <span className="text-fg-3">
-              Setups appear as the engine recomputes: <span className="num">{fmtInt(coverage!.ranked)}</span> of <span className="num">{fmtInt(coverage!.total)}</span> securities so far, most-traded first.
+              Setups are still being updated for some securities.
             </span>
           )}
         </div>

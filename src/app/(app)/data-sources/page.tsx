@@ -5,7 +5,9 @@ import type { SyncRun } from "@/lib/types";
 import { exchangeLabel, fmtDateTime, fmtInt, stockHref, timeAgo } from "@/lib/format";
 import { SourceFooter } from "@/components/SourceFooter";
 import { PIVOT_METHOD } from "@/lib/analysis/pivots";
-import { ANALYSIS_VERSION, CANDIDATE_METHOD, FIB_METHOD } from "@/lib/analysis/candidates";
+import { CANDIDATE_METHOD, FIB_METHOD } from "@/lib/analysis/candidates";
+import { isAdmin } from "@/lib/admin";
+import { authClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = { title: "Data and methodology" };
@@ -23,14 +25,17 @@ type EventRow = { id: number; event_type: string; old_value: string | null; new_
 
 export default async function DataSourcesPage() {
   const sb = db();
+  const admin = await isAdmin();
+  // operating statistics are read with the admin's own session, and only for admins
+  const own = admin ? await authClient() : null;
   const [summary, lastRun, events, cik, mdRes, anRes, intRes] = await Promise.all([
     sb.from("universe_summary").select("*"),
-    sb.from("sync_runs").select("*").eq("job", "security_master").order("id", { ascending: false }).limit(1).maybeSingle(),
+    (own ?? sb).from("sync_runs").select(admin ? "*" : "started_at, finished_at").eq("job", "security_master").order("id", { ascending: false }).limit(1).maybeSingle(),
     sb.from("security_events").select("id, event_type, old_value, new_value, effective_at, securities(symbol, name)").order("id", { ascending: false }).limit(12),
     sb.from("securities").select("id", { count: "exact", head: true }).eq("is_active", true).not("cik", "is", null),
-    sb.rpc("market_data_status"),
-    sb.rpc("analysis_status"),
-    sb.rpc("integrity_summary"),
+    own ? own.rpc("market_data_status") : { data: null },
+    own ? own.rpc("analysis_status") : { data: null },
+    own ? own.rpc("integrity_summary") : { data: null },
   ]);
   const integrity = (intRes.data ?? null) as { ran_at: string | null; checks: Record<string, number>; high: number } | null;
   const md = (mdRes.data ?? null) as MarketStatus | null;
@@ -50,7 +55,7 @@ export default async function DataSourcesPage() {
     }, {}),
   ).filter(([, v]) => v.total > 0).sort((a, b) => b[1].total - a[1].total);
   const maxEx = Math.max(1, ...exchanges.map(([, v]) => v.total));
-  const run = lastRun.data as SyncRun | null;
+  const run = lastRun.data as unknown as SyncRun | null;
   const evts = (events.data ?? []) as unknown as EventRow[];
   const stat = (k: string) => (run?.stats?.[k] as number | undefined) ?? 0;
 
@@ -104,13 +109,15 @@ export default async function DataSourcesPage() {
               <dt>Source</dt><dd>Nasdaq Trader symbol directories, matched to SEC company identifiers</dd>
               <dt>Updates</dt><dd>Every weekday and Saturday morning</dd>
               <dt>Last update</dt><dd>{run ? `${fmtDateTime(run.finished_at ?? run.started_at)} (${timeAgo(run.finished_at ?? run.started_at)})` : "—"}</dd>
-              <dt>Last update found</dt><dd className="num">{run ? `${fmtInt(stat("listed"))} new, ${fmtInt(stat("renamed"))} renamed, ${fmtInt(stat("delisted"))} delisted` : "—"}</dd>
+              {admin && <><dt>Last update found</dt><dd className="num">{run ? `${fmtInt(stat("listed"))} new, ${fmtInt(stat("renamed"))} renamed, ${fmtInt(stat("delisted"))} delisted` : "—"}</dd></>}
             </dl>
           </div>
           <SourceFooter source="Nasdaq Trader, SEC" updated={fmtDateTime(run?.finished_at)} method="Each update is compared with the stored universe; changes are recorded below" />
         </section>
       </div>
 
+      <Methodology />
+      {admin && <p className="text-[12.5px] text-fg-3">Developers only: the next two cards are hidden from everyone else.</p>}
       {md && <MarketDataCard md={md} integrity={integrity} />}
       {anRes.data && <AnalysisCard a={anRes.data as AnalysisStatus} />}
 
@@ -138,15 +145,29 @@ export default async function DataSourcesPage() {
           <div className="card-h"><span className="card-t">Coverage and limitations</span></div>
           <ul className="flex flex-col gap-2 px-5 py-4 text-[13px] leading-relaxed text-fg-2">
             <li><b className="font-medium text-fg">Prices</b> are end of day and split-adjusted. There are no intraday quotes.</li>
-            <li><b className="font-medium text-fg">Indexes, yields and futures</b> aren&apos;t in the data plan, so markets appear through liquid ETFs that track them.</li>
+            <li><b className="font-medium text-fg">Indexes, yields and futures</b> aren&apos;t covered, so markets appear through liquid ETFs that track them.</li>
             <li><b className="font-medium text-fg">Wave counts</b> cover single patterns at three degrees. Combination corrections aren&apos;t evaluated yet.</li>
-            <li><b className="font-medium text-fg">Fundamentals</b> from SEC filings aren&apos;t loaded yet. Earnings and economic calendars aren&apos;t connected.</li>
+            <li><b className="font-medium text-fg">Fundamentals</b> come from SEC filings. Some companies, including most foreign filers and those with several share classes, have none. Earnings and economic calendars aren&apos;t connected.</li>
             <li><b className="font-medium text-fg">Setup track record</b> replays about a year of history for each security, without costs or slippage.</li>
           </ul>
         </section>
       </div>
       <p className="text-[11.5px] text-fg-3">Preferreds, warrants, units and rights are tracked too, but search ranks common stock, ETFs and indexes first.</p>
     </>
+  );
+}
+
+/** How prices and analysis are made, without operating statistics. */
+function Methodology() {
+  return (
+    <section className="card">
+      <div className="card-h"><span className="card-t">Prices and analysis</span></div>
+      <div className="flex flex-col gap-3 px-5 py-4 text-[13px] leading-relaxed text-fg-2">
+        <p><b className="font-medium text-fg">Prices.</b> Daily prices are end of day and split-adjusted. The most-traded listings update after every session; others load the first time they are opened.</p>
+        <p><b className="font-medium text-fg">Quality checks.</b> Recent history is checked for malformed prices, jumps that suggest an unadjusted split, unusually large moves, stale prices, duplicate listings and ticker changes.</p>
+        <p><b className="font-medium text-fg">Analysis.</b> {PIVOT_METHOD} {CANDIDATE_METHOD} {FIB_METHOD}</p>
+      </div>
+    </section>
   );
 }
 
@@ -196,7 +217,7 @@ function AnalysisCard({ a }: { a: AnalysisStatus }) {
     <section className="card">
       <div className="card-h">
         <span className="card-t">Analysis</span>
-        <span className="card-s ml-auto">Engine {ANALYSIS_VERSION}</span>
+        <span className="card-s ml-auto">Engine versions are on the System page</span>
       </div>
       <div className="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-3">
         {tfs.map(([k, label]) => {

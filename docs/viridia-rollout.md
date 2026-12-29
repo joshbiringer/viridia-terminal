@@ -220,7 +220,7 @@ Viridia already had a disciplined visual base: consistent color tokens, tabular 
 ### Recommended Cycle 2 phases
 
 1. **Wave ranking and "Structure at a glance".** Engine Phase 7:
-   - rank rule-valid counts by guideline evidence, including volume personality (see `viridia-wave-knowledge.md`);
+   - rank rule-valid counts by guideline evidence, including volume personality (see the private wave-knowledge notes);
    - show the preferred count, the alternate, the invalidation level and the nearest zone at the top of every security page.
 
    This is the product's core insight and its biggest remaining gap.
@@ -905,3 +905,19 @@ The brief asked the product to show the sophistication the engine already has. O
 - **Why:** the site answered 402 `DEPLOYMENT_DISABLED` during an outage; page visits stopped Nov 24 and resumed Dec 24. Vercel's Hobby quota is the likely cause (the dashboard for the hosting account has the exact limit). Page views look automated: 2,644 security-page views since Dec 24 carried 2,643 different visitor ids.
 - **What:** `src/app/robots.ts` disallows the on-request research pages, and `src/proxy.ts` answers declared crawlers there with 403 before any session or database work. Landing, Learn and Rulebook stay crawlable. The lists are in `src/lib/crawlers.ts`.
 - **Limit:** crawlers that present a normal browser user agent still get through. Those need a firewall rule on Vercel.
+
+## Internal details hidden from the public site (2026-12-29)
+
+- **Rule:** engine versions, job state, storage, load times, retry queues and data-check counts are for developers. `isAdmin()` (`src/lib/admin.ts`, backed by `app_admins`) decides on the server, so they never reach a visitor's browser.
+- **`/system`** (admins only) now lists every engine version. Versions are gone from the security page, wave counts, chart footer, rulebook, track record and the `/api/bars` response.
+- **Data and methodology:** visitors see sources, update times, method and limitations. Admins also see the market-data and analysis cards.
+- **`/api/health/engine`** answers 404 unless the caller is an admin.
+- **Migration 0048** makes the matching database functions admin-only.
+- **Still public on purpose:** backtest results and their caveats, price dates and known limitations.
+
+## Original wording (2026-12-29)
+
+- **Rule:** text on the site is written in Viridia's own words. Anything taken directly from a source names that source on the same page.
+- **Rewritten:** rule and guideline wording, wave descriptions, the previous-fourth-wave lesson and its glossary entry.
+- **Checked** with a six-word overlap scan against the two EWI booklets. Not checked: *Elliott Wave Principle* itself and the Elliott Wave Forecast guide, whose text wasn't available to the scan.
+- **Moved out of the repo:** `viridia-wave-knowledge.md`, internal notes that quote the books. They stay in the private project.

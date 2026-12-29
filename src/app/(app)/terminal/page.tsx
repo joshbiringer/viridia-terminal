@@ -61,7 +61,7 @@ export default async function MissionControl({ searchParams }: { searchParams: P
           <h1 className="serif mt-1 text-[clamp(30px,3vw,40px)] leading-[1.02] text-fg"><Headline text={m.title} /></h1>
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <DataStatus f={f} s={m.dataStatus} />
+          <DataStatus f={f} />
           <Link href="/brief" className="btn pri"><Icon name="sparkle" className="h-[14px] w-[14px]" /> Prepare my day</Link>
         </div>
       </header>

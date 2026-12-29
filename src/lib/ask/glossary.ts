@@ -465,7 +465,7 @@ export const CONCEPTS: Concept[] = [
   {
     id: "previous_fourth", title: "Previous fourth wave", match: /previous (4th|fourth) wave|prior (4th|fourth) wave|\balternation\b/i,
     text: {
-      professional: "Corrections, especially fourth waves, tend to end in the span of the previous fourth wave of one lesser degree, most often near its end; after a five-wave move completes, that span is the usual first target for the countertrend move. Waves 2 and 4 also tend to alternate in form.",
+      professional: "A pullback often stops where the market last paused: the price range of the fourth wave inside the move being corrected. After five waves finish, that range is the usual first target for the move the other way. Waves 2 and 4 also tend to take different shapes.",
       client: "When a long move finishes, the bounce that follows often reaches back to a level where the move paused earlier. That gives a reasonable first target.",
       beginner: "After five steps in one direction, prices often snap back to where step four ended.",
       technical: "Target: the price range of wave (4) within the completed five-wave sequence. Alternation: if wave 2 is sharp (zigzag), wave 4 is likely sideways (flat, triangle or combination), and vice versa. Viridia scores alternation; it does not score the previous-fourth-wave target.",

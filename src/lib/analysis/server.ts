@@ -43,7 +43,7 @@ export async function getDailyAnalysis(symbol: string): Promise<SwingSummary | n
     const candidates = Object.fromEntries(DEGREES.map((d) => [d, fromCompactSet(c.candidates![d])])) as ClientCandidates;
     return {
       source: "cache", asOf: c.analysis_timestamp, bars: c.input_bars, version: ANALYSIS_VERSION,
-      pivots: { version: ANALYSIS_VERSION.split("+")[0], degrees }, candidates, fib: c.zones, glances: glancesOf(c.candidates),
+      pivots: { degrees }, candidates, fib: c.zones, glances: glancesOf(c.candidates),
       setups: setupsOf(c.candidates, c.zones), setupReasons: setupReasonsOf(c.candidates, c.zones),
     };
   }

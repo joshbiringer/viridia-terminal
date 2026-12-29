@@ -17,8 +17,8 @@ const PREFERRED_TAB: Degree[] = ["intermediate", "minor", "primary"];
  * passes every hard rule; the first is the preferred count, and the alternate is the best-ranked count
  * that tells a different story (see engine rank.ts scenarioKey).
  */
-export function WaveCounts({ data, glances, asOf, version, source }: {
-  data: ClientCandidates | null; glances?: Glances | null; asOf?: string; version?: string; source?: string;
+export function WaveCounts({ data, glances, asOf }: {
+  data: ClientCandidates | null; glances?: Glances | null; asOf?: string;
 }) {
   const first = data ? PREFERRED_TAB.find((d) => data[d].candidates.length) ?? "intermediate" : "intermediate";
   const { degree: deg, setDegree: setDeg } = useDegree(first);
@@ -90,7 +90,7 @@ export function WaveCounts({ data, glances, asOf, version, source }: {
       )}
       <div className="src">
         <span><b>Method</b> {CANDIDATE_METHOD} Rules: <Link href="/analysis/rulebook" className="text-brand hover:underline">rulebook</Link>.</span>
-        {version && <span><b>Engine</b> {version}{source === "live" ? " (computed on load)" : ""}{asOf ? `, bars to ${fmtDate(asOf)}` : ""}</span>}
+        {asOf && <span><b>Prices to</b> {fmtDate(asOf)}</span>}
       </div>
     </div>
   );

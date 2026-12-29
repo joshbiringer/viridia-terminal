@@ -10,7 +10,7 @@ import {
   TIMEFRAMES, chartTime, fmtPrice, fmtVolume, isIntraday,
   type BarRow, type BarsResponse, type ChartTimeframe, type HistoryStatus,
 } from "@/lib/market-data/bars";
-import { DEGREES, DEGREE_LABEL, PIVOT_ALGORITHM_VERSION, SWING_LABEL, type ClientPivots, type Degree } from "@/lib/analysis/pivots";
+import { DEGREES, DEGREE_LABEL, SWING_LABEL, type ClientPivots, type Degree } from "@/lib/analysis/pivots";
 import { SourceFooter } from "./SourceFooter";
 import { fetchJson } from "@/lib/http";
 import type { ClientCandidates, ConfluenceZone } from "@/lib/analysis/candidates";
@@ -499,10 +499,10 @@ export function PriceChart({ symbol, zones: storedZones = [], counts = null }: {
             ) : queued ? (
               <>
                 <b className="text-fg">Fetching {isIntraday(tf) ? "180 days of hourly" : "2 years of daily"} history for {symbol}</b>
-                <span>This is the first time anyone opened {symbol} at this timeframe. It should take about {eta ?? 1} minute{eta === 1 ? "" : "s"}; the chart fills in by itself.</span>
+                <span>It should take about {eta ?? 1} minute{eta === 1 ? "" : "s"}; the chart fills in by itself.</span>
               </>
             ) : history?.status === "no_data" ? (
-              <><b className="text-fg">No bars available for {symbol}</b><span>Massive returned no trading history in the plan&apos;s window. Newly listed or thinly traded securities can have none.</span></>
+              <><b className="text-fg">No bars available for {symbol}</b><span>No trading history is available for it. Newly listed or thinly traded securities can have none.</span></>
             ) : history?.status === "busy" ? (
               <><b className="text-fg">The history queue is full right now</b><span>Try again in a few minutes.</span></>
             ) : (
@@ -537,7 +537,7 @@ export function PriceChart({ symbol, zones: storedZones = [], counts = null }: {
         updated={last ? `Last bar ${new Date(last.ts).toLocaleString("en-US", isIntraday(tf)
           ? { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" }
           : { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}` : "—"}
-        method={`${METHOD[tf]}${showPivots && pivots ? ` · Pivots: adaptive ZigZag, ${PIVOT_ALGORITHM_VERSION}` : ""}${tech ? ` · RSI(14) Wilder, MACD(12,26,9), divergences on 5/5 swing pivots · ${tech.version}` : ""}`}
+        method={`${METHOD[tf]}${showPivots && pivots ? ` · Pivots: adaptive ZigZag` : ""}${tech ? ` · RSI(14) Wilder, MACD(12,26,9), divergences on 5/5 swing pivots` : ""}`}
       />
     </section>
   );

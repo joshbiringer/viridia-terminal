@@ -69,7 +69,7 @@ export function StructureSummary({ snap, swings }: { snap: Snapshot | null; swin
           </p>
         </div>
       </div>
-      <div className="src mt-auto"><span><b>Method</b>{TREND_METHOD} Swings: adaptive ZigZag on daily bars{swings ? `, ${swings.version}` : ""}.</span></div>
+      <div className="src mt-auto"><span><b>Method</b>{TREND_METHOD} Swings: adaptive ZigZag on daily bars.</span></div>
     </aside>
   );
 }

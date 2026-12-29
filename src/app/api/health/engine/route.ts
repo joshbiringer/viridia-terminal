@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/supabase";
 import { ANALYSIS_VERSION, computeAnalysis } from "@engine/analyze";
 import type { PivotBar } from "@engine/pivots";
+import { isAdmin } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -9,9 +10,10 @@ export const dynamic = "force-dynamic";
  * Engine parity check. The analysis-worker (Deno, Supabase) and this app (Node, Vercel) run the same
  * engine files; this recomputes one symbol here from the same stored bars and reports whether the
  * cached result matches exactly. A mismatch means the deployed worker has drifted from the repo.
- * Returns booleans and versions only.
+ * Returns booleans and versions only, and only to admins.
  */
 export async function GET(req: Request) {
+  if (!(await isAdmin())) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const symbol = (new URL(req.url).searchParams.get("symbol") ?? "SPY").toUpperCase().slice(0, 12);
   const [cachedRes, barsRes] = await Promise.all([
     db().rpc("get_analysis", { p_symbol: symbol, p_timeframe: "1d" }),

@@ -7,7 +7,6 @@ import { NYSE_HOLIDAYS } from "./market-hours";
 
 export const DATA_SOURCE = {
   name: "Massive (formerly Polygon)",
-  plan: "Stocks Basic",
   kind: "End of day" as const,
   coverage: "U.S.-listed stocks and ETFs",
   /** Grouped daily bars for a session become available at 00:30 ET the next morning. */

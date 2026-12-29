@@ -7,13 +7,12 @@ import { computeAnalysis } from "@engine/analyze";
 import type { Timeframe } from "@engine/pivots";
 import { DEGREES, type Degree } from "@engine/pivots";
 import type { CompactCandidate } from "@engine/candidates";
-import { analyzeMomentum, MOMENTUM_VERSION, type Crossover, type Divergence, type MBar, type MomentumResult } from "@engine/momentum";
-import { analyzeConfluence, CONFLUENCE_VERSION, type ConfluenceResult } from "@engine/confluence";
+import { analyzeMomentum, type Crossover, type Divergence, type MBar, type MomentumResult } from "@engine/momentum";
+import { analyzeConfluence, type ConfluenceResult } from "@engine/confluence";
 import type { ConfluenceZone } from "@engine/fib";
 import { alternateIndex } from "@engine/rank";
 import { compactScenario } from "@engine/glance";
 
-export { MOMENTUM_VERSION, CONFLUENCE_VERSION };
 
 const LABELS: Record<string, string[]> = {
   impulse: ["1", "2", "3", "4", "5"], leading_diagonal: ["1", "2", "3", "4", "5"], ending_diagonal: ["1", "2", "3", "4", "5"],
@@ -42,8 +41,8 @@ const toChartCount = (c: CompactCandidate): ChartCount => ({
 
 const r4 = (x: number | null) => (x == null ? null : Math.round(x * 1e4) / 1e4);
 
+/** Sent to the browser, so it carries no engine version. */
 export interface TechnicalPayload {
-  version: string;
   timeframe: Timeframe;
   lastTs: string | null;
   lastBarOpen: boolean;
@@ -56,7 +55,7 @@ export interface TechnicalPayload {
   waves: Record<Degree, { preferred: ChartCount | null; alternate: ChartCount | null }>;
   /** Fibonacci confluence zones for this timeframe. */
   zones: ConfluenceZone[];
-  confluence: Record<Degree, ConfluenceResult>;
+  confluence: Record<Degree, Omit<ConfluenceResult, "version">>;
 }
 
 const BAR_MS: Partial<Record<Timeframe, number>> = { "1h": 3_600_000, "4h": 4 * 3_600_000 };
@@ -69,16 +68,17 @@ export function technicalFor(bars: MBar[], tf: Timeframe, now = Date.now()): Tec
   const analysis = computeAnalysis(bars.map((b) => ({ ...b, volume: b.volume ?? null })), tf);
   const momentum = analyzeMomentum(bars, { lastBarOpen });
   const zones = analysis.confluence_zones_json.zones;
-  const confluence = Object.fromEntries(DEGREES.map((d) => [d, analyzeConfluence({
-    bars, momentum, counts: analysis.candidate_counts_json[d], zones, degree: d,
-  })])) as Record<Degree, ConfluenceResult>;
+  const confluence = Object.fromEntries(DEGREES.map((d) => {
+    const { version: _engine, ...result } = analyzeConfluence({ bars, momentum, counts: analysis.candidate_counts_json[d], zones, degree: d });
+    void _engine;
+    return [d, result];
+  })) as TechnicalPayload["confluence"];
   const waves = Object.fromEntries(DEGREES.map((d) => {
     const c = analysis.candidate_counts_json[d].c;
     const ai = c.length ? alternateIndex(c, compactScenario) : -1;
     return [d, { preferred: c[0] ? toChartCount(c[0]) : null, alternate: ai > 0 ? toChartCount(c[ai]) : null }];
   })) as TechnicalPayload["waves"];
   return {
-    version: `${MOMENTUM_VERSION}+${CONFLUENCE_VERSION}`,
     timeframe: tf, lastTs, lastBarOpen,
     series: { rsi: momentum.series.rsi.map((v) => (v == null ? null : Math.round(v * 100) / 100)), macd: momentum.series.macd.map(r4), signal: momentum.series.signal.map(r4), hist: momentum.series.hist.map(r4) },
     divergences: [...momentum.divergences, ...momentum.developing],

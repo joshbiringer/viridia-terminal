@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { fmtInt } from "@/lib/format";
 import { SETUP_LABEL } from "@/lib/analysis/candidates";
 import { TRACK_METHOD, bucketTotals, daysSince, getBacktestCoverage, getBacktestFreshness, getScoreBuckets, getSetupQuality, getTrackRecord, type KindRecord } from "@/lib/analysis/track-record";
-import { BACKTEST_VERSION } from "@engine/backtest";
 import { GradeChip } from "@/components/analysis/GradeChip";
 import { QUALITY_METHOD } from "@/lib/analysis/quality";
 import { SETUP_LABEL as KIND_LABEL } from "@/lib/analysis/candidates";
@@ -54,10 +53,9 @@ export default async function TrackRecordPage({ searchParams }: { searchParams: 
       />
 
       <dl className="flex flex-wrap gap-x-6 gap-y-1 text-[12.5px] text-fg-2" aria-label="About this data">
-        <div><dt className="inline text-fg-3">Strategy </dt><dd className="inline num">{BACKTEST_VERSION}</dd></div>
         {fresh && <div><dt className="inline text-fg-3">Signals </dt><dd className="inline">{dayTxt(fresh.first_signal)} to {dayTxt(fresh.last_signal)}</dd></div>}
         <div><dt className="inline text-fg-3">Securities replayed </dt><dd className="inline num">{cov ? `${fmtInt(cov.done)} of ${fmtInt(cov.total)}` : "—"}</dd></div>
-        {fresh && <div><dt className="inline text-fg-3">Replay last ran </dt><dd className="inline" style={stale ? { color: "var(--warn)" } : undefined}>{dayTxt(fresh.last_run)}{lastRunDays != null ? ` (${lastRunDays} days ago${fresh.job_active ? "" : ", paused"})` : ""}</dd></div>}
+        {fresh && <div><dt className="inline text-fg-3">Replay last ran </dt><dd className="inline" style={stale ? { color: "var(--warn)" } : undefined}>{dayTxt(fresh.last_run)}{stale ? ` (${lastRunDays} days ago)` : ""}</dd></div>}
         <div><dt className="inline text-fg-3">Status </dt><dd className="inline">Backtest only: no forward-tested or live trades</dd></div>
       </dl>
 

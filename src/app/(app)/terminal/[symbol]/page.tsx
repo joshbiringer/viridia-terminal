@@ -27,6 +27,7 @@ import { SetupCard, type SetupCheck } from "@/components/analysis/SetupCard";
 import { getSymbolTrials, getSetupQuality, getTrackRecord } from "@/lib/analysis/track-record";
 import { computeSignals } from "@/lib/analysis/signals";
 import { SignalsPanel } from "@/components/analysis/SignalsPanel";
+import { isAdmin } from "@/lib/admin";
 import { getFundamentals, getSectorMedians } from "@/lib/fundamentals/server";
 import type { SectorMedian } from "@/lib/fundamentals/model";
 
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // Only sections that exist are shown; financials, earnings and ownership arrive with research data.
-const SECTIONS = [["structure", "Chart and levels"], ["summary", "Summary"], ["candidates", "Candidates"], ["fibonacci", "Fibonacci"], ["evidence", "Evidence"], ["engine", "Engine details"]] as const;
+const SECTIONS = [["structure", "Chart and levels"], ["summary", "Summary"], ["candidates", "Candidates"], ["fibonacci", "Fibonacci"], ["evidence", "Evidence"], ["details", "Security details"]] as const;
 
 function Section({ id, title, note, children }: { id: string; title: string; note?: string; children: React.ReactNode }) {
   // sections below the chart render lazily: skipped by layout and paint until scrolled near
@@ -93,6 +94,7 @@ export default async function StockTerminal({ params, searchParams }: Props) {
     );
   }
 
+  const admin = await isAdmin();
   const [events, mappings, summaryRes, snapRes, swings, weekly, history, record, barsRes, spyRes, trials, fund, medians, quality, changes, checkRes] = await Promise.all([
     db().from("security_events").select("*").eq("security_id", sec.id).order("id", { ascending: false }).limit(20),
     db().from("security_provider_symbols").select("provider, provider_symbol, valid_from").eq("security_id", sec.id),
@@ -206,7 +208,7 @@ export default async function StockTerminal({ params, searchParams }: Props) {
       </Section>
 
       <Section id="candidates" title="Candidate interpretations" note="Every count shown passes every hard rule">
-        <WaveCounts data={swings?.candidates ?? null} glances={swings?.glances ?? null} asOf={swings?.asOf} version={swings?.version} source={swings?.source} />
+        <WaveCounts data={swings?.candidates ?? null} glances={swings?.glances ?? null} asOf={swings?.asOf} />
       </Section>
 
       <Section id="fibonacci" title="Fibonacci map">
@@ -217,20 +219,24 @@ export default async function StockTerminal({ params, searchParams }: Props) {
         <SetupCard setups={swings?.setups ?? null} reasons={swings?.setupReasons ?? null} close={sum?.last_close ?? null} record={record} quality={quality} check={setupCheck} />
       </Section>
 
-      <Section id="engine" title="Engine details">
+      <Section id="details" title="Security details">
         <div className="card">
           <dl className="kv px-5 py-5">
-            <dt>Analysis engine</dt><dd className="num">{swings?.version ?? "—"}</dd>
-            <dt>Bars analysed to</dt><dd className="num">{swings?.asOf ? fmtDate(swings.asOf) : "—"}</dd>
-            <dt>Price history</dt><dd>{coverage}</dd>
-            <dt>Daily bars</dt><dd className="num">{sum?.bars_1d ? `${sum.bars_1d.toLocaleString("en-US")} since ${fmtDate(sum.first_ts)}` : "—"}</dd>
+            <dt>Analysis uses prices to</dt><dd className="num">{swings?.asOf ? fmtDate(swings.asOf) : "—"}</dd>
+            <dt>Price history since</dt><dd className="num">{sum?.first_ts ? fmtDate(sum.first_ts) : "—"}</dd>
             <dt>Avg volume, 50 days</dt><dd className="num">{fmtVolume(sum?.avg_volume_50d)}</dd>
             <dt>Dollar volume, 20 days</dt><dd className="num">{fmtDollars(snap?.adv20)}</dd>
             <dt>SEC CIK</dt><dd className="num">{sec.cik ?? "Not matched"}</dd>
-            <dt>Provider symbols</dt><dd className="num">{providerRows.map((r) => `${r.provider}: ${r.symbol}`).join(" · ")}</dd>
             <dt>Listing changes</dt><dd>{evts.length ? `${evts.length} recorded` : `None since ${fmtDate(sec.first_seen_at)}`}</dd>
+            {admin && (
+              <>
+                <dt>Engine (developers only)</dt><dd className="num">{swings?.version ?? "—"}{swings?.source === "live" ? " (computed on load)" : ""}</dd>
+                <dt>Coverage (developers only)</dt><dd>{coverage}{sum?.bars_1d ? `, ${sum.bars_1d.toLocaleString("en-US")} daily bars` : ""}</dd>
+                <dt>Provider symbols (developers only)</dt><dd className="num">{providerRows.map((r) => `${r.provider}: ${r.symbol}`).join(" · ")}</dd>
+              </>
+            )}
           </dl>
-          <SourceFooter source="Prices: Massive (end of day, split-adjusted). Listings: Nasdaq Trader, SEC" updated={fmtDateTime(sec.last_seen_at)} method="Security master, daily snapshot diff" />
+          <SourceFooter source="Prices: Massive (end of day, split-adjusted). Listings: Nasdaq Trader, SEC" updated={fmtDateTime(sec.last_seen_at)} method="Listings are checked every morning; prices update after each session" />
         </div>
       </Section>
       </ResearchProvider>

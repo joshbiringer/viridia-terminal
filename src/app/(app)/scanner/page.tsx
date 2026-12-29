@@ -114,8 +114,7 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
           </nav>
           {recomputing && (
             <p className="text-[12.5px] text-fg-3">
-              The latest analysis covers <span className="num">{coverage!.ranked.toLocaleString("en-US")}</span> of{" "}
-              <span className="num">{coverage!.total.toLocaleString("en-US")}</span> securities so far; structure filters include only analysed securities.
+              Some securities are still being updated; structure filters include only those already analysed.
             </p>
           )}
         </div>

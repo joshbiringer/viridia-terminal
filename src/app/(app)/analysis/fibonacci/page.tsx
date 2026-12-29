@@ -27,7 +27,7 @@ const RELATIONSHIPS: [string, string, string, string][] = [
   ["Wave 2", "38.2%, 50%, 61.8%, 78.6% retracement of wave 1 (61.8% most common)", "Retracement of the latest swing", "Basics"],
   ["Wave 3", "100%, 161.8%, 261.8% of wave 1, projected from the end of wave 2", "Projection", "EWF"],
   ["Wave 4", "23.6%, 38.2%, 50% retracement of wave 3", "Retracement", "EWF"],
-  ["Wave 4", "Near the prior fourth wave of one lesser degree", "Prior fourth", "Essentials"],
+  ["Wave 4", "Near the fourth wave inside the move being corrected", "Prior fourth", "Essentials"],
   ["Wave 4", "Channel: line through waves 1 and 3, parallel through wave 2 (arithmetic and log)", "Channel", "EWP"],
   ["Wave 5", "61.8%, 100%, 161.8% of wave 1, projected from the end of wave 4", "Projection", "Essentials"],
   ["Wave 5", "61.8% or 161.8% of the net length of waves 1–3", "Projection", "Essentials"],

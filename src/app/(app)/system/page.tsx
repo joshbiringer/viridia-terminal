@@ -4,6 +4,17 @@ import { notFound } from "next/navigation";
 import { authClient } from "@/lib/supabase/server";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { fmtInt, stockHref } from "@/lib/format";
+import { PIVOT_ALGORITHM_VERSION } from "@engine/pivots";
+import { RULES_VERSION } from "@engine/rules";
+import { CANDIDATES_VERSION } from "@engine/candidates";
+import { FIB_VERSION } from "@engine/fib";
+import { RANK_VERSION } from "@engine/rank";
+import { SETUP_VERSION } from "@engine/setup";
+import { BACKTEST_VERSION } from "@engine/backtest";
+import { MOMENTUM_VERSION } from "@engine/momentum";
+import { CONFLUENCE_VERSION } from "@engine/confluence";
+
+const VERSIONS = [PIVOT_ALGORITHM_VERSION, RULES_VERSION, CANDIDATES_VERSION, FIB_VERSION, RANK_VERSION, SETUP_VERSION, BACKTEST_VERSION, MOMENTUM_VERSION, CONFLUENCE_VERSION];
 
 export const metadata: Metadata = { robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -43,6 +54,11 @@ export default async function SystemPage() {
         <Stat k="Analysis rows" v={Object.entries(s.analysis ?? {}).map(([k, v]) => `${k} ${fmtInt(v)}`).join(" · ")} note="per timeframe" />
         <Stat k="Backtest" v={`${fmtInt(s.backtest.securities)} securities`} note={`${fmtInt(s.backtest.trials)} trials`} />
         <Stat k="Fetch queue" v={fmtInt(s.queue.fetch_jobs_open)} note="open history jobs" />
+      </section>
+
+      <section className="card">
+        <div className="card-h"><h2 className="card-t">Engine versions</h2><span className="card-s">Not shown anywhere else in the product</span></div>
+        <div className="flex flex-wrap gap-2 px-5 py-3">{VERSIONS.map((v) => <span key={v} className="chip num">{v}</span>)}</div>
       </section>
 
       <section className="card">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { RULEBOOK, RULES_VERSION, type Category, type Pattern } from "@engine/rules";
-import { PERSONALITY, RANK_VERSION } from "@engine/rank";
+import { RULEBOOK, type Category, type Pattern } from "@engine/rules";
+import { PERSONALITY } from "@engine/rank";
 import { EXAMPLE, EXAMPLE_VALIDATION } from "@/lib/illustration";
 import { PageHeader } from "@/components/ui/PageHeader";
 
@@ -42,7 +42,6 @@ export default function RulebookPage() {
     <>
       <PageHeader
         title="Rulebook"
-        meta={<span className="num">{RULES_VERSION} · {RANK_VERSION}</span>}
         description="Every wave count Viridia shows is checked against these rules by deterministic code. Rules eliminate counts; guidelines and Fibonacci tendencies only add or subtract evidence. No language model can relabel a wave or excuse a broken rule."
       />
 
