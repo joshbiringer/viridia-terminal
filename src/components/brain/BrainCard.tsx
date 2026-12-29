@@ -26,7 +26,7 @@ export async function BrainCard({ symbol }: { symbol: string }) {
       {s ? (
         <>
           <div className="flex items-baseline gap-3">
-            <span className="text-[20px] font-[680]" style={{ color: SIGNAL_TONE[s.label] }}>{s.label}</span>
+            <span className="text-[18px] font-[580]" style={{ color: SIGNAL_TONE[s.label] }}>{s.label}</span>
             <span className="num text-[13px] text-fg-2">{s.score > 0 ? "+" : ""}{s.score.toFixed(2)}</span>
             <span className="text-[12px] text-fg-3">{s.components} of 3 inputs</span>
             {s.conflict && <span className="text-[12px] font-medium" style={{ color: "var(--warn)" }}>your theses disagree</span>}

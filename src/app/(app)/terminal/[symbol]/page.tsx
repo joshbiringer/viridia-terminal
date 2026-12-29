@@ -57,7 +57,7 @@ function Section({ id, title, note, children }: { id: string; title: string; not
   // sections below the chart render lazily: skipped by layout and paint until scrolled near
   const lazy = id !== "structure" && id !== "summary";
   return (
-    <section id={id} className={`flex scroll-mt-[112px] flex-col gap-4 ${lazy ? "cv-auto" : ""}`} aria-labelledby={`${id}-h`}>
+    <section id={id} className={`flex scroll-mt-[108px] flex-col gap-3 ${lazy ? "cv-auto" : ""}`} aria-labelledby={`${id}-h`}>
       <div className="flex items-baseline gap-3 border-b border-line pb-1.5">
         <h2 id={`${id}-h`} className="font-mono text-[12px] text-fg-3 font-medium">{title}</h2>
         {note && <span className="text-[12px] text-fg-3">{note}</span>}
@@ -136,21 +136,20 @@ export default async function StockTerminal({ params, searchParams }: Props) {
       <TrackEvent event="analysis_viewed" props={{ symbol: sec.symbol }} />
       <DegreeProvider auto={swings?.glances.auto?.degree ?? null}>
       <ResearchProvider>
-      <header className="flex flex-col gap-5">
-        <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+      <header className="flex flex-wrap items-end gap-x-8 gap-y-3">
           <div className="min-w-0">
             <div className="flex items-baseline gap-3">
-              <h1 className="text-[clamp(40px,4vw,56px)] font-[400] leading-none tracking-[-0.02em]">{sec.symbol}</h1>
+              <h1 className="text-[clamp(28px,2.4vw,34px)] font-[500] leading-none tracking-[-0.02em]">{sec.symbol}</h1>
               {!sec.is_active && <span className="chip neg">Delisted {fmtDate(sec.delisted_on)}</span>}
             </div>
-            <p className="mt-2 text-[16px] text-fg-2">{sec.name}</p>
-            <p className="mt-1 text-[13px] text-fg-3">{exchangeLabel(sec.exchange)} · {subtypeLabel(sec.asset_subtype)}{sec.sector ? ` · ${sec.sector}` : ""}</p>
+            <p className="mt-1.5 text-[14px] text-fg-2">{sec.name}</p>
+            <p className="mt-0.5 text-[12.5px] text-fg-3">{exchangeLabel(sec.exchange)} · {subtypeLabel(sec.asset_subtype)}{sec.sector ? ` · ${sec.sector}` : ""}</p>
           </div>
           {hasPrice && (
             <div>
-              <div className="num text-[34px] font-[600] leading-none tracking-[-0.03em]">{fmtPrice(sum!.last_close)}</div>
+              <div className="num text-[26px] font-[560] leading-none tracking-[-0.03em]">{fmtPrice(sum!.last_close)}</div>
               {chg != null && (
-                <div className={`num mt-2 text-[15px] font-medium ${chg >= 0 ? "text-pos" : "text-neg"}`}>
+                <div className={`num mt-1.5 text-[13.5px] font-medium ${chg >= 0 ? "text-pos" : "text-neg"}`}>
                   {chg >= 0 ? "+" : "−"}{fmtChange(chg, sum!.last_close!)} ({chg >= 0 ? "+" : "−"}{(Math.abs(chgPct!) * 100).toFixed(2)}%)
                 </div>
               )}
@@ -165,21 +164,20 @@ export default async function StockTerminal({ params, searchParams }: Props) {
               setupReasons={swings?.setupReasons ?? null} weekly={weekly} history={history}
             />
           </div>
-        </div>
-        <nav className="sticky top-[56px] z-20 -mb-2 flex gap-5 overflow-x-auto border-b border-line bg-bg/95 backdrop-blur" aria-label="Security sections">
-          {SECTIONS.map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="whitespace-nowrap border-b-2 border-transparent py-2.5 text-[13.5px] font-[550] text-fg-2 hover:border-line-2 hover:text-fg">{label}</a>
-          ))}
-          {edgar && <a href={edgar} target="_blank" rel="noreferrer" className="ml-auto whitespace-nowrap py-2.5 text-[13.5px] font-[550] text-fg-3 hover:text-fg">SEC filings ↗</a>}
-        </nav>
       </header>
+        <nav className="sticky top-[56px] z-20 -mx-1 flex gap-5 overflow-x-auto px-1 border-b border-line bg-bg/95 backdrop-blur" aria-label="Security sections">
+          {SECTIONS.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="whitespace-nowrap border-b-2 border-transparent py-2 text-[13.5px] font-[550] text-fg-2 hover:border-line-2 hover:text-fg">{label}</a>
+          ))}
+          {edgar && <a href={edgar} target="_blank" rel="noreferrer" className="ml-auto whitespace-nowrap py-2 text-[13.5px] font-[550] text-fg-3 hover:text-fg">SEC filings ↗</a>}
+        </nav>
 
       {welcome && <WelcomeGuide symbol={sec.symbol} />}
 
       <Section id="structure" title="Chart and levels" note="Elliott Wave, Fibonacci, RSI, MACD and divergences on one chart; the levels rail follows it">
         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
           <PriceChart symbol={sec.symbol} zones={swings?.fib?.zones ?? []} counts={swings?.candidates ?? null} />
-          <div className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-[120px] xl:self-start"><ResearchRail /></div>
+          <div className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-[108px] xl:self-start"><ResearchRail /></div>
         </div>
       </Section>
 
@@ -221,7 +219,7 @@ export default async function StockTerminal({ params, searchParams }: Props) {
 
       <Section id="details" title="Security details">
         <div className="card">
-          <dl className="kv px-5 py-5">
+          <dl className="kv px-4 py-3.5">
             <dt>Analysis uses prices to</dt><dd className="num">{swings?.asOf ? fmtDate(swings.asOf) : "—"}</dd>
             <dt>Price history since</dt><dd className="num">{sum?.first_ts ? fmtDate(sum.first_ts) : "—"}</dd>
             <dt>Avg volume, 50 days</dt><dd className="num">{fmtVolume(sum?.avg_volume_50d)}</dd>
@@ -254,7 +252,7 @@ function RecentChanges({ events }: { events: StructureEvent[] }) {
       {events.length ? (
         <ul className="divide-y divide-line">
           {events.map((e, i) => (
-            <li key={i} className="flex items-baseline gap-3 px-5 py-2 text-[13px]">
+            <li key={i} className="flex items-baseline gap-3 px-4 py-2 text-[13px]">
               <span className="h-1.5 w-1.5 shrink-0 self-center rounded-full" style={{ background: tone[eventTone(e)] }} aria-hidden />
               <span className="num w-20 shrink-0 text-fg-3">{fmtDate(e.day)}</span>
               <span className="w-[150px] shrink-0 font-mono text-[12px] text-fg-3 font-medium">{EVENT_LABEL[e.type]}</span>
@@ -262,7 +260,7 @@ function RecentChanges({ events }: { events: StructureEvent[] }) {
             </li>
           ))}
         </ul>
-      ) : <p className="px-5 py-4 text-[13px] text-fg-3">No structural events recorded yet. Events compare each analysed session with the previous one.</p>}
+      ) : <p className="px-4 py-3.5 text-[13px] text-fg-3">No structural events recorded yet. Events compare each analysed session with the previous one.</p>}
     </div>
   );
 }

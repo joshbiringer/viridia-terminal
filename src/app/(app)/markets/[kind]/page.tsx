@@ -67,7 +67,7 @@ export default async function UniversePage({ params, searchParams }: { params: P
     <>
       <PageHeader title={cfg.title} description={<>{cfg.blurb} Drawn from the daily exchange symbol directories; nothing is hand-picked.</>} />
       <section className="card">
-        <form className="flex flex-wrap items-end gap-3 border-b border-line px-5 py-4" action={base}>
+        <form className="flex flex-wrap items-end gap-3 border-b border-line px-4 py-3.5" action={base}>
           <label className="flex min-w-[220px] flex-1 flex-col gap-1.5 sm:max-w-[320px]">
             <span className="label">Search</span>
             <input className="field w-full" name="q" defaultValue={q} placeholder="Ticker or company" />
@@ -121,10 +121,10 @@ export default async function UniversePage({ params, searchParams }: { params: P
             </table>
           </div>
         ) : (
-          <div className="px-6 py-14 text-center text-fg-2">Nothing matches these filters. Try removing one, or search by company name.</div>
+          <div className="px-4 py-14 text-center text-fg-2">Nothing matches these filters. Try removing one, or search by company name.</div>
         )}
         {pages > 1 && (
-          <div className="flex items-center gap-2 border-t border-line px-5 py-3 text-[13px]">
+          <div className="flex items-center gap-2 border-t border-line px-4 py-3 text-[13px]">
             <span className="text-fg-3">Page <span className="num">{page}</span> of <span className="num">{fmtInt(pages)}</span></span>
             <span className="ml-auto flex gap-2">
               {page > 1 && <Link className="btn sm" href={href({ page: String(page - 1) })}>Previous</Link>}

@@ -26,12 +26,12 @@ export function SignalsPanel({ symbol, dims, trials }: { symbol: string; dims: S
         {dims.map((d) => (
           <div key={d.key} className="flex flex-col gap-1 bg-panel px-4 py-3.5" title={d.rule}>
             <span className="label">{d.label}</span>
-            <span className="text-[15px] font-[620] tracking-[-0.015em]" style={{ color: TONE[d.tone] }}>{d.state}</span>
+            <span className="text-[14px] font-[560] tracking-[-0.015em]" style={{ color: TONE[d.tone] }}>{d.state}</span>
             <span className="text-[12px] leading-snug text-fg-3">{d.detail}</span>
           </div>
         ))}
       </div>
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-line px-5 py-3 text-[12.5px] text-fg-2">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-line px-4 py-3 text-[12.5px] text-fg-2">
         <span className="font-medium text-fg">{symbol} setup history</span>
         {trials.length === 0 ? (
           <span className="text-fg-3">Not replayed yet; the track record fills in most-traded securities first.</span>

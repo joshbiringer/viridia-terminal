@@ -24,8 +24,8 @@ export function AccountNav() {
         return (
           <Link
             key={href} href={href} aria-current={active ? "page" : undefined}
-            className={`flex h-8 flex-none items-center gap-2.5 whitespace-nowrap rounded-[var(--r-md)] px-2.5 text-[13.5px] transition-colors duration-[var(--t-fast)] ${
-              active ? "bg-panel-2 font-[560] text-fg" : "text-fg-2 hover:bg-hover hover:text-fg"}`}
+            className={`flex h-8 flex-none items-center gap-2.5 whitespace-nowrap rounded-[var(--r-md)] px-2.5 text-[13px] transition-colors duration-[var(--t-fast)] ${
+              active ? "bg-panel-2 font-[500] text-fg" : "text-fg-2 hover:bg-hover hover:text-fg"}`}
           >
             <Icon name={icon} className={`h-[15px] w-[15px] ${active ? "text-brand" : "text-fg-3"}`} />{label}
           </Link>

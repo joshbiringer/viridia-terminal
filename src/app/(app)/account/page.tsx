@@ -21,24 +21,24 @@ export default async function AccountOverview() {
   return (
     <div className="flex flex-col gap-8">
       <section className="flex flex-wrap items-center gap-4">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-panel-2 text-[18px] font-semibold text-brand ring-1 ring-line">{viewer.initials}</span>
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-panel-2 text-[16px] font-semibold text-brand ring-1 ring-line">{viewer.initials}</span>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[17px] font-semibold tracking-[-0.015em]">{viewer.displayName}</div>
-          <div className="truncate text-[13.5px] text-fg-2">{viewer.email}</div>
+          <div className="truncate text-[15px] font-semibold tracking-[-0.015em]">{viewer.displayName}</div>
+          <div className="truncate text-[13px] text-fg-2">{viewer.email}</div>
           <div className="caption mt-0.5">Member since {fmtDate(viewer.createdAt)}</div>
         </div>
         <Link href="/account/profile" className="btn">Edit profile</Link>
       </section>
 
       <section className="card">
-        <div className="flex flex-wrap items-start justify-between gap-4 px-5 py-5">
+        <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-3.5">
           <div>
             <div className="caption">Current plan</div>
             <div className="mt-1 flex items-baseline gap-3">
-              <span className="text-[17px] font-semibold tracking-[-0.015em]">{CURRENT_PLAN.name}</span>
+              <span className="text-[15px] font-semibold tracking-[-0.015em]">{CURRENT_PLAN.name}</span>
               <span className="num text-[14px] text-fg-2">{CURRENT_PLAN.price}</span>
             </div>
-            <p className="page-desc mt-1 max-w-[560px] text-[13.5px]">{CURRENT_PLAN.summary}</p>
+            <p className="page-desc mt-1 max-w-[560px] text-[13px]">{CURRENT_PLAN.summary}</p>
           </div>
           <Link href="/account/billing" className="btn">Plan details</Link>
         </div>
@@ -50,9 +50,9 @@ export default async function AccountOverview() {
           ["Securities watched", items ?? 0, "/watchlist"],
           ["Alerts", "Not available yet", null],
         ].map(([k, v, href]) => (
-          <div key={k as string} className="bg-panel px-5 py-4">
+          <div key={k as string} className="bg-panel px-4 py-3.5">
             <div className="caption">{k}</div>
-            <div className={`mt-1 ${typeof v === "number" ? "num text-[20px] font-semibold tracking-[-0.02em]" : "text-[13.5px] text-fg-3"}`}>{v}</div>
+            <div className={`mt-1 ${typeof v === "number" ? "num text-[18px] font-semibold tracking-[-0.02em]" : "text-[13px] text-fg-3"}`}>{v}</div>
             {href && <Link href={href as string} className="mt-1 inline-block text-[12.5px] text-brand hover:underline">Open watchlist</Link>}
           </div>
         ))}
@@ -68,10 +68,10 @@ export default async function AccountOverview() {
             ["Data & Privacy", "Export your data or delete your account", "/account/data", "lock"],
           ] as const).map(([t, d, href, icon]) => (
             <li key={t} className="bg-panel">
-              <Link href={href} className="group flex items-start gap-3 px-5 py-4 transition-colors duration-[var(--t-fast)] hover:bg-hover">
+              <Link href={href} className="group flex items-start gap-3 px-4 py-3.5 transition-colors duration-[var(--t-fast)] hover:bg-hover">
                 <Icon name={icon} className="mt-0.5 h-[16px] w-[16px] text-fg-3" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[13.5px] font-medium">{t}</span>
+                  <span className="block text-[13px] font-medium">{t}</span>
                   <span className="block text-[12.5px] text-fg-2">{d}</span>
                 </span>
                 <Icon name="chevronRight" className="mt-0.5 h-[15px] w-[15px] text-fg-3" />

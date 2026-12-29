@@ -34,7 +34,7 @@ export function AskPanel({ ws, changes, since, go }: { ws: Workspace; changes: C
       <div className="flex max-h-[520px] flex-col divide-y divide-line overflow-y-auto" aria-live="polite">
         {log.map((a, i) => (
           <article key={log.length - i} className="px-4 py-3">
-            <h3 className="text-[12.5px] font-[600] text-fg">{a.question}</h3>
+            <h3 className="text-[12.5px] font-[560] text-fg">{a.question}</h3>
             <ul className="mt-1 flex flex-col gap-1 text-[12.5px] leading-snug text-fg-2">{a.lines.map((l, j) => <li key={j}>{l}</li>)}</ul>
             {a.tab && <button className="mt-1.5 text-[12px] text-brand hover:underline" onClick={() => go(a.tab!)}>Open {a.tab} →</button>}
           </article>

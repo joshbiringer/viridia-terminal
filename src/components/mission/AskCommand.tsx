@@ -63,19 +63,19 @@ export function AskCommand({ market, improving, watchlist, setups }: {
 
   return (
     <section ref={boxRef} className="card overflow-hidden" aria-label="Ask Viridia">
-      <form onSubmit={submit} className="flex items-center gap-3 px-4 py-3">
+      <form onSubmit={submit} className="flex items-center gap-3 px-4 py-1.5">
         <ViridiaMark size={18} className="shrink-0 text-brand" />
         <input
-          className="h-9 min-w-0 flex-1 bg-transparent text-[14.5px] outline-none placeholder:text-fg-3"
+          className="h-9 min-w-0 flex-1 bg-transparent text-[13.5px] outline-none placeholder:text-fg-3"
           value={draft} onChange={(e) => setDraft(e.target.value)}
           placeholder="Ask Viridia: explain the market, compare two tickers, or type a ticker" aria-label="Ask Viridia"
         />
         <button type="submit" className="btn pri sm" disabled={!draft.trim()}>Ask</button>
       </form>
-      <div className="flex flex-wrap gap-1.5 border-t border-line px-4 py-2.5">
+      <div className="flex flex-wrap gap-1.5 border-t border-line px-4 py-2">
         {SUGGESTED_PROMPTS.map((p) => (
           <button key={p} onClick={() => run(p)} aria-pressed={asked === p}
-            className={`inline-flex h-7 items-center rounded-full border px-3 text-[12.5px] transition-colors ${asked === p ? "border-brand bg-[var(--accent-bg)] text-brand" : "border-line text-fg-2 hover:border-line-2 hover:text-fg"}`}>
+            className={`inline-flex h-[26px] items-center rounded-[var(--r-sm)] border px-2.5 pointer-coarse:h-9 text-[12.5px] transition-colors ${asked === p ? "border-brand bg-[var(--accent-bg)] text-brand" : "border-line text-fg-2 hover:border-line-2 hover:text-fg"}`}>
             {p}
           </button>
         ))}
@@ -95,10 +95,10 @@ export function AskCommand({ market, improving, watchlist, setups }: {
 }
 
 function ResultView({ r }: { r: Result }) {
-  if (r.kind === "loading") return <p className="text-[13.5px] text-fg-2">Loading {r.title}…</p>;
+  if (r.kind === "loading") return <p className="text-[13px] text-fg-2">Loading {r.title}…</p>;
   if (r.kind === "unknown") {
     return (
-      <div className="text-[13.5px] leading-relaxed text-fg-2">
+      <div className="text-[13px] leading-relaxed text-fg-2">
         <h3 className="mb-1 font-semibold text-fg">That one isn&apos;t something Viridia can answer from its data</h3>
         Try one of the prompts above, type a ticker to preview it, or &ldquo;compare&rdquo; two tickers. For a single security&apos;s wave
         count, open it and use Ask Viridia there.
@@ -110,7 +110,7 @@ function ResultView({ r }: { r: Result }) {
       <div>
         <h3 className="mb-1.5 text-[14px] font-semibold">{r.title}</h3>
         {r.lines.length ? (
-          <ul className="flex flex-col gap-1.5 text-[13.5px] leading-snug">
+          <ul className="flex flex-col gap-1.5 text-[13px] leading-snug">
             {r.lines.map((l, i) => (
               <li key={i} className="text-fg-2">
                 {l.symbol && <TickerButton symbol={l.symbol} className="tk mr-2 text-fg hover:text-brand" />}
@@ -118,7 +118,7 @@ function ResultView({ r }: { r: Result }) {
               </li>
             ))}
           </ul>
-        ) : <p className="text-[13.5px] text-fg-2">{r.empty}</p>}
+        ) : <p className="text-[13px] text-fg-2">{r.empty}</p>}
         {r.more && <Link href={r.more.href} className="mt-2 inline-block text-[13px] text-brand hover:underline">{r.more.label} →</Link>}
       </div>
     );

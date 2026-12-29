@@ -155,7 +155,7 @@ export function Onboarding({ userId, firstName, stocks, etfs }: { userId: string
               <div className="caption mb-2">Your watchlist · {picked.length}</div>
               <ul className="flex flex-col divide-y divide-line">
                 {picked.map((p) => (
-                  <li key={p.id} className="flex items-center gap-3 py-2 text-[13.5px]">
+                  <li key={p.id} className="flex items-center gap-3 py-2 text-[13px]">
                     <span className="tk w-14">{p.symbol}</span><span className="min-w-0 flex-1 truncate text-fg-2">{p.name}</span>
                     <button className="btn ghost sm px-2" aria-label={`Remove ${p.symbol}`} onClick={() => toggle(p)}><Icon name="x" className="h-3.5 w-3.5" /></button>
                   </li>

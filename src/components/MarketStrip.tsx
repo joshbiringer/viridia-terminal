@@ -14,13 +14,13 @@ export function MarketStrip({ rows }: { rows: OverviewRow[] }) {
         return (
           <Link
             key={m.symbol} href={stockHref(m.symbol)}
-            className="group flex flex-col gap-1 bg-panel px-5 py-4 transition-colors hover:bg-hover"
+            className="group flex flex-col gap-1 bg-panel px-4 py-3.5 transition-colors hover:bg-hover"
           >
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[13px] font-medium text-fg-2">{m.label}</span>
               <span className="text-[11.5px] text-fg-3">{m.symbol}</span>
             </div>
-            <div className="num text-[20px] font-[600] tracking-[-0.02em]">{r ? fmtPrice(r.close) : "—"}</div>
+            <div className="num text-[18px] font-[560] tracking-[-0.02em]">{r ? fmtPrice(r.close) : "—"}</div>
             <div className="flex items-end justify-between gap-2">
               <span className={`num text-[13px] font-medium ${chg == null ? "text-fg-3" : chg >= 0 ? "text-pos" : "text-neg"}`}>{pct(chg)}</span>
               {r && <Sparkline values={r.spark} width={84} height={26} />}

@@ -58,11 +58,11 @@ export function WatchlistView({ userId, initial, asOf }: { userId: string; initi
 
   return (
     <div className="card">
-      <div className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3.5">
+      <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3.5">
         <div className="w-full sm:max-w-[360px]"><SecuritySearch onPick={add} exclude={rows.map((r) => r.security_id)} placeholder="Add a ticker or company…" /></div>
         <span className="caption ml-auto">{rows.length} {rows.length === 1 ? "security" : "securities"}{asOf ? ` · close ${fmtDate(asOf)}` : ""}</span>
       </div>
-      {err && <p className="border-b border-line px-5 py-2.5 text-[13px] text-neg">{err}</p>}
+      {err && <p className="border-b border-line px-4 py-2.5 text-[13px] text-neg">{err}</p>}
       {rows.length === 0 ? (
         <EmptyState
           icon="watchlist" title="Build your market radar"

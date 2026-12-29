@@ -47,7 +47,7 @@ export function ModuleExplorer({ modules }: { modules: Module[] }) {
         {modules.map((m, i) => (
           <li key={m.name} className="f-row">
             <button type="button" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full items-center gap-5 py-5 text-left">
-              <span className={`f-subheading flex-1 ${open === i ? "font-[600]" : ""}`}>{m.name}</span>
+              <span className={`f-subheading flex-1 ${open === i ? "font-[560]" : ""}`}>{m.name}</span>
               <Plus open={open === i} />
             </button>
             {open === i && <div className="pb-8 pt-1 lg:hidden"><Detail m={m} /></div>}

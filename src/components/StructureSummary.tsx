@@ -21,10 +21,10 @@ export function StructureSummary({ snap, swings }: { snap: Snapshot | null; swin
   return (
     <aside className="card flex flex-col">
       <div className="card-h"><h2 className="card-t">Market structure</h2></div>
-      <div className="flex flex-col gap-6 px-5 py-5">
+      <div className="flex flex-col gap-6 px-4 py-3.5">
         <div>
           <div className="label">Trend</div>
-          <div className="mt-1.5 text-[22px] font-[620] tracking-[-0.025em]">
+          <div className="mt-1.5 text-[20px] font-[560] tracking-[-0.025em]">
             {snap ? <TrendLabel trend={snap.trend} /> : <span className="text-fg-3">No history</span>}
           </div>
           <p className="mt-1 text-[12.5px] text-fg-3">{snap?.trend === "insufficient" ? "Needs 200 sessions; history is still loading." : "Moving-average classification."}</p>
@@ -59,7 +59,7 @@ export function StructureSummary({ snap, swings }: { snap: Snapshot | null; swin
         <SwingSection swings={swings} />
 
         <div className="border-t border-line pt-5">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium">
+          <div className="flex items-center gap-2 text-[13px] font-medium">
             <span className="h-2.5 w-2.5 rounded-[3px] bg-brand" aria-hidden /> Elliott Wave
           </div>
           <p className="mt-1.5 text-[13px] leading-relaxed text-fg-2">
@@ -78,7 +78,7 @@ function Metric({ k, v, tone }: { k: string; v: string; tone?: number | null }) 
   return (
     <div>
       <dt className="text-[12.5px] text-fg-3">{k}</dt>
-      <dd className={`num mt-0.5 text-[16px] font-[600] tracking-[-0.015em] ${tone == null ? "" : tone >= 0 ? "text-pos" : "text-neg"}`}>{v}</dd>
+      <dd className={`num mt-0.5 text-[15px] font-[560] tracking-[-0.015em] ${tone == null ? "" : tone >= 0 ? "text-pos" : "text-neg"}`}>{v}</dd>
     </div>
   );
 }

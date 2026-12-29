@@ -74,10 +74,10 @@ export function DrawerProvider({ children }: { children: ReactNode }) {
         style={{ boxShadow: symbol ? "var(--shadow-lg)" : undefined }}
         aria-label={symbol ? `${symbol} preview` : "Security preview"} aria-hidden={!symbol} inert={!symbol}
       >
-        <div className="flex items-start gap-3 border-b border-line px-5 py-4">
+        <div className="flex items-start gap-3 border-b border-line px-4 py-3.5">
           <div className="min-w-0 flex-1">
             <div className="flex items-baseline gap-2">
-              <span className="text-[18px] font-[650] tracking-[-0.02em]">{symbol}</span>
+              <span className="text-[16px] font-[560] tracking-[-0.02em]">{symbol}</span>
               {shown?.exchange && <span className="text-[12px] text-fg-3">{shown.exchange}</span>}
             </div>
             <div className="truncate text-[13px] text-fg-2">{shown?.name ?? (err ? "" : "Loading…")}</div>
@@ -85,11 +85,11 @@ export function DrawerProvider({ children }: { children: ReactNode }) {
           <button ref={closeRef} className="btn ghost sm px-2" onClick={close} aria-label="Close preview"><Icon name="x" /></button>
         </div>
         <div className="flex-1 overflow-y-auto">
-          {err ? <p className="px-5 py-6 text-[13.5px] text-fg-2">{err}</p>
-            : shown ? <PreviewBody p={shown} /> : <div className="px-5 py-6"><div className="h-24 animate-pulse rounded-[var(--r-md)] bg-hover" /></div>}
+          {err ? <p className="px-4 py-6 text-[13px] text-fg-2">{err}</p>
+            : shown ? <PreviewBody p={shown} /> : <div className="px-4 py-6"><div className="h-24 animate-pulse rounded-[var(--r-md)] bg-hover" /></div>}
         </div>
         {symbol && !err && (
-          <div className="flex gap-2 border-t border-line px-5 py-3.5">
+          <div className="flex gap-2 border-t border-line px-4 py-3.5">
             <Link href={stockHref(symbol)} className="btn pri flex-1 justify-center">Open research</Link>
             <Link href={`${stockHref(symbol)}?ask=1`} className="btn flex-1 justify-center"><ViridiaMark size={14} /> Ask Viridia</Link>
             {shown && <WatchButton securityId={shown.id} symbol={shown.symbol} />}
@@ -104,7 +104,7 @@ function Row({ k, v, note, tone }: { k: string; v: ReactNode; note?: ReactNode; 
   return (
     <div className="flex items-baseline gap-3 py-1.5">
       <dt className="text-[12.5px] text-fg-3">{k}</dt>
-      <dd className={`num ml-auto text-right text-[13px] font-[560] ${tone === "pos" ? "text-pos" : tone === "neg" ? "text-neg" : ""}`} style={tone === "warn" ? { color: "var(--warn)" } : undefined}>
+      <dd className={`num ml-auto text-right text-[13px] font-[500] ${tone === "pos" ? "text-pos" : tone === "neg" ? "text-neg" : ""}`} style={tone === "warn" ? { color: "var(--warn)" } : undefined}>
         {v}{note && <div className="text-[11.5px] font-normal text-fg-3">{note}</div>}
       </dd>
     </div>
@@ -123,10 +123,10 @@ function PreviewBody({ p }: { p: SecurityPreview }) {
   const band = confidenceBand(d?.score);
   const last = p.history[0], before = p.history[1];
   return (
-    <div className="flex flex-col gap-4 px-5 py-4">
+    <div className="flex flex-col gap-4 px-4 py-3.5">
       <div className="flex items-end gap-4">
         <div>
-          <div className="num text-[26px] font-[650] leading-none tracking-[-0.03em]">{fmtPrice(p.close)}</div>
+          <div className="num text-[22px] font-[560] leading-none tracking-[-0.03em]">{fmtPrice(p.close)}</div>
           <div className={`num mt-1 text-[13px] font-medium ${toneOf(r.d1) === "pos" ? "text-pos" : "text-neg"}`}>{fmtPct(r.d1, 2)} <span className="font-normal text-fg-3">day</span></div>
         </div>
         {p.spark && p.spark.length > 1 && <Sparkline values={p.spark} width={170} height={44} className="ml-auto" />}
@@ -136,7 +136,7 @@ function PreviewBody({ p }: { p: SecurityPreview }) {
         {([["1 week", r.w1], ["1 month", r.m1], ["52-wk position", null]] as [string, number | null][]).map(([k, v], i) => (
           <div key={k} className="rounded-[var(--r-md)] border border-line px-2 py-2">
             <dt className="text-[11.5px] text-fg-3">{k}</dt>
-            <dd className={`num text-[13px] font-[600] ${i < 2 ? (toneOf(v) === "pos" ? "text-pos" : v == null ? "" : "text-neg") : ""}`}>
+            <dd className={`num text-[13px] font-[560] ${i < 2 ? (toneOf(v) === "pos" ? "text-pos" : v == null ? "" : "text-neg") : ""}`}>
               {i < 2 ? fmtPct(v) : p.high_52w && p.low_52w && p.close ? `${Math.round(((p.close - p.low_52w) / (p.high_52w - p.low_52w || 1)) * 100)}%` : "—"}
             </dd>
           </div>

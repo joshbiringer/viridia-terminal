@@ -30,7 +30,7 @@ function CountRow({ c, label, on, onPick, disabled }: { c: ChartCount | null; la
       </span>
       {c ? (
         <>
-          <span className="text-[13.5px] font-[600]">
+          <span className="text-[13px] font-[560]">
             {PATTERN_LABEL[c.pattern as CandidatePattern] ?? c.pattern} {c.direction === "up" ? "up" : "down"}{c.complete ? ", complete" : ""}
           </span>
           <span className="text-[12px] text-fg-2">
@@ -91,7 +91,7 @@ export function ResearchRail() {
           <ul className="pb-1.5">
             {rows.map((l, i) => l.kind === "close" ? (
               <li key="close" className="mx-2 my-0.5 flex items-center gap-2 rounded-[var(--r-sm)] bg-hover px-2 py-1 text-[12.5px]">
-                <span className="font-medium">Last close</span><span className="num ml-auto font-[620]">{px(l.price)}</span><span className="w-[52px]" />
+                <span className="font-medium">Last close</span><span className="num ml-auto font-[560]">{px(l.price)}</span><span className="w-[52px]" />
               </li>
             ) : (
               <li key={i} className="flex items-center gap-2 px-4 py-1 text-[12.5px]" title={"label" in l ? l.label : undefined}>
@@ -108,8 +108,8 @@ export function ResearchRail() {
       <div className="flex flex-col gap-2 border-b border-line px-4 py-3">
         <div className="flex items-baseline gap-2">
           <span className="text-[12px] text-fg-3">Confluence</span>
-          <span className="text-[13.5px] font-[620]" style={{ color: CLASS_TONE[c.classification] }}>{CLASS_LABEL[c.classification]}</span>
-          <span className="num ml-auto text-[13px] font-[620]">{c.index > 0 ? "+" : ""}{c.index}</span>
+          <span className="text-[13px] font-[560]" style={{ color: CLASS_TONE[c.classification] }}>{CLASS_LABEL[c.classification]}</span>
+          <span className="num ml-auto text-[13px] font-[560]">{c.index > 0 ? "+" : ""}{c.index}</span>
         </div>
         <span className="relative h-1.5 rounded-full" style={{ background: "linear-gradient(90deg, var(--neg) 0%, var(--hover) 50%, var(--pos-chart) 100%)" }} aria-hidden>
           <span className="absolute -top-1 h-3.5 w-1 -translate-x-1/2 rounded-sm bg-[var(--text)]" style={{ left: `${(c.index + 100) / 2}%` }} />

@@ -19,10 +19,10 @@ export function ViridiaMark({ size = 22, className = "", title }: { size?: numbe
 export function ViridiaLockup({ compact = false, light = false }: { compact?: boolean; light?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-2 ${light ? "text-white" : "text-fg"}`}>
-      <span className={`inline-flex items-center justify-center rounded-full ${compact ? "h-7 w-7" : "h-8 w-8"} ${light ? "bg-white/15" : "bg-ink text-panel"}`}>
-        <ViridiaMark size={compact ? 15 : 17} />
+      <span className={`inline-flex items-center justify-center rounded-full ${compact ? "h-6 w-6" : "h-7 w-7"} ${light ? "bg-white/15" : "bg-ink text-panel"}`}>
+        <ViridiaMark size={compact ? 13 : 15} />
       </span>
-      <span className={`leading-none tracking-[-0.02em] ${compact ? "text-[16px]" : "text-[18px]"} font-[600]`}>Viridia</span>
+      <span className={`leading-none tracking-[-0.02em] ${compact ? "text-[15px]" : "text-[16px]"} font-[560]`}>Viridia</span>
     </span>
   );
 }

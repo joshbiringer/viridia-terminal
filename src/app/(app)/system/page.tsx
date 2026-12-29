@@ -58,7 +58,7 @@ export default async function SystemPage() {
 
       <section className="card">
         <div className="card-h"><h2 className="card-t">Engine versions</h2><span className="card-s">Not shown anywhere else in the product</span></div>
-        <div className="flex flex-wrap gap-2 px-5 py-3">{VERSIONS.map((v) => <span key={v} className="chip num">{v}</span>)}</div>
+        <div className="flex flex-wrap gap-2 px-4 py-3">{VERSIONS.map((v) => <span key={v} className="chip num">{v}</span>)}</div>
       </section>
 
       <section className="card">
@@ -86,7 +86,7 @@ export default async function SystemPage() {
           <h2 className="card-t">Data integrity</h2>
           <span className="card-s">Last run {when(s.integrity?.ran_at)} · recent 65 days of daily bars, coverage and master data</span>
         </div>
-        <div className="flex flex-wrap gap-2 border-b border-line px-5 py-3 text-[12.5px]">
+        <div className="flex flex-wrap gap-2 border-b border-line px-4 py-3 text-[12.5px]">
           {groups.length ? groups.map(([k, n]) => <span key={k} className="chip">{CHECK_LABEL[k] ?? k}: <b className="num ml-1">{fmtInt(n)}</b></span>) : <span className="text-fg-3">No findings.</span>}
         </div>
         <div className="max-h-[520px] overflow-auto">
@@ -109,7 +109,7 @@ export default async function SystemPage() {
 
       <section className="card">
         <div className="card-h"><h2 className="card-t">Largest tables</h2></div>
-        <ul className="grid gap-x-8 gap-y-1 px-5 py-3 text-[13px] sm:grid-cols-2">
+        <ul className="grid gap-x-8 gap-y-1 px-4 py-3 text-[13px] sm:grid-cols-2">
           {s.tables.map((t) => <li key={t.name} className="flex justify-between gap-4"><span className="font-mono text-[12.5px]">{t.name}</span><span className="num text-fg-2">{mb(t.bytes)}</span></li>)}
         </ul>
       </section>
@@ -119,9 +119,9 @@ export default async function SystemPage() {
 
 function Stat({ k, v, note }: { k: string; v: string; note: string }) {
   return (
-    <div className="bg-panel px-5 py-3">
+    <div className="bg-panel px-4 py-3">
       <div className="text-[12px] text-fg-3">{k}</div>
-      <div className="num text-[16px] font-[650]">{v}</div>
+      <div className="num text-[15px] font-[560]">{v}</div>
       <div className="text-[12px] text-fg-3">{note}</div>
     </div>
   );

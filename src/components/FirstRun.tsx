@@ -8,9 +8,9 @@ import { Icon } from "./Icon";
  */
 export function FirstRun({ signedIn, name, suggestions }: { signedIn: boolean; name: string | null; suggestions: { symbol: string; name: string }[] }) {
   return (
-    <section className="grid gap-6 rounded-[var(--r-lg)] border border-line bg-panel px-6 py-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+    <section className="grid gap-6 rounded-[var(--r-lg)] border border-line bg-panel px-4 py-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div>
-        <h2 className="section-title text-[16px]">
+        <h2 className="section-title text-[15px]">
           {signedIn ? `Welcome to Viridia${name ? `, ${name}` : ""}. Let's analyze your first market.` : "See the structure behind any market."}
         </h2>
         <p className="page-desc mt-1 max-w-[640px]">

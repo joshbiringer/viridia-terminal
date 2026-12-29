@@ -27,7 +27,7 @@ export default function HelpPage() {
           <h2 className="section-title">Keyboard shortcuts</h2>
           <dl className="mt-3 divide-y divide-line border-y border-line">
             {SHORTCUTS.map(([keys, what]) => (
-              <div key={what} className="flex items-center justify-between gap-6 py-3 text-[13.5px]">
+              <div key={what} className="flex items-center justify-between gap-6 py-3 text-[13px]">
                 <dt className="text-fg-2">{what}</dt>
                 <dd className="flex flex-none gap-1">{keys.map((k) => <kbd key={k}>{k}</kbd>)}</dd>
               </div>
@@ -40,7 +40,7 @@ export default function HelpPage() {
             {TOPICS.map(([t, body, href]) => (
               <li key={t}>
                 <Link href={href} className="group block py-3.5">
-                  <span className="flex items-center justify-between text-[13.5px] font-medium">{t}<span className="text-fg-3 transition-transform duration-[var(--t-fast)] group-hover:translate-x-0.5">→</span></span>
+                  <span className="flex items-center justify-between text-[13px] font-medium">{t}<span className="text-fg-3 transition-transform duration-[var(--t-fast)] group-hover:translate-x-0.5">→</span></span>
                   <span className="mt-0.5 block text-[13px] text-fg-2">{body}</span>
                 </Link>
               </li>

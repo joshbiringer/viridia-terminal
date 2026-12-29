@@ -75,7 +75,7 @@ export function StructureGlance({
       </div>
 
       {!g ? (
-        <div className="px-5 py-6">
+        <div className="px-4 py-6">
           <p className="text-[14px] font-medium">No rule-valid wave count at {DEGREE_LABEL[degree].toLowerCase()} degree</p>
           <p className="mt-1 max-w-[640px] text-[13px] leading-relaxed text-fg-2">
             {glances?.auto
@@ -88,7 +88,7 @@ export function StructureGlance({
         <>
           <Context g={g} close={close} weekly={weekly} />
           {g.closeCall && (
-            <p className="flex items-start gap-2 border-b border-line px-5 py-2.5 text-[12.5px]" style={{ background: "var(--alt-soft)", color: "var(--alt)" }}>
+            <p className="flex items-start gap-2 border-b border-line px-4 py-2.5 text-[12.5px]" style={{ background: "var(--alt-soft)", color: "var(--alt)" }}>
               <b className="font-semibold">Close call.</b>
               <span>The top two counts are within {g.preferred.score - (g.alternate?.score ?? 0)} points. Treat the structure as unresolved until one is invalidated.</span>
             </p>
@@ -97,7 +97,7 @@ export function StructureGlance({
             <CountPanel kind="preferred" c={g.preferred} full={preferred} />
             <Levels g={g.preferred} close={close} zone={nearest} />
             {g.alternate ? <CountPanel kind="alternate" c={g.alternate} full={alternate} /> : (
-              <div className="bg-panel px-5 py-5">
+              <div className="bg-panel px-4 py-3.5">
                 <div className="label">Alternate count</div>
                 <p className="mt-2 text-[13px] leading-relaxed text-fg-2">
                   {g.valid > 1
@@ -120,13 +120,13 @@ function CountPanel({ kind, c, full }: { kind: "preferred" | "alternate"; c: Gla
   const arrow = c.waveDirection === "up" ? "↑" : "↓";
   const labels = full ? full.points.slice(1).map((p) => p.label).join("-") : null;
   return (
-    <div className="flex flex-col gap-3 bg-panel px-5 py-5">
+    <div className="flex flex-col gap-3 bg-panel px-4 py-3.5">
       <div className="flex items-center gap-2">
         <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: main ? "var(--wave)" : "var(--alt)" }} aria-hidden />
         <span className="label">{main ? "Preferred count" : "Alternate count"}</span>
       </div>
       <div>
-        <div className={`${main ? "text-[19px]" : "text-[16px]"} font-[620] leading-snug tracking-[-0.02em]`}>
+        <div className={`${main ? "text-[19px]" : "text-[15px]"} font-[560] leading-snug tracking-[-0.02em]`}>
           {PATTERN_LABEL[c.pattern]} {c.direction}
           <span className="text-fg-3"> · </span>
           {c.complete ? <>complete, next move {c.waveDirection} {arrow}</> : <>wave {c.wave} {arrow}</>}
@@ -148,7 +148,7 @@ function Confidence({ score, band, detail }: { score: number; band: ConfidenceBa
     <div className="mt-auto">
       <div className="flex items-baseline gap-2">
         <span className="text-[12.5px] text-fg-3">Pattern Confidence</span>
-        <span className="num ml-auto text-[15px] font-[650]">{score}</span>
+        <span className="num ml-auto text-[14px] font-[560]">{score}</span>
         <span className={`chip ${BAND_TONE[band]}`}>{BAND_LABEL[band]}</span>
       </div>
       <div className="bar mt-1.5" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={score} aria-label="Pattern Confidence">
@@ -162,7 +162,7 @@ function Confidence({ score, band, detail }: { score: number; band: ConfidenceBa
 function Levels({ g, close, zone }: { g: GlanceCount; close: number | null; zone: ConfluenceZone | null }) {
   const holdD = dist(g.hold, close), tgtD = dist(g.target?.price ?? null, close);
   return (
-    <div className="flex flex-col gap-4 bg-panel px-5 py-5">
+    <div className="flex flex-col gap-4 bg-panel px-4 py-3.5">
       <div className="label">Key levels, preferred count</div>
       {g.hold == null && g.reassess != null ? (
         <Level
@@ -201,7 +201,7 @@ function Context({ g, close, weekly }: { g: Glance; close: number | null; weekly
   const dir = g.preferred.waveDirection;
   const withCount = move != null && (dir === "up" ? move > 0 : move < 0);
   return (
-    <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line px-5 py-2.5 text-[12.5px] text-fg-2">
+    <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line px-4 py-2.5 text-[12.5px] text-fg-2">
       {move != null && (
         <span>
           Since the count&apos;s last pivot ({fmtPrice(g.preferred.last.price)}, {fmtDate(g.preferred.last.ts)}) price has moved{" "}
@@ -234,7 +234,7 @@ function Level({ name, value, delta, note, tone }: { name: string; value: string
         <span className="text-fg-3">{name}</span>
         {delta != null && <span className="num ml-auto text-fg-3">{pct(delta, 1)} from close</span>}
       </div>
-      <div className="num mt-0.5 text-[16px] font-[620] tracking-[-0.015em]" style={tone ? { color: `var(--${tone})` } : undefined}>{value}</div>
+      <div className="num mt-0.5 text-[15px] font-[560] tracking-[-0.015em]" style={tone ? { color: `var(--${tone})` } : undefined}>{value}</div>
       <p className="text-[12px] leading-snug text-fg-3">{note}</p>
     </div>
   );
@@ -244,7 +244,7 @@ function Evidence({ c }: { c: ClientCandidate }) {
   const f = c.confidence!.factors!;
   const met = f.filter((x) => x.pass), missed = f.filter((x) => !x.pass);
   return (
-    <details className="border-t border-line px-5 py-3.5 text-[12.5px]">
+    <details className="border-t border-line px-4 py-3.5 text-[12.5px]">
       <summary className="cursor-pointer text-fg-2">
         Why this count is preferred <span className="text-fg-3">· {met.length} met, {missed.length} not met</span>
       </summary>

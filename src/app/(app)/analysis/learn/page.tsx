@@ -32,8 +32,8 @@ export default function LearnPage() {
         <div className="min-w-0 flex-1">
           <p className="text-[12px] font-medium text-fg-3">Sources</p>
           {SOURCES.filter((s) => s.kind !== "history").map((s) => (
-            <p key={s.id} className="mt-0.5 text-[13.5px]">
-              <span className="font-[600]">{s.title}</span>, {s.issue} · {s.publisher}{s.authors ? `, edited by ${s.authors}` : ""}{s.asOf ? ` · data through ${fmt(s.asOf)}` : ""}
+            <p key={s.id} className="mt-0.5 text-[13px]">
+              <span className="font-[560]">{s.title}</span>, {s.issue} · {s.publisher}{s.authors ? `, edited by ${s.authors}` : ""}{s.asOf ? ` · data through ${fmt(s.asOf)}` : ""}
               {s.cites && <span className="block text-[12px] text-fg-3">Figures from {s.cites}</span>}
             </p>
           ))}
@@ -54,14 +54,14 @@ export default function LearnPage() {
 
       {TRACKS.map((track) => (
       <section key={track} id={`track-${track === "Elliott Wave" ? "ew" : "context"}`} className="flex scroll-mt-24 flex-col gap-4" aria-label={track}>
-        <h2 className="serif mt-2 text-[28px] leading-none">{track === "Elliott Wave" ? <>Elliott <em>Wave</em></> : <>Market <em>context</em></>}</h2>
+        <h2 className="serif mt-2 text-[24px] leading-none">{track === "Elliott Wave" ? <>Elliott <em>Wave</em></> : <>Market <em>context</em></>}</h2>
         {LESSONS.filter((l) => l.track === track).map((l, i) => {
           const src = sourceOf(l.source);
           return (
             <article key={l.id} id={l.id} className="card scroll-mt-24 overflow-hidden" aria-labelledby={`${l.id}-t`}>
-              <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line px-5 py-3">
+              <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line px-4 py-3">
                 <span className="num text-[12px] text-fg-3">{String(i + 1).padStart(2, "0")}</span>
-                <h2 id={`${l.id}-t`} className="text-[17px] font-[620] tracking-[-0.01em]">{l.title}</h2>
+                <h2 id={`${l.id}-t`} className="text-[15px] font-[560] tracking-[-0.01em]">{l.title}</h2>
                 <span className="chip ml-auto">{l.topic}</span>
               </header>
               <div className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -72,7 +72,7 @@ export default function LearnPage() {
                   </section>
                   <section className="rounded-[var(--r-md)] border-l-2 border-[var(--wave)] bg-panel-2 px-4 py-3">
                     <h3 className="text-[12px] font-medium text-fg-3">{exampleLabel(src)}</h3>
-                    <p className="mt-1 text-[13.5px] leading-relaxed text-fg-2">{l.example}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-fg-2">{l.example}</p>
                   </section>
                   <div className="grid gap-4 md:grid-cols-2">
                     <section>

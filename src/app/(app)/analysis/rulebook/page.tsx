@@ -47,7 +47,7 @@ export default function RulebookPage() {
 
       <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-lg)] border border-line bg-line lg:grid-cols-4">
         {(Object.keys(CATEGORY) as Category[]).map((c) => (
-          <div key={c} className="bg-panel px-5 py-4">
+          <div key={c} className="bg-panel px-4 py-3.5">
             <div className="flex items-center gap-2"><span className={`chip ${CATEGORY[c].chip}`}>{CATEGORY[c].label}</span><span className="num text-[13px] text-fg-3">{counts[c] ?? 0}</span></div>
             <p className="mt-2 text-[12.5px] leading-relaxed text-fg-2">{CATEGORY[c].what}</p>
           </div>
@@ -63,7 +63,7 @@ export default function RulebookPage() {
                 <div className="card-h"><div><h2 className="card-t">{g.title}</h2><p className="card-s mt-0.5">{g.blurb}</p></div></div>
                 <ul className="divide-y divide-[var(--border)]">
                   {rows.map((r) => (
-                    <li key={r.id} className="flex flex-col gap-1.5 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-4">
+                    <li key={r.id} className="flex flex-col gap-1.5 px-4 py-3.5 sm:flex-row sm:items-start sm:gap-4">
                       <span className={`chip ${CATEGORY[r.category].chip} w-fit shrink-0 sm:mt-0.5 sm:w-[84px] sm:justify-center`}>{CATEGORY[r.category].label}</span>
                       <div className="min-w-0 flex-1">
                         <p className="text-[14px] leading-snug">{r.text}</p>
@@ -82,7 +82,7 @@ export default function RulebookPage() {
             </div></div>
             <ul className="divide-y divide-[var(--border)]">
               {Object.entries(PERSONALITY).map(([id, r]) => (
-                <li key={id} className="flex flex-col gap-1.5 px-5 py-3.5 sm:flex-row sm:items-start sm:gap-4">
+                <li key={id} className="flex flex-col gap-1.5 px-4 py-3.5 sm:flex-row sm:items-start sm:gap-4">
                   <span className={`chip ${id.startsWith("personality.") ? "acc" : "fib"} w-fit shrink-0 sm:mt-0.5 sm:w-[84px] sm:justify-center`}>{id.startsWith("personality.") ? "Personality" : "Evidence"}</span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[14px] leading-snug">{r.text}</p>
@@ -97,7 +97,7 @@ export default function RulebookPage() {
         <aside className="flex flex-col gap-6 xl:sticky xl:top-6 xl:self-start">
           <section className="card">
             <div className="card-h"><div><h2 className="card-t">What a check returns</h2><p className="card-s mt-0.5">Illustrative count on a synthetic series</p></div></div>
-            <div className="flex flex-col gap-4 px-5 py-5 text-[13px]">
+            <div className="flex flex-col gap-4 px-4 py-3.5 text-[13px]">
               <p className="text-fg-2">
                 Impulse in wave {ex.inProgress}: origin <span className="num">{EXAMPLE.origin.p.toFixed(2)}</span>, wave 1 high{" "}
                 <span className="num">{EXAMPLE.w1.p.toFixed(2)}</span>, wave 2 low <span className="num">{EXAMPLE.w2.p.toFixed(2)}</span>.
@@ -124,7 +124,7 @@ export default function RulebookPage() {
               </p>
             </div>
           </section>
-          <section className="card px-5 py-5 text-[13px] leading-relaxed text-fg-2">
+          <section className="card px-4 py-3.5 text-[13px] leading-relaxed text-fg-2">
             <p><span className="font-medium text-fg">Where counts come from.</span> Candidate counts are built only from confirmed
             pivots, then checked here. A count is shown as of the bar its last pivot was confirmed, so no future price is used.</p>
             <Link href="/data-sources" className="mt-3 inline-block text-brand hover:underline">Build progress</Link>

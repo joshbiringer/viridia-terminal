@@ -42,7 +42,7 @@ export function GlobalPulse({ rows, freshness }: { rows: PulseRow[]; freshness: 
 
   return (
     <section className="card overflow-hidden" aria-labelledby="gp-t">
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5">
+      <header className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2">
         <h2 id="gp-t" className="card-t">Global market pulse</h2>
         <span className="text-[12px] text-fg-3">{freshness.label} · ETF proxies · {PERIODS.find(([k]) => k === period)![1]} change</span>
         <div className="seg ml-auto" role="tablist" aria-label="Change period">
@@ -59,9 +59,9 @@ export function GlobalPulse({ rows, freshness }: { rows: PulseRow[]; freshness: 
           const v = ch(reg.symbol);
           return (
             <li key={reg.hub} className="min-w-[210px] flex-1 snap-start bg-panel sm:min-w-0">
-              <button onClick={() => open(reg.symbol)} className="flex h-full w-full flex-col gap-1.5 px-3.5 py-2.5 text-left transition-colors hover:bg-hover" title={`${hub.exchange}. ${reg.label} read through ${reg.symbol}.`}>
+              <button onClick={() => open(reg.symbol)} className="flex h-full w-full flex-col gap-1.5 px-4 py-2 text-left transition-colors hover:bg-hover" title={`${hub.exchange}. ${reg.label} read through ${reg.symbol}.`}>
                 <span className="flex items-center gap-2">
-                  <span className="whitespace-nowrap text-[13px] font-[600]">{hub.city}</span>
+                  <span className="whitespace-nowrap text-[13px] font-[560]">{hub.city}</span>
                   <span className="hidden truncate text-[11px] text-fg-3 xl:inline">{SHORT[hub.id]}</span>
                   <span className="num ml-auto whitespace-nowrap text-[12px] text-fg-2">{st?.localTime ?? <span className="skel inline-block h-3 w-12 align-middle" />}</span>
                 </span>
@@ -81,7 +81,7 @@ export function GlobalPulse({ rows, freshness }: { rows: PulseRow[]; freshness: 
                   ) : <span className="skel h-3 w-24" />}
                 </span>
                 <span className="flex items-baseline gap-1.5 text-[11.5px] text-fg-3">
-                  <span>{reg.label}</span><span className="tk text-[11px] text-fg-3">{reg.symbol}</span>
+                  <span className="min-w-0 truncate">{reg.label}</span><span className="tk text-[11px] text-fg-3">{reg.symbol}</span>
                   <span className={`num ml-auto text-[12.5px] font-medium ${tone(v)}`}>{fmtPct(v, digits)}</span>
                 </span>
               </button>
@@ -97,16 +97,16 @@ export function GlobalPulse({ rows, freshness }: { rows: PulseRow[]; freshness: 
           const v = ch(it.symbol);
           return (
             <li key={it.symbol} className="bg-panel">
-              <button onClick={() => open(it.symbol)} disabled={!r} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-3 sm:px-4 text-left transition-colors hover:bg-hover">
+              <button onClick={() => open(it.symbol)} disabled={!r} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-2.5 text-left transition-colors hover:bg-hover">
                 <span className="min-w-0">
                   <span className="flex items-center gap-1.5 text-[12.5px] text-fg-2">
                     {r?.trend && <span className="dot" style={{ background: TREND_DOT[r.trend] }} title={TREND_LABEL[r.trend]} />}
-                    {it.label} <span className="tk text-[11px] text-fg-3">{it.symbol}</span>
+                    <span className="min-w-0 truncate">{it.label}</span> <span className="tk text-[11px] text-fg-3">{it.symbol}</span>
                   </span>
-                  <span className="num mt-0.5 block text-[19px] font-[620] leading-tight tracking-[-0.02em]">{r ? fmtPrice(r.close) : "—"}</span>
+                  <span className="num mt-0.5 block text-[16px] font-[560] leading-tight tracking-[-0.02em]">{r ? fmtPrice(r.close) : "—"}</span>
                   <span className={`num text-[12.5px] font-medium ${tone(v)}`}>{fmtPct(v, digits)}</span>
                 </span>
-                {r && r.spark.length > 1 ? <Sparkline values={r.spark} width={84} height={34} className="hidden sm:block" /> : <span className="hidden w-[84px] sm:block" />}
+                {r && r.spark.length > 1 ? <Sparkline values={r.spark} width={72} height={28} className="hidden md:block" /> : <span className="hidden w-[72px] md:block" />}
               </button>
             </li>
           );

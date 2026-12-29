@@ -79,7 +79,7 @@ export default async function SetupsPage({ searchParams }: { searchParams: Promi
       />
 
       <section className="card">
-        <nav className="flex flex-wrap gap-2 border-b border-line px-5 py-4" aria-label="Quick filters">
+        <nav className="flex flex-wrap gap-2 border-b border-line px-4 py-3.5" aria-label="Quick filters">
           {([["Bullish", { side: "buy" }], ["Bearish", { side: "sell" }], ["Active now", { status: "active" }],
              ["Waiting for a pullback", { status: "waiting" }], ["With the weekly count", { wk: "with" }], ["No negative records", { rec: "ok" }], ["Wave 3 under way", { kind: "wave3" }], ["2 : 1 or better", { rr: "2" }]] as [string, Params][])
             .map(([label, patch]) => {
@@ -94,7 +94,7 @@ export default async function SetupsPage({ searchParams }: { searchParams: Promi
             })}
         </nav>
 
-        <form action="/setups" className="grid grid-cols-2 gap-3 border-b border-line px-5 py-4 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-[repeat(10,minmax(0,1fr))_auto]">
+        <form action="/setups" className="grid grid-cols-2 gap-3 border-b border-line px-4 py-3.5 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-[repeat(10,minmax(0,1fr))_auto]">
           <Select name="side" label="Side" value={side} options={SIDES} />
           <Select name="status" label="Status" value={status} options={STATUSES} />
           <Select name="kind" label="Setup" value={kind} options={KINDS} />
@@ -111,7 +111,7 @@ export default async function SetupsPage({ searchParams }: { searchParams: Promi
           </div>
         </form>
 
-        <div className="flex flex-wrap items-center gap-3 px-5 py-3 text-[13px]">
+        <div className="flex flex-wrap items-center gap-3 px-4 py-3 text-[13px]">
           <span className="num font-medium">{fmtInt(total)} setups</span>
           {heldBack > 0 && <span className="text-fg-3" title="Scenarios whose levels failed a sanity check (distance, ATR, reward/risk, freshness or a suspected split) are not shown">{fmtInt(heldBack)} held back by level checks</span>}
           {recomputing && (
@@ -122,7 +122,7 @@ export default async function SetupsPage({ searchParams }: { searchParams: Promi
         </div>
 
         {rows === null ? (
-          <div className="px-6 py-14 text-center text-fg-2">Setups couldn&apos;t be loaded. Try again in a moment.</div>
+          <div className="px-4 py-14 text-center text-fg-2">Setups couldn&apos;t be loaded. Try again in a moment.</div>
         ) : rows.length ? (
           <div className="overflow-x-auto">
             <table className="t dense">
@@ -178,13 +178,13 @@ export default async function SetupsPage({ searchParams }: { searchParams: Promi
             </table>
           </div>
         ) : (
-          <div className="px-6 py-14 text-center text-fg-2">
+          <div className="px-4 py-14 text-center text-fg-2">
             {filtered ? "No setup matches these filters right now. Setups change as new bars arrive; try loosening a filter." : "No setups yet. They appear as the engine recomputes each security."}
           </div>
         )}
 
         {pages > 1 && (
-          <div className="flex items-center gap-2 border-t border-line px-5 py-3 text-[13px]">
+          <div className="flex items-center gap-2 border-t border-line px-4 py-3 text-[13px]">
             <span className="text-fg-3">Page <span className="num">{page}</span> of <span className="num">{fmtInt(pages)}</span></span>
             <span className="ml-auto flex gap-2">
               {page > 1 && <Link className="btn sm" href={href({ page: String(page - 1) })}>Previous</Link>}

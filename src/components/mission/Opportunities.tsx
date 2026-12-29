@@ -45,7 +45,7 @@ export function Opportunities({ bullish, bearish, per = 5 }: { bullish: SetupRow
                       </span>
                     </span>
                     <span className="flex flex-col items-end gap-1">
-                      <span className="num text-[13px] font-[620]">{r.rr.toFixed(1)} <span className="font-normal text-fg-3">· {r.score ?? "—"}</span></span>
+                      <span className="num text-[13px] font-[560]">{r.rr.toFixed(1)} <span className="font-normal text-fg-3">· {r.score ?? "—"}</span></span>
                       <GradeChip grade={r.grade} avgR={r.kind_avg_r} />
                     </span>
                   </li>

@@ -8,7 +8,7 @@ export function EmptyState({ icon, title, body, children, compact = false }: {
   icon?: IconName; title: string; body: React.ReactNode; children?: React.ReactNode; compact?: boolean;
 }) {
   return (
-    <div className={`flex flex-col items-start gap-3 ${compact ? "px-5 py-6" : "px-6 py-10 sm:px-8"}`}>
+    <div className={`flex flex-col items-start gap-3 ${compact ? "px-4 py-6" : "px-4 py-10 sm:px-8"}`}>
       {icon && (
         <span className="flex h-9 w-9 items-center justify-center rounded-[var(--r-md)] bg-panel-2 text-brand ring-1 ring-line">
           <Icon name={icon} className="h-[17px] w-[17px]" />

@@ -40,7 +40,7 @@ export function SetupCard({ setups, reasons, close, record, quality, check }: { 
       </div>
 
       {!s ? (
-        <div className="px-5 py-5">
+        <div className="px-4 py-3.5">
           {raw && flags.length ? (
             <>
               <p className="text-[14px] font-medium">The {DEGREE_LABEL[degree].toLowerCase()}-degree scenario was held back</p>
@@ -70,22 +70,22 @@ export function SetupCard({ setups, reasons, close, record, quality, check }: { 
         </div>
       ) : (
         <div className="grid gap-px bg-line md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
-          <div className="flex flex-col gap-2 bg-panel px-5 py-5">
-            <div className="text-[18px] font-[620] leading-snug tracking-[-0.02em]">{SETUP_LABEL[s.kind]}</div>
+          <div className="flex flex-col gap-2 bg-panel px-4 py-3.5">
+            <div className="text-[16px] font-[560] leading-snug tracking-[-0.02em]">{SETUP_LABEL[s.kind]}</div>
             <p className="text-[13px] leading-relaxed text-fg-2">{SETUP_STORY[s.kind]}</p>
             <p className="mt-auto text-[12.5px] text-fg-3">
               Pattern Confidence <b className="num font-semibold text-fg">{s.score}</b> · {BAND_LABEL[s.band]}
             </p>
           </div>
-          <div className="flex flex-col gap-3.5 bg-panel px-5 py-5">
+          <div className="flex flex-col gap-3.5 bg-panel px-4 py-3.5">
             <Row name="Reference level" value={entryText(s)} d={dist((s.entry.low + s.entry.high) / 2, close)} note={s.entry.zoneCount ? `${s.entry.basis} (${s.entry.zoneCount} relationships)` : s.entry.basis} />
             <Row name="Invalidation" value={fmtPrice(s.stop.price)} d={dist(s.stop.price, close)} note={s.stop.rule ? `${s.stop.basis} (hard rule)` : s.stop.basis} tone="neg" />
             <Row name="Structural target" value={fmtPrice(s.target.price)} d={dist(s.target.price, close)} note={s.target.basis} tone="pos" />
           </div>
-          <div className="flex flex-col gap-3 bg-panel px-5 py-5">
+          <div className="flex flex-col gap-3 bg-panel px-4 py-3.5">
             <div>
               <div className="text-[12.5px] text-fg-3">Reward : risk</div>
-              <div className="num text-[26px] font-[650] tracking-[-0.02em]">{s.rr.toFixed(1)}<span className="text-[15px] text-fg-3"> : 1</span></div>
+              <div className="num text-[22px] font-[560] tracking-[-0.02em]">{s.rr.toFixed(1)}<span className="text-[14px] text-fg-3"> : 1</span></div>
               <p className="text-[12px] text-fg-3">
                 Invalidation {pct(s.riskPct, 1).replace("+", "")} from the reference level
                 {check?.atr ? <> · {(Math.abs((s.entry.low + s.entry.high) / 2 - s.stop.price) / check.atr).toFixed(1)} ATR</> : null}
@@ -116,7 +116,7 @@ function Row({ name, value, d, note, tone }: { name: string; value: string; d: n
         <span className="text-fg-3">{name}</span>
         {d != null && <span className="num ml-auto text-fg-3">{pct(d, 1)} from close</span>}
       </div>
-      <div className="num mt-0.5 text-[16px] font-[620] tracking-[-0.015em]" style={tone ? { color: `var(--${tone})` } : undefined}>{value}</div>
+      <div className="num mt-0.5 text-[15px] font-[560] tracking-[-0.015em]" style={tone ? { color: `var(--${tone})` } : undefined}>{value}</div>
       <p className="text-[12px] leading-snug text-fg-3">{note}</p>
     </div>
   );

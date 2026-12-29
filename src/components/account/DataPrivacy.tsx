@@ -48,7 +48,7 @@ export function DataPrivacy({ email }: { email: string }) {
   return (
     <div className="flex flex-col gap-8">
       <SettingsSection title="What Viridia stores" description="Nothing beyond what runs your account.">
-        <ul className="flex flex-col gap-1.5 text-[13.5px] text-fg-2">
+        <ul className="flex flex-col gap-1.5 text-[13px] text-fg-2">
           <li>Your email, name and sign-in details</li>
           <li>Your preferences and notification choices</li>
           <li>Your watchlists</li>

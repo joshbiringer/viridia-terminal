@@ -154,7 +154,7 @@ export default async function TrackRecordPage({ searchParams }: { searchParams: 
             </table>
           </div>
         ) : (
-          <p className="px-5 py-10 text-center text-fg-2">No replayed setups match these filters.</p>
+          <p className="px-4 py-10 text-center text-fg-2">No replayed setups match these filters.</p>
         )}
         <div className="src">
           <span><b>Method</b>{TRACK_METHOD}</span>
@@ -187,9 +187,9 @@ function Row({ r }: { r: KindRecord }) {
 
 function Stat({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <div className="bg-panel px-5 py-4">
+    <div className="bg-panel px-4 py-3.5">
       <div className="text-[12.5px] text-fg-3">{label}</div>
-      <div className="num mt-1 text-[22px] font-[650] tracking-[-0.02em]">{value}</div>
+      <div className="num mt-1 text-[20px] font-[560] tracking-[-0.02em]">{value}</div>
       <div className="text-[12px] text-fg-3">{note}</div>
     </div>
   );

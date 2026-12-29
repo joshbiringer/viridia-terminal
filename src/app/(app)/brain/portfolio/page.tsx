@@ -41,7 +41,7 @@ function Holdings({ title, rows }: { title: string; rows: Pick[] }) {
                     {p.gate && <span className="mt-0.5 block text-[12px] leading-snug" style={{ color: "var(--warn)" }}>{p.gate}</span>}
                   </td>
                   <td className="num px-2 py-2.5 text-right font-medium">{pc(p.weight)}</td>
-                  <td className="px-2 py-2.5 font-[650]" style={{ color: SIGNAL_TONE[p.label] }}>{p.label} <span className="num font-normal text-fg-3">{sc(p.score)}</span></td>
+                  <td className="px-2 py-2.5 font-[560]" style={{ color: SIGNAL_TONE[p.label] }}>{p.label} <span className="num font-normal text-fg-3">{sc(p.score)}</span></td>
                   <td className={`num px-2 py-2.5 text-right ${tone(p.thesis)}`}>{sc(p.thesis)}</td>
                   <td className={`num px-2 py-2.5 text-right ${tone(p.value)}`}>{sc(p.value)}</td>
                   <td className={`num px-2 py-2.5 text-right ${tone(p.technical)}`}>{sc(p.technical)}</td>
@@ -76,10 +76,10 @@ export default async function BrainPortfolioPage() {
         actions={<Link href="/brain" className="btn">Back to your brain</Link>}
       />
       {!d ? (
-        <section className="card p-5 text-[13.5px] text-fg-2">The first list is built at 6:30 AM ET on the next weekday and emailed at 8:30 AM.</section>
+        <section className="card p-5 text-[13px] text-fg-2">The first list is built at 6:30 AM ET on the next weekday and emailed at 8:30 AM.</section>
       ) : (
         <div className="flex flex-col gap-5">
-          {d.market && <p className="text-[13px] text-fg-2"><span className="font-medium text-fg-3">Market (CAN SLIM M):</span> <span className="font-[650]" style={{ color: d.market.state === "Confirmed uptrend" ? "var(--pos)" : d.market.state === "Market in correction" ? "var(--neg)" : "var(--warn)" }}>{d.market.state}</span>{d.market.state !== "Confirmed uptrend" && " · no new Buys on growth names"}<span className="block text-[12px] text-fg-3">{d.market.detail}</span></p>}
+          {d.market && <p className="text-[13px] text-fg-2"><span className="font-medium text-fg-3">Market (CAN SLIM M):</span> <span className="font-[560]" style={{ color: d.market.state === "Confirmed uptrend" ? "var(--pos)" : d.market.state === "Market in correction" ? "var(--neg)" : "var(--warn)" }}>{d.market.state}</span>{d.market.state !== "Confirmed uptrend" && " · no new Buys on growth names"}<span className="block text-[12px] text-fg-3">{d.market.detail}</span></p>}
           <p className="text-[13px] text-fg-2">{fmtDay(d.date)} · {d.universe} securities scored · {d.stocks.length} stocks, {d.etfs.length} ETFs, {pc(d.cash)} cash{!d.valueLive && " · SEC fundamentals still loading, so stock picks rest on theses and technicals"}</p>
 
           <section className="card p-4" aria-label="Changes today">
@@ -88,7 +88,7 @@ export default async function BrainPortfolioPage() {
               <ul className="mt-2 flex flex-wrap gap-2">
                 {d.changes.map((c) => (
                   <li key={c.symbol} className="rounded-md border border-line px-2.5 py-1.5 text-[12.5px]">
-                    <span className="font-[650]" style={{ color: KIND[c.kind][1] }}>{KIND[c.kind][0]}</span> <span className="tk">{c.symbol}</span> <span className="num text-fg-3">{c.kind === "new" ? pc(c.to) : c.kind === "drop" ? `from ${pc(c.from)}` : `${pc(c.from)} → ${pc(c.to)}`}</span>
+                    <span className="font-[560]" style={{ color: KIND[c.kind][1] }}>{KIND[c.kind][0]}</span> <span className="tk">{c.symbol}</span> <span className="num text-fg-3">{c.kind === "new" ? pc(c.to) : c.kind === "drop" ? `from ${pc(c.from)}` : `${pc(c.from)} → ${pc(c.to)}`}</span>
                   </li>
                 ))}
               </ul>

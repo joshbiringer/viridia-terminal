@@ -17,7 +17,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
       </aside>
       <div className="flex min-h-full flex-col">
-        <header className="flex h-[68px] items-center px-5 sm:px-8 lg:hidden">
+        <header className="flex h-14 items-center px-5 sm:px-8 lg:hidden">
           <Link href="/" aria-label="Viridia home"><ViridiaLockup /></Link>
         </header>
         <main className="flex flex-1 items-start justify-center px-5 pb-16 pt-[8vh] lg:items-center lg:pt-0">

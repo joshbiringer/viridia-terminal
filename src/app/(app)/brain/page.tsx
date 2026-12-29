@@ -43,13 +43,13 @@ function SignalRow({ s }: { s: BrainSignal & { row: { name: string | null; close
       <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_88px] items-center gap-x-3 gap-y-1 px-4 py-2.5 transition-colors hover:bg-hover md:grid-cols-[minmax(0,1.6fr)_96px_minmax(0,1fr)_64px_64px_64px_64px_20px] [&::-webkit-details-marker]:hidden">
         <span className="min-w-0">
           <span className="flex items-baseline gap-2">
-            <TickerButton symbol={s.symbol} className="tk text-[13.5px] hover:text-brand" />
+            <TickerButton symbol={s.symbol} className="tk text-[13px] hover:text-brand" />
             <span className="truncate text-[12.5px] text-fg-2">{s.row.name}</span>
             {s.conflict && <span className="text-[11px] font-medium" style={{ color: "var(--warn)" }}>conflict</span>}
           </span>
           <span className="num text-[11.5px] text-fg-3">{s.row.close != null ? fmtPrice(s.row.close) : "—"} · close {fmtDate(s.row.last_ts)}</span>
         </span>
-        <span className="text-right text-[13px] font-[650] md:text-left" style={{ color: SIGNAL_TONE[s.label] }}>{s.label}</span>
+        <span className="text-right text-[13px] font-[560] md:text-left" style={{ color: SIGNAL_TONE[s.label] }}>{s.label}</span>
         <span className="col-span-2 flex items-center gap-2 md:col-span-1"><Meter v={s.score} /><span className="num w-10 text-right text-[12px] text-fg-2">{s.score > 0 ? "+" : ""}{s.score.toFixed(2)}</span></span>
         <span className="hidden text-center text-[12.5px] md:block"><Score c={s.thesis} label="Thesis" /></span>
         <span className="hidden text-center text-[12.5px] md:block"><Score c={s.value} label="Value" /></span>
@@ -86,7 +86,7 @@ function ThesisCard({ t }: { t: Thesis }) {
   return (
     <article className="card flex flex-col gap-2.5 p-4" id={`t-${t.id}`}>
       <header className="flex flex-wrap items-center gap-2">
-        <span className="text-[12px] font-[650]" style={{ color }}>{label}</span>
+        <span className="text-[12px] font-[560]" style={{ color }}>{label}</span>
         <span className="flex gap-0.5" aria-label={`Conviction ${t.conviction} of 5`} title={`Conviction ${t.conviction} of 5`}>
           {[1, 2, 3, 4, 5].map((i) => <span key={i} className="h-1.5 w-3 rounded-sm" style={{ background: i <= t.conviction ? color : "var(--hover)" }} />)}
         </span>
@@ -94,7 +94,7 @@ function ThesisCard({ t }: { t: Thesis }) {
         {t.status !== "active" && <span className="chip">{t.status}</span>}
         {w > 0 && w < t.conviction / 5 && t.status === "active" && <span className="text-[11.5px] text-fg-3">fading past its horizon</span>}
       </header>
-      <h3 className="text-[15px] font-[620] leading-snug">{t.title}</h3>
+      <h3 className="text-[14px] font-[560] leading-snug">{t.title}</h3>
       <p className="text-[13px] leading-relaxed text-fg-2">{t.thesis}</p>
       {t.invalidation && <p className="text-[12.5px] leading-snug" style={{ color: "var(--neg)" }}><span className="font-medium">Wrong if:</span> {t.invalidation}</p>}
       <div className="flex flex-wrap gap-1.5">
@@ -138,7 +138,7 @@ export default async function BrainPage() {
         {stats.map(([k, v]) => (
           <div key={k} className="bg-panel px-4 py-3">
             <p className="text-[12px] text-fg-3">{k}</p>
-            <p className="num text-[20px] font-[640] tracking-[-0.02em]" style={k === "Conflicts" && v > 0 ? { color: "var(--warn)" } : undefined}>{v}</p>
+            <p className="num text-[18px] font-[560] tracking-[-0.02em]" style={k === "Conflicts" && v > 0 ? { color: "var(--warn)" } : undefined}>{v}</p>
           </div>
         ))}
       </section>
@@ -151,7 +151,7 @@ export default async function BrainPage() {
         {market && (
           <p className="border-b border-line px-4 py-2 text-[12.5px] leading-snug">
             <span className="font-medium text-fg-3">Market (CAN SLIM M)</span>{" "}
-            <span className="font-[650]" style={{ color: market.ok ? "var(--pos)" : market.state === "Market in correction" ? "var(--neg)" : "var(--warn)" }}>{market.state}</span>
+            <span className="font-[560]" style={{ color: market.ok ? "var(--pos)" : market.state === "Market in correction" ? "var(--neg)" : "var(--warn)" }}>{market.state}</span>
             {!market.ok && <span className="text-fg-2"> · Buys on growth names are held at Accumulate</span>}
             <span className="block text-[11.5px] text-fg-3">{market.detail}</span>
           </p>
@@ -176,14 +176,14 @@ export default async function BrainPage() {
 
       {brain.screens.length > 0 && (
         <section aria-labelledby="scr-t" className="flex flex-col gap-3">
-          <h2 id="scr-t" className="serif text-[26px] leading-none">Screens</h2>
+          <h2 id="scr-t" className="serif text-[22px] leading-none">Screens</h2>
           <div className="grid gap-3 lg:grid-cols-3">
             {brain.screens.map((sc) => {
               const run = runs.find((r) => r.screen.id === sc.id);
               return (
                 <article key={sc.id} className="card flex flex-col gap-2.5 p-4">
                   <header className="flex items-baseline gap-2">
-                    <h3 className="text-[15px] font-[620]">{sc.name}</h3>
+                    <h3 className="text-[14px] font-[560]">{sc.name}</h3>
                     <span className="chip">{PHIL[sc.philosophy]}</span>
                     {!sc.active && <span className="text-[11.5px] text-fg-3">paused</span>}
                   </header>
@@ -211,7 +211,7 @@ export default async function BrainPage() {
 
       {live.length > 0 && (
         <section aria-labelledby="th-t" className="flex flex-col gap-3">
-          <h2 id="th-t" className="serif text-[26px] leading-none">Theses</h2>
+          <h2 id="th-t" className="serif text-[22px] leading-none">Theses</h2>
           <div className="grid gap-3 lg:grid-cols-2">{live.map((t) => <ThesisCard key={t.id} t={t} />)}</div>
         </section>
       )}
@@ -232,7 +232,7 @@ export default async function BrainPage() {
           <ul className="divide-y divide-line">
             {brain.sources.map((s) => (
               <li key={s.id} className="px-4 py-2.5">
-                <p className="text-[13.5px]"><span className="font-[600]">{s.title}</span>{s.publisher ? <span className="text-fg-2"> · {s.publisher}</span> : null}<span className="text-fg-3"> · {fmtDate(s.published_on ?? s.created_at)} · {s.kind}</span></p>
+                <p className="text-[13px]"><span className="font-[560]">{s.title}</span>{s.publisher ? <span className="text-fg-2"> · {s.publisher}</span> : null}<span className="text-fg-3"> · {fmtDate(s.published_on ?? s.created_at)} · {s.kind}</span></p>
                 {s.summary && <p className="mt-0.5 text-[12.5px] leading-snug text-fg-2">{s.summary}</p>}
               </li>
             ))}

@@ -149,7 +149,7 @@ export function HBars({ rows, max, signed = false, format = (v: number) => pctU(
               {signed && <i className="absolute inset-y-[-3px] left-1/2 w-px bg-line" />}
               <i className="absolute inset-y-0 rounded-[2px]" style={{ width, background: color, ...(signed ? (r.value >= 0 ? { left: "50%" } : { right: "50%" }) : { left: 0 }) }} />
             </span>
-            <span className="num text-right text-[12.5px] font-[560]">{format(r.value)}</span>
+            <span className="num text-right text-[12.5px] font-[500]">{format(r.value)}</span>
           </li>
         );
       })}
@@ -169,7 +169,7 @@ export function StackBar({ parts, height = 10 }: { parts: { label: string; value
       <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-fg-2">
         {parts.map((p) => (
           <li key={p.label} className="inline-flex items-center gap-1.5">
-            <i className="inline-block h-2 w-2 rounded-[2px]" style={{ background: p.color }} />{p.label} <span className="num font-[600] text-fg">{pctU(p.value / total)}</span>
+            <i className="inline-block h-2 w-2 rounded-[2px]" style={{ background: p.color }} />{p.label} <span className="num font-[560] text-fg">{pctU(p.value / total)}</span>
           </li>
         ))}
       </ul>

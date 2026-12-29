@@ -15,12 +15,12 @@ import { HBars, Heatmap, PerfChart, StackBar, WeightRiskChart, pctS, pctU, usd }
 export function Block({ title, sub, action, children, id }: { title: string; sub?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; id?: string }) {
   return (
     <section className="border-t border-line first:border-t-0" aria-labelledby={id}>
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-5 pb-2 pt-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pb-2 pt-4">
         <h3 id={id} className="font-mono text-[12px] text-fg-2 font-medium">{title}</h3>
         {sub && <span className="text-[12px] text-fg-3">{sub}</span>}
         {action && <span className="ml-auto">{action}</span>}
       </div>
-      <div className="px-5 pb-4">{children}</div>
+      <div className="px-4 pb-4">{children}</div>
     </section>
   );
 }
@@ -31,7 +31,7 @@ export function Metrics({ items }: { items: { k: string; v: string; note?: strin
       {items.map((m) => (
         <div key={m.k} className="border-r border-t border-line px-4 py-2.5 [&:nth-child(-n+6)]:border-t-0">
           <dt className="text-[11.5px] text-fg-3">{m.k}</dt>
-          <dd className={`num text-[18px] font-[650] leading-tight tracking-[-0.015em] ${m.tone === "pos" ? "text-pos" : m.tone === "neg" ? "text-neg" : ""}`} style={m.tone === "warn" ? { color: "var(--warn)" } : undefined}>{m.v}</dd>
+          <dd className={`num text-[16px] font-[560] leading-tight tracking-[-0.015em] ${m.tone === "pos" ? "text-pos" : m.tone === "neg" ? "text-neg" : ""}`} style={m.tone === "warn" ? { color: "var(--warn)" } : undefined}>{m.v}</dd>
           {m.note && <dd className="truncate text-[11px] text-fg-3" title={m.note}>{m.note}</dd>}
         </div>
       ))}
@@ -80,7 +80,7 @@ export function OverviewTab({ ws, bench, setBench, changes, since, go }: {
           <Block title="Viridia portfolio insights" sub="Computed from this X-Ray; no estimates added">
             <ol className="flex flex-col divide-y divide-line">
               {ws.insights.map((i, n) => (
-                <li key={i.id} className="flex gap-3 py-2 text-[13.5px] leading-snug">
+                <li key={i.id} className="flex gap-3 py-2 text-[13px] leading-snug">
                   <span className="num w-5 shrink-0 pt-px text-[12px] text-fg-3">{n + 1}</span>
                   <span className={i.tone === "neg" ? "text-neg" : "text-fg"} style={i.tone === "warn" ? { color: "var(--warn)" } : undefined}>{i.text}</span>
                 </li>
@@ -205,7 +205,7 @@ export function RiskTab({ ws }: { ws: Workspace }) {
                       <td className="r">
                         <span className="inline-flex items-center gap-2">
                           <span className="h-1.5 w-14 overflow-hidden rounded-full bg-hover"><i className="block h-full" style={{ width: `${Math.min(1, Math.max(0, r.contribution ?? 0)) * 100}%`, background: f ? "var(--warn)" : "var(--brand)" }} /></span>
-                          <span className="num w-12 font-[600]" style={f ? { color: "var(--warn)" } : undefined}>{pctU(r.contribution)}</span>
+                          <span className="num w-12 font-[560]" style={f ? { color: "var(--warn)" } : undefined}>{pctU(r.contribution)}</span>
                         </span>
                       </td>
                       <td className="r num text-neg">{pctS(r.mdd, 0)}</td>
@@ -228,9 +228,9 @@ export function RiskTab({ ws }: { ws: Workspace }) {
               {ws.stress.map((s) => (
                 <Fragment key={s.id}>
                   <tr>
-                    <td className="max-w-[320px]"><span className="font-[560] text-fg">{s.label}</span></td>
+                    <td className="max-w-[320px]"><span className="font-[500] text-fg">{s.label}</span></td>
                     <td><span className="rounded-[4px] border border-line px-1.5 py-px font-mono text-[12px] text-fg-2 font-medium">{s.kind === "historical" ? "Historical replay" : "Modeled"}</span></td>
-                    <td className={`r num font-[600] ${s.portfolio == null ? "" : s.portfolio < 0 ? "text-neg" : "text-pos"}`}>{pctS(s.portfolio)}</td>
+                    <td className={`r num font-[560] ${s.portfolio == null ? "" : s.portfolio < 0 ? "text-neg" : "text-pos"}`}>{pctS(s.portfolio)}</td>
                     <td className="r num text-fg-2">{pctS(s.benchmark)}</td>
                     <td className="r num">{s.portfolio != null && s.benchmark != null ? `${pctS(s.portfolio - s.benchmark)}` : "—"}</td>
                     <td className="r num text-fg-3">{pctU(s.coverage, 0)}</td>
@@ -290,7 +290,7 @@ export function ExposureTab({ ws }: { ws: Workspace }) {
               {f.rows.map((r) => (
                 <tr key={r.key}>
                   <td title={r.means}>{r.label}</td>
-                  <td className="r num font-[600]">{f2(r.loading)}</td>
+                  <td className="r num font-[560]">{f2(r.loading)}</td>
                   <td className={`r num ${Math.abs(r.t ?? 0) >= 2 ? "" : "text-fg-3"}`}>{r.t != null ? r.t.toFixed(1) : "—"}</td>
                   <td className="text-[12px] text-fg-3">{r.note ?? (() => { const x = FACTORS.find((q) => q.key === r.key); return x ? `${x.long} − ${x.short}` : ""; })()}</td>
                 </tr>
@@ -354,7 +354,7 @@ export function CorrelationTab({ ws }: { ws: Workspace }) {
               {c.clusters.map((g) => (
                 <li key={g.name + g.symbols[0]} className="py-2.5">
                   <div className="flex items-baseline gap-2">
-                    <span className="text-[13px] font-[600]">{g.name}</span>
+                    <span className="text-[13px] font-[560]">{g.name}</span>
                     <span className="num ml-auto text-[12.5px]">{pctU(g.weight)} of value</span>
                   </div>
                   <div className="mt-0.5 flex flex-wrap gap-x-2 text-[12.5px]">
@@ -413,10 +413,10 @@ export function StructureTab({ ws }: { ws: Workspace }) {
       </div>
       <Block title="Structural risk" sub={`Holdings within ${pctU(NEAR_INVALIDATION, 0)} of the level that breaks the preferred count`}>
         {s.nearInvalidation.symbols.length ? (
-          <p className="text-[13.5px]" style={{ color: "var(--warn)" }}>
+          <p className="text-[13px]" style={{ color: "var(--warn)" }}>
             <b className="num">{pctU(s.nearInvalidation.weight)}</b> of portfolio value ({usd(s.nearInvalidation.value)}) is near a structural invalidation level: {s.nearInvalidation.symbols.join(", ")}.
           </p>
-        ) : <p className="text-[13.5px] text-fg-2">No holding is within {pctU(NEAR_INVALIDATION, 0)} of its invalidation level.</p>}
+        ) : <p className="text-[13px] text-fg-2">No holding is within {pctU(NEAR_INVALIDATION, 0)} of its invalidation level.</p>}
       </Block>
       <Block title="Structure by security" action={
         <div className="seg" role="tablist" aria-label="Sort">
@@ -439,7 +439,7 @@ export function StructureTab({ ws }: { ws: Workspace }) {
                     <td className="r num">{r.score ?? "—"}</td>
                     <td className="r num text-fg-2">{r.zone ? `${fmt(r.zone.low)}–${fmt(r.zone.high)}` : "—"}{r.zoneDist != null && <span className="text-fg-3"> ({r.zoneDist === 0 ? "inside" : pctS(r.zoneDist)})</span>}</td>
                     <td className="r num">{r.invalidation != null ? fmt(r.invalidation) : "—"}</td>
-                    <td className="r num font-[600]" style={near ? { color: "var(--warn)" } : undefined}>{pctS(r.invalidationDist)}</td>
+                    <td className="r num font-[560]" style={near ? { color: "var(--warn)" } : undefined}>{pctS(r.invalidationDist)}</td>
                   </tr>
                 );
               })}
@@ -463,7 +463,7 @@ export function TaxTab({ ws }: { ws: Workspace }) {
   const [view, setView] = useState<"position" | "lot">("position");
   if (!t) return (
     <Block title="Tax X-Ray">
-      <p className="text-[13.5px] text-fg-2">Add cost per share (and the date acquired) to each line to see unrealized gains and losses, short- and long-term status and each tax lot. Enter a separate line per purchase to keep lots apart.</p>
+      <p className="text-[13px] text-fg-2">Add cost per share (and the date acquired) to each line to see unrealized gains and losses, short- and long-term status and each tax lot. Enter a separate line per purchase to keep lots apart.</p>
     </Block>
   );
   const obs: string[] = [];
@@ -482,7 +482,7 @@ export function TaxTab({ ws }: { ws: Workspace }) {
         { k: "Tax lots", v: String(t.lots.length), note: `${t.byPosition.length} positions` },
       ]} />
       <Block title="Observations" sub="Facts from the lots entered; not trade suggestions">
-        <ul className="flex flex-col gap-1 text-[13.5px] text-fg">{obs.map((o) => <li key={o}>{o}</li>)}</ul>
+        <ul className="flex flex-col gap-1 text-[13px] text-fg">{obs.map((o) => <li key={o}>{o}</li>)}</ul>
       </Block>
       <Block title="Gain and loss" action={
         <div className="seg" role="tablist" aria-label="Group by">
@@ -496,7 +496,7 @@ export function TaxTab({ ws }: { ws: Workspace }) {
               <thead><tr><th>Position</th><th className="r">Cost basis</th><th className="r">Market value</th><th className="r">Gain / loss</th><th className="r">Return</th></tr></thead>
               <tbody>{t.byPosition.map((p) => (
                 <tr key={p.symbol}><td><TK s={p.symbol} /></td><td className="r num">{usd(p.basis)}</td><td className="r num">{usd(p.value)}</td>
-                  <td className={`r num font-[600] ${p.gain >= 0 ? "text-pos" : "text-neg"}`}>{usd(p.gain, true)}</td><td className="r num">{pctS(p.basis ? p.value / p.basis - 1 : null)}</td></tr>
+                  <td className={`r num font-[560] ${p.gain >= 0 ? "text-pos" : "text-neg"}`}>{usd(p.gain, true)}</td><td className="r num">{pctS(p.basis ? p.value / p.basis - 1 : null)}</td></tr>
               ))}</tbody>
             </table>
           ) : (
@@ -504,7 +504,7 @@ export function TaxTab({ ws }: { ws: Workspace }) {
               <thead><tr><th>Position</th><th>Acquired</th><th className="r">Shares</th><th className="r">Cost / share</th><th className="r">Basis</th><th className="r">Gain / loss</th><th>Term</th><th className="r">Long-term in</th></tr></thead>
               <tbody>{t.lots.map((l, i) => (
                 <tr key={i}><td><TK s={l.symbol} /></td><td className="num">{l.acquired ?? "—"}</td><td className="r num">{l.shares.toLocaleString("en-US")}</td><td className="r num">{fmt(l.costPerShare)}</td><td className="r num">{usd(l.basis)}</td>
-                  <td className={`r num font-[600] ${l.gain >= 0 ? "text-pos" : "text-neg"}`}>{usd(l.gain, true)}</td>
+                  <td className={`r num font-[560] ${l.gain >= 0 ? "text-pos" : "text-neg"}`}>{usd(l.gain, true)}</td>
                   <td>{l.term === "long" ? "Long-term" : l.term === "short" ? "Short-term" : <span className="text-fg-3">Unknown</span>}</td>
                   <td className="r num" style={l.daysToLong != null && l.daysToLong <= 30 ? { color: "var(--warn)" } : undefined}>{l.daysToLong != null ? `${l.daysToLong} days` : "—"}</td></tr>
               ))}</tbody>
@@ -541,7 +541,7 @@ export function HoldingsTab({ ws, children }: { ws: Workspace; children?: React.
                   <td className="r num">{p.shares.toLocaleString("en-US", { maximumFractionDigits: 4 })}</td>
                   <td className="r num">{p.asset === "cash" ? "—" : fmt(p.close)}</td>
                   <td className="r num">{usd(p.value)}</td>
-                  <td className="r num font-[600]">{pctU(p.weight)}</td>
+                  <td className="r num font-[560]">{pctU(p.weight)}</td>
                   <td className={`r num ${p.dayChange == null ? "" : p.dayChange > 0 ? "text-pos" : p.dayChange < 0 ? "text-neg" : ""}`}>{pctS(p.dayChange, 2)}</td>
                   <td className={`r num ${tone(p.dayPnl) === "pos" ? "text-pos" : tone(p.dayPnl) === "neg" ? "text-neg" : ""}`}>{usd(p.dayPnl, true)}</td>
                   <td className={`r num ${p.gain == null ? "text-fg-3" : p.gain >= 0 ? "text-pos" : "text-neg"}`}>{p.asset === "cash" ? "—" : p.gain == null ? "—" : `${usd(p.gain, true)} (${pctS(p.gainPct, 0)})`}</td>
@@ -583,7 +583,7 @@ export function TargetsBlock({ ws, targets, onSave }: { ws: Workspace; targets: 
                   <td><TK s={s} /></td>
                   <td className="r num">{pctU(ws.positions.find((p) => p.symbol === s)?.weight ?? 0)}</td>
                   <td className="r"><input className="field h-7 w-20 text-right num" inputMode="decimal" value={draft[s] ?? ""} aria-label={`${s} target percent`} onChange={(e) => setDraft((x) => ({ ...x, [s]: e.target.value.replace(/[^0-9.]/g, "") }))} /></td>
-                  <td className={`r num font-[600] ${d?.flag ? (d.diff > 0 ? "text-neg" : "text-pos") : "text-fg-3"}`}>{d ? `${d.diff >= 0 ? "+" : "−"}${Math.abs(d.diff * 100).toFixed(1)} pts` : "—"}</td>
+                  <td className={`r num font-[560] ${d?.flag ? (d.diff > 0 ? "text-neg" : "text-pos") : "text-fg-3"}`}>{d ? `${d.diff >= 0 ? "+" : "−"}${Math.abs(d.diff * 100).toFixed(1)} pts` : "—"}</td>
                 </tr>
               );
             })}

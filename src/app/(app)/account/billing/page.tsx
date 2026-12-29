@@ -17,22 +17,22 @@ export default async function BillingPage() {
   return (
     <div className="flex flex-col gap-8">
       <SettingsSection title="Current plan">
-        <div className="card px-5 py-5">
+        <div className="card px-4 py-3.5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <span className="text-[17px] font-semibold tracking-[-0.015em]">{CURRENT_PLAN.name}</span>
-            <span className="num text-[15px] font-medium">{CURRENT_PLAN.price}</span>
+            <span className="text-[15px] font-semibold tracking-[-0.015em]">{CURRENT_PLAN.name}</span>
+            <span className="num text-[14px] font-medium">{CURRENT_PLAN.price}</span>
           </div>
-          <p className="page-desc mt-1 text-[13.5px]">{CURRENT_PLAN.summary}</p>
+          <p className="page-desc mt-1 text-[13px]">{CURRENT_PLAN.summary}</p>
           <div className="mt-5 grid gap-6 sm:grid-cols-2">
             <div>
               <div className="caption mb-2">Included</div>
-              <ul className="flex flex-col gap-1.5 text-[13.5px]">
+              <ul className="flex flex-col gap-1.5 text-[13px]">
                 {CURRENT_PLAN.includes.map((i) => <li key={i} className="flex gap-2"><Icon name="check" className="mt-[3px] h-[14px] w-[14px] text-brand" />{i}</li>)}
               </ul>
             </div>
             <div>
               <div className="caption mb-2">In development</div>
-              <ul className="flex flex-col gap-1.5 text-[13.5px] text-fg-2">
+              <ul className="flex flex-col gap-1.5 text-[13px] text-fg-2">
                 {CURRENT_PLAN.notYet.map((i) => <li key={i} className="flex gap-2"><span className="mt-[9px] h-1 w-1 flex-none rounded-full bg-fg-3" />{i}</li>)}
               </ul>
             </div>
@@ -41,10 +41,10 @@ export default async function BillingPage() {
       </SettingsSection>
 
       <SettingsSection title="Billing" description="Paid plans haven't launched. When they do, you'll choose one here before anything is charged.">
-        <SettingsRow label="Billing cycle"><span className="text-[13.5px] text-fg-3">None</span></SettingsRow>
-        <SettingsRow label="Payment method"><span className="text-[13.5px] text-fg-3">No card on file</span></SettingsRow>
-        <SettingsRow label="Billing email"><span className="text-[13.5px]">{v.email}</span></SettingsRow>
-        <SettingsRow label="Invoices"><span className="text-[13.5px] text-fg-3">You have never been charged</span></SettingsRow>
+        <SettingsRow label="Billing cycle"><span className="text-[13px] text-fg-3">None</span></SettingsRow>
+        <SettingsRow label="Payment method"><span className="text-[13px] text-fg-3">No card on file</span></SettingsRow>
+        <SettingsRow label="Billing email"><span className="text-[13px]">{v.email}</span></SettingsRow>
+        <SettingsRow label="Invoices"><span className="text-[13px] text-fg-3">You have never been charged</span></SettingsRow>
       </SettingsSection>
     </div>
   );

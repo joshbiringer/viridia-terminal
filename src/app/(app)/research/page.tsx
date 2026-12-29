@@ -28,13 +28,13 @@ export default async function ResearchPage() {
             {(rows as typeof stocks).map((r) => (
               <Link key={r.symbol} href={stockHref(r.symbol)} className="card lift flex flex-col gap-1 px-4 py-3.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="tk text-[15px]">{r.symbol}</span>
+                  <span className="tk text-[14px]">{r.symbol}</span>
                   <span className={`num text-[12.5px] font-medium ${r.change_pct == null ? "text-fg-3" : r.change_pct >= 0 ? "text-pos" : "text-neg"}`}>
                     {r.change_pct == null ? "—" : `${r.change_pct >= 0 ? "+" : "−"}${Math.abs(r.change_pct * 100).toFixed(2)}%`}
                   </span>
                 </div>
                 <span className="truncate text-[12.5px] text-fg-3">{r.name}</span>
-                <span className="num mt-1 text-[15px] font-medium">{fmtPrice(r.close)}</span>
+                <span className="num mt-1 text-[14px] font-medium">{fmtPrice(r.close)}</span>
               </Link>
             ))}
           </div>

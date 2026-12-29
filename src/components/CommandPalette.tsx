@@ -179,7 +179,7 @@ export function CommandPalette() {
               else if (e.key === "Enter") { e.preventDefault(); run(sel); }
             }}
             placeholder="Search securities or ask Viridia…"
-            className="palette-input h-[54px] min-w-0 flex-1 bg-transparent text-[15.5px] tracking-[-0.01em] text-fg"
+            className="palette-input h-[54px] min-w-0 flex-1 bg-transparent text-[14.5px] tracking-[-0.01em] text-fg"
             autoComplete="off" spellCheck={false} role="combobox" aria-expanded="true" aria-controls="palette-results"
             aria-activedescendant={rows[sel] ? `pal-${rows[sel].key}` : undefined}
           />
@@ -204,37 +204,37 @@ export function CommandPalette() {
                 >
                   {r.kind === "security" ? (
                     <>
-                      <span className="tk w-[68px] flex-none text-[13.5px]">{r.hit.symbol}</span>
-                      <span className="min-w-0 flex-1 truncate text-[13.5px] text-fg-2">{r.hit.name}</span>
+                      <span className="tk w-[68px] flex-none text-[13px]">{r.hit.symbol}</span>
+                      <span className="min-w-0 flex-1 truncate text-[13px] text-fg-2">{r.hit.name}</span>
                       <span className="hidden text-[12px] text-fg-3 sm:inline">{subtypeLabel(r.hit.asset_subtype)}</span>
                       <span className="w-[88px] flex-none text-right text-[12px] text-fg-3">{exchangeLabel(r.hit.exchange)}</span>
                     </>
                   ) : r.kind === "recent" ? (
                     <>
                       <Icon name={r.item.kind === "security" ? "stocks" : "research"} className="h-[15px] w-[15px] text-fg-3" />
-                      <span className={`${r.item.kind === "security" ? "tk" : ""} text-[13.5px]`}>{r.item.label}</span>
+                      <span className={`${r.item.kind === "security" ? "tk" : ""} text-[13px]`}>{r.item.label}</span>
                       {r.item.sub && <span className="min-w-0 flex-1 truncate text-[12.5px] text-fg-3">{r.item.sub}</span>}
                     </>
                   ) : r.kind === "scan" ? (
                     <>
                       <Icon name="scanner" className="h-[15px] w-[15px] text-brand" />
-                      <span className="text-[13.5px]">Scan:</span>
-                      <span className="min-w-0 flex-1 truncate text-[13.5px] text-fg-2">{r.scan.parts.join(" · ")}</span>
+                      <span className="text-[13px]">Scan:</span>
+                      <span className="min-w-0 flex-1 truncate text-[13px] text-fg-2">{r.scan.parts.join(" · ")}</span>
                     </>
                   ) : r.kind === "ask" ? (
                     <>
                       <Icon name="sparkle" className="h-[15px] w-[15px] text-brand" />
-                      <span className="text-[13.5px]">Ask Viridia{symbol ? ` about ${symbol}` : ""}:</span>
-                      <span className="min-w-0 flex-1 truncate text-[13.5px] text-fg-2">{r.text}</span>
+                      <span className="text-[13px]">Ask Viridia{symbol ? ` about ${symbol}` : ""}:</span>
+                      <span className="min-w-0 flex-1 truncate text-[13px] text-fg-2">{r.text}</span>
                     </>
                   ) : r.kind === "command" ? (
                     <>
                       <Icon name={r.cmd.icon} className="h-[15px] w-[15px] text-fg-3" />
-                      <span className="flex-1 truncate text-[13.5px]">{r.cmd.label}</span>
+                      <span className="flex-1 truncate text-[13px]">{r.cmd.label}</span>
                       {r.cmd.hint && <kbd>{r.cmd.hint}</kbd>}
                     </>
                   ) : (
-                    <span className="text-[13.5px] text-fg-2">See all matches for “{r.q}”</span>
+                    <span className="text-[13px] text-fg-2">See all matches for “{r.q}”</span>
                   )}
                 </div>
               </div>

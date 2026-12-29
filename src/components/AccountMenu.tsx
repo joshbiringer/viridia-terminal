@@ -52,7 +52,7 @@ export function AccountMenu({ onDark = false }: { onDark?: boolean }) {
       {open && (
         <div role="menu" className="menu absolute right-0 top-[calc(100%+8px)] z-50 w-[260px] text-fg">
           <div className="px-2.5 pb-2 pt-1.5">
-            <div className="truncate text-[13.5px] font-medium">{viewer.displayName}</div>
+            <div className="truncate text-[13px] font-medium">{viewer.displayName}</div>
             <div className="truncate text-[12.5px] text-fg-3">{viewer.email}</div>
           </div>
           <div className="menu-sep" />

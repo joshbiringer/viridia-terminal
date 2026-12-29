@@ -23,8 +23,8 @@ export function FibMap({ fib, onSelect }: { fib: ClientFib | null; onSelect?: (z
   const [sel, setSel] = useState<ConfluenceZone | null>(nearest);
   const pick = (z: ConfluenceZone) => { const next = sel === z ? null : z; setSel(next); onSelect?.(next); publishContext({ zone: next ? { low: next.low, high: next.high } : null }); };
 
-  if (!fib) return <Shell><p className="px-5 py-6 text-[13.5px] text-fg-3">Appears once daily bars are stored.</p></Shell>;
-  if (!zones.length) return <Shell close={fib.close}><p className="px-5 py-6 text-[13.5px] text-fg-2">No price band within 35% of the close has two or more independent Fibonacci relationships.</p></Shell>;
+  if (!fib) return <Shell><p className="px-4 py-6 text-[13px] text-fg-3">Appears once daily bars are stored.</p></Shell>;
+  if (!zones.length) return <Shell close={fib.close}><p className="px-4 py-6 text-[13px] text-fg-2">No price band within 35% of the close has two or more independent Fibonacci relationships.</p></Shell>;
 
   const prices = [fib.close, ...zones.flatMap((z) => [z.low, z.high])];
   const lo = Math.min(...prices), hi = Math.max(...prices);
@@ -75,7 +75,7 @@ export function FibMap({ fib, onSelect }: { fib: ClientFib | null; onSelect?: (z
             })}
             {/* current price */}
             <div className="pointer-events-none absolute left-0 right-0 flex items-center gap-2" style={{ top: y(fib.close) - 9 }} aria-label={`Close ${fmtPrice(fib.close)}`}>
-              <span className="num w-[58px] shrink-0 rounded-[3px] bg-fg px-1 text-right text-[11.5px] font-[650] text-panel">{fmtPrice(fib.close)}</span>
+              <span className="num w-[58px] shrink-0 rounded-[3px] bg-fg px-1 text-right text-[11.5px] font-[560] text-panel">{fmtPrice(fib.close)}</span>
               <span className="h-px flex-1 border-t border-dashed border-fg" />
               <span className="text-[11px] font-medium text-fg">close</span>
             </div>
@@ -83,11 +83,11 @@ export function FibMap({ fib, onSelect }: { fib: ClientFib | null; onSelect?: (z
           <p className="mt-2 text-[11.5px] text-fg-3">Bar length is the zone&apos;s strength (a weighted count of relationships, not a probability). Select a zone to see what forms it.</p>
         </div>
 
-        <div className="bg-panel px-5 py-4">
+        <div className="bg-panel px-4 py-3.5">
           {sel ? (
             <>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="num text-[16px] font-[650]">{fmtPrice(sel.low)}{sel.high - sel.low > 1e-9 ? ` – ${fmtPrice(sel.high)}` : ""}</span>
+                <span className="num text-[15px] font-[560]">{fmtPrice(sel.low)}{sel.high - sel.low > 1e-9 ? ` – ${fmtPrice(sel.high)}` : ""}</span>
                 <span className={`num text-[13px] ${sel.side === "above" ? "text-pos" : "text-neg"}`}>{sel.distancePct >= 0 ? "+" : "−"}{Math.abs(sel.distancePct * 100).toFixed(1)}% from the close</span>
               </div>
               <p className="mt-1 text-[12.5px] text-fg-2">

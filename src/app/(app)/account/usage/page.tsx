@@ -19,12 +19,12 @@ export default async function UsagePage() {
   return (
     <SettingsSection title="Usage" description="There are no usage limits during the beta.">
       <SettingsRow label="Watchlists" help={<Link href="/watchlist" className="text-brand hover:underline">Manage watchlists</Link>}>
-        <span className="num text-[15px] font-medium">{lists ?? 0}</span>
+        <span className="num text-[14px] font-medium">{lists ?? 0}</span>
       </SettingsRow>
-      <SettingsRow label="Securities watched"><span className="num text-[15px] font-medium">{items ?? 0}</span></SettingsRow>
-      <SettingsRow label="Wave analyses" help="Every security's counts, targets and zones."><span className="text-[13.5px]">Unlimited</span></SettingsRow>
-      <SettingsRow label="Alerts" help="Price, zone and invalidation alerts are in development."><span className="text-[13.5px] text-fg-3">Not available yet</span></SettingsRow>
-      <SettingsRow label="AI research answers" help="Ask Viridia is in development."><span className="text-[13.5px] text-fg-3">Not available yet</span></SettingsRow>
+      <SettingsRow label="Securities watched"><span className="num text-[14px] font-medium">{items ?? 0}</span></SettingsRow>
+      <SettingsRow label="Wave analyses" help="Every security's counts, targets and zones."><span className="text-[13px]">Unlimited</span></SettingsRow>
+      <SettingsRow label="Alerts" help="Price, zone and invalidation alerts are in development."><span className="text-[13px] text-fg-3">Not available yet</span></SettingsRow>
+      <SettingsRow label="AI research answers" help="Ask Viridia is in development."><span className="text-[13px] text-fg-3">Not available yet</span></SettingsRow>
     </SettingsSection>
   );
 }

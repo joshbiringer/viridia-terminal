@@ -5,7 +5,7 @@ export function SettingsRow({ label, help, children, htmlFor }: {
   return (
     <div className="flex flex-col gap-3 border-b border-line py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
       <div className="min-w-0">
-        <label htmlFor={htmlFor} className="block text-[13.5px] font-medium">{label}</label>
+        <label htmlFor={htmlFor} className="block text-[13px] font-medium">{label}</label>
         {help && <p className="caption mt-0.5 max-w-[520px] text-[12.5px]">{help}</p>}
       </div>
       <div className="flex flex-none items-center gap-2">{children}</div>

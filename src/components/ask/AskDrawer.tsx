@@ -27,7 +27,7 @@ export function contextLabel(c: PageContext): string | null {
 }
 
 /**
- * Ask Viridia from anywhere: a side panel (full screen on phones) that knows the page it was opened
+ * Ask Viridia from anywhere, opened by the header's Ask Viridia button: a side panel (full screen on phones) that knows the page it was opened
  * from. "What would invalidate this?" on /terminal/NVDA means NVDA's current structure.
  */
 export function AskDrawer() {
@@ -54,19 +54,14 @@ export function AskDrawer() {
   if (path.startsWith("/ask")) return null;
   return (
     <>
-      {!open && (
-        <button onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2.5 rounded-full bg-ink pl-4 pr-5 text-panel transition-transform hover:-translate-y-0.5" style={{ boxShadow: "var(--shadow-lg)" }} aria-label="Ask Viridia">
-          <ViridiaMark size={18} className="text-[#7FA6FF]" /><span className="text-[14px] font-medium">Ask Viridia</span>
-        </button>
-      )}
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/25 sm:bg-black/15" onClick={() => setOpen(false)}>
           <aside className="flex h-full w-full flex-col bg-panel sm:w-[520px] sm:border-l sm:border-line" style={{ boxShadow: "var(--shadow-lg)" }} onClick={(e) => e.stopPropagation()} aria-label="Ask Viridia" role="dialog" aria-modal="true">
             <div className="dark-band flex items-center gap-2.5 px-4 py-3">
               <ViridiaMark size={18} className="text-emerald" />
               <span className="text-[14px] font-semibold">Ask Viridia</span>
-              <Link href="/ask" className="ml-auto font-mono text-[12px] text-white/70 hover:text-white font-medium" onClick={() => setOpen(false)}>Full view</Link>
-              <button className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-white/80 hover:bg-white/10" onClick={() => setOpen(false)} aria-label="Close"><Icon name="x" /></button>
+              <Link href="/ask" className="ml-auto text-[12.5px] font-medium text-fg-2 hover:text-fg" onClick={() => setOpen(false)}>Full view</Link>
+              <button className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--r-sm)] text-fg-2 hover:bg-hover hover:text-fg" onClick={() => setOpen(false)} aria-label="Close"><Icon name="x" /></button>
             </div>
             <div className="min-h-0 flex-1"><AskChat session={session} context={ctx} contextLabel={contextLabel(ctx)} compact /></div>
           </aside>

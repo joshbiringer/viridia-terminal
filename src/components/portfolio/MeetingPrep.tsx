@@ -38,8 +38,8 @@ export function MeetingPrep() {
     return () => { live = false; };
   }, [viewer]);
 
-  if (!viewer) return <p className="text-[13.5px] text-fg-2"><Link href="/signin?next=/portfolio" className="text-brand hover:underline">Sign in</Link> to prepare a review for a saved portfolio.</p>;
-  if (err) return <p className="text-[13.5px] text-fg-2">{err} <Link href="/portfolio" className="text-brand hover:underline">Portfolio X-Ray</Link></p>;
+  if (!viewer) return <p className="text-[13px] text-fg-2"><Link href="/signin?next=/portfolio" className="text-brand hover:underline">Sign in</Link> to prepare a review for a saved portfolio.</p>;
+  if (err) return <p className="text-[13px] text-fg-2">{err} <Link href="/portfolio" className="text-brand hover:underline">Portfolio X-Ray</Link></p>;
   if (!p || !x) return <div className="h-40 animate-pulse rounded-[var(--r-lg)] bg-hover" />;
 
   const prev = (p.review_snapshot ?? null) as ReviewSnapshot | null;
@@ -96,7 +96,7 @@ export function MeetingPrep() {
           <button className="btn sm" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
           <button className="btn sm" onClick={print}>Print</button>
         </div>
-        <ul className="flex flex-col gap-2 px-5 py-4 text-[14px] leading-relaxed">
+        <ul className="flex flex-col gap-2 px-4 py-3.5 text-[14px] leading-relaxed">
           {points.map((q, i) => (
             <li key={i} className="flex gap-2.5 text-fg-2">
               <span aria-hidden className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: q.tone === "pos" ? "var(--pos-chart)" : q.tone === "neg" ? "var(--neg)" : q.tone === "warn" ? "var(--warn)" : "var(--border-2)" }} />
@@ -115,9 +115,9 @@ export function MeetingPrep() {
 
 function Cell({ k, v, note }: { k: string; v: string; note: string }) {
   return (
-    <div className="bg-panel px-5 py-3">
+    <div className="bg-panel px-4 py-3">
       <dt className="text-[12px] text-fg-3">{k}</dt>
-      <dd className="num text-[18px] font-[650] tracking-[-0.02em]">{v}</dd>
+      <dd className="num text-[16px] font-[560] tracking-[-0.02em]">{v}</dd>
       <dd className="truncate text-[12px] text-fg-3">{note}</dd>
     </div>
   );

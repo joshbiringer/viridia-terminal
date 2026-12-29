@@ -96,9 +96,9 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
       <PageHeader title="Wave Scanner" description="Screen thousands of securities by wave structure, trend, liquidity and price." />
 
       <section className="card">
-        <div className="flex flex-col gap-3 border-b border-line px-5 py-4">
+        <div className="flex flex-col gap-3 border-b border-line px-4 py-3.5">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-[13.5px] font-medium">Wave structure</span>
+            <span className="text-[13px] font-medium">Wave structure</span>
             <span className="text-[12.5px] text-fg-3">Filters on each security&apos;s preferred daily count</span>
           </div>
           <nav className="flex flex-wrap gap-2" aria-label="Structure filters">
@@ -119,7 +119,7 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
           )}
         </div>
 
-        <form action="/scanner" className="grid grid-cols-2 gap-3 border-b border-line px-5 py-4 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-[repeat(9,minmax(0,1fr))_auto]">
+        <form action="/scanner" className="grid grid-cols-2 gap-3 border-b border-line px-4 py-3.5 md:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-[repeat(9,minmax(0,1fr))_auto]">
           <Select name="trend" label="Trend" value={trend} options={TRENDS} />
           <Select name="type" label="Asset class" value={type} options={TYPES} />
           <Select name="exchange" label="Exchange" value={exchange} options={[["", "Any exchange"], ...EXCHANGES.map((x) => [x, exchangeLabel(x)] as const)]} />
@@ -155,7 +155,7 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
           </div>
         </form>
 
-        <div className="flex flex-wrap items-center gap-3 px-5 py-3 text-[13px]">
+        <div className="flex flex-wrap items-center gap-3 px-4 py-3 text-[13px]">
           <span className="num font-medium">{fmtInt(total)} securities</span>
           <span className="hidden text-fg-3 sm:inline">from the automatic-coverage universe and names opened on demand</span>
           <div className="seg ml-auto" role="tablist" aria-label="Columns">
@@ -164,14 +164,14 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
           </div>
         </div>
         {rows.length ? <ScannerTable rows={rows} structure={view === "structure"} /> : (
-          <div className="px-6 py-14 text-center text-fg-2">
+          <div className="px-4 py-14 text-center text-fg-2">
             {structural
               ? "No ranked security matches this structure right now. Structures change as new bars arrive; try another filter or a lower confidence."
               : "No securities match these filters. Trend and 52-week measures need up to a year of history for each security; try loosening a filter."}
           </div>
         )}
         {pages > 1 && (
-          <div className="flex items-center gap-2 border-t border-line px-5 py-3 text-[13px]">
+          <div className="flex items-center gap-2 border-t border-line px-4 py-3 text-[13px]">
             <span className="text-fg-3">Page <span className="num">{page}</span> of <span className="num">{fmtInt(pages)}</span></span>
             <span className="ml-auto flex gap-2">
               {page > 1 && <Link className="btn sm" href={href({ page: String(page - 1) })}>Previous</Link>}

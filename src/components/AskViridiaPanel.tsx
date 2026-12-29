@@ -73,10 +73,10 @@ export function AskViridiaButton(props: Props) {
         style={{ boxShadow: open ? "var(--shadow-lg)" : undefined }}
         aria-hidden={!open} aria-label="Explain this analysis" inert={!open}
       >
-        <div className="flex items-center gap-3 border-b border-line px-5 py-4">
+        <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
           <ViridiaMark size={20} className="text-brand" />
           <div className="flex-1">
-            <div className="text-[15px] font-semibold tracking-[-0.015em]">Explain this analysis</div>
+            <div className="text-[14px] font-semibold tracking-[-0.015em]">Explain this analysis</div>
             <div className="text-[12.5px] text-fg-3">About {props.symbol} · {DEGREE_LABEL[degree]} degree, daily</div>
           </div>
           <button className="btn ghost sm px-2" onClick={() => setOpen(false)} aria-label="Close">
@@ -84,9 +84,9 @@ export function AskViridiaButton(props: Props) {
           </button>
         </div>
 
-        <div ref={bodyRef} className="flex flex-1 flex-col gap-5 overflow-y-auto px-5 py-5">
+        <div ref={bodyRef} className="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-3.5">
           {asked && (
-            <article className="rounded-[var(--r-lg)] border border-line bg-panel-2 px-4 py-4 text-[13.5px] leading-relaxed" aria-live="polite">
+            <article className="rounded-[var(--r-lg)] border border-line bg-panel-2 px-4 py-4 text-[13px] leading-relaxed" aria-live="polite">
               <div className="mb-2 text-[12px] text-fg-3">{asked.text}</div>
               <div className="mb-3 flex items-center gap-2">
                 <div className="seg" role="tablist" aria-label="Audience">
@@ -107,7 +107,7 @@ export function AskViridiaButton(props: Props) {
             </article>
           )}
           {!asked && (
-            <p className="text-[13.5px] leading-relaxed text-fg-2">
+            <p className="text-[13px] leading-relaxed text-fg-2">
               Answers come from the engine&apos;s results for {props.symbol} (the ranked counts, their rule checks, levels, Fibonacci
               targets and setups) and from the Elliott Wave sources behind the rulebook. Viridia never makes up a count.
             </p>
@@ -117,7 +117,7 @@ export function AskViridiaButton(props: Props) {
             {available.map((q) => (
               <button
                 key={q.id} onClick={() => ask(q.id, q.q)}
-                className={`rounded-[var(--r-lg)] border px-4 py-2.5 text-left text-[13.5px] transition-colors ${asked?.id === q.id ? "border-brand bg-panel-2" : "border-line hover:border-line-2 hover:bg-hover"}`}
+                className={`rounded-[var(--r-lg)] border px-4 py-2.5 text-left text-[13px] transition-colors ${asked?.id === q.id ? "border-brand bg-panel-2" : "border-line hover:border-line-2 hover:bg-hover"}`}
               >
                 {q.q}
               </button>
@@ -125,7 +125,7 @@ export function AskViridiaButton(props: Props) {
           </div>
         </div>
 
-        <form onSubmit={submit} className="flex gap-2 border-t border-line px-5 py-4">
+        <form onSubmit={submit} className="flex gap-2 border-t border-line px-4 py-3.5">
           <input
             className="field w-full" value={draft} onChange={(e) => setDraft(e.target.value)}
             placeholder={`Ask about ${props.symbol}'s wave count`} aria-label="Ask a question"

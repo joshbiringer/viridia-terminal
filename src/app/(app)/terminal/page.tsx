@@ -58,7 +58,7 @@ export default async function MissionControl({ searchParams }: { searchParams: P
       <header className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div className="min-w-0">
           <p className="text-[12.5px] text-fg-3">{today} · {state.label}</p>
-          <h1 className="serif mt-1 text-[clamp(30px,3vw,40px)] leading-[1.02] text-fg"><Headline text={m.title} /></h1>
+          <h1 className="serif mt-1 text-[clamp(26px,2.2vw,30px)] leading-[1.08] text-fg"><Headline text={m.title} /></h1>
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <DataStatus f={f} />
@@ -97,7 +97,7 @@ export default async function MissionControl({ searchParams }: { searchParams: P
             <SetupsPanel bare rows={ctx.setups.slice(0, 10)} record={ctx.record} />
           </Disclosure>
         </div>
-        <aside className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-[84px] xl:max-h-[calc(100vh-100px)] xl:self-start xl:overflow-y-auto" aria-label="Your workspace">
+        <aside className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-[68px] xl:max-h-[calc(100vh-80px)] xl:self-start xl:overflow-y-auto" aria-label="Your workspace">
           {m.watch.length
             ? <MyWatchlist rows={m.watch} />
             : <WatchlistRail rows={ctx.popular} mode={viewer ? "empty" : "popular"} />}

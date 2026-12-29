@@ -17,7 +17,7 @@ export function DataStatus({ f }: { f: Freshness }) {
   ];
   return (
     <details className="group relative">
-      <summary className="flex h-8 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-panel px-3 text-[12.5px] transition-colors hover:border-line-2 [&::-webkit-details-marker]:hidden"
+      <summary className="flex h-8 cursor-pointer list-none items-center gap-2 rounded-[var(--r-md)] border border-line bg-panel px-3 text-[12.5px] transition-colors hover:border-line-2 [&::-webkit-details-marker]:hidden"
         aria-label={`Data status: ${f.label}. ${f.detail}`}>
         <span className="h-1.5 w-1.5 rounded-full" style={{ background: DOT[f.state] }} aria-hidden />
         <span className="font-medium">End of day</span>

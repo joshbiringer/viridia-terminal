@@ -108,7 +108,7 @@ export function AskWorkspace({ initialQ }: { initialQ: string | null }) {
           {conv?.workspace && <p><span className="f-label text-fg-3">Workspace</span><br />{conv.workspace}</p>}
           <div>
             <p className="f-label mb-1.5 text-fg-3">Securities in this conversation</p>
-            {session.entities.length ? <div className="flex flex-wrap gap-1.5">{session.entities.map((s) => <Link key={s} href={`/terminal/${s}`} className="rounded-full border border-line px-2.5 py-0.5 font-[600] hover:border-brand hover:text-brand">{s}</Link>)}</div> : <p className="text-fg-3">None yet.</p>}
+            {session.entities.length ? <div className="flex flex-wrap gap-1.5">{session.entities.map((s) => <Link key={s} href={`/terminal/${s}`} className="rounded-full border border-line px-2.5 py-0.5 font-[560] hover:border-brand hover:text-brand">{s}</Link>)}</div> : <p className="text-fg-3">None yet.</p>}
           </div>
           {conv?.workspace && wsEntities(conv.workspace).length > 0 && <p className="text-fg-3">Viridia also remembers {wsEntities(conv.workspace).join(", ")} from this workspace. Other conversations aren&apos;t used as context.</p>}
           {shown && <p className="text-fg-3">Data as of {shown.trace.dataAsOf ?? "—"}.</p>}

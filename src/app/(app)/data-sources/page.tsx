@@ -72,9 +72,9 @@ export default async function DataSourcesPage() {
 
       <section className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--r-lg)] border border-line bg-line lg:grid-cols-4">
         {cards.map(([k, v, s]) => (
-          <div key={k} className="bg-panel px-5 py-4">
+          <div key={k} className="bg-panel px-4 py-3.5">
             <div className="text-[13px] text-fg-2">{k}</div>
-            <div className="num mt-1 text-[24px] font-[600] tracking-[-0.02em]">{fmtInt(v)}</div>
+            <div className="num mt-1 text-[21px] font-[560] tracking-[-0.02em]">{fmtInt(v)}</div>
             <div className="mt-0.5 text-[12.5px] text-fg-3">{s}</div>
           </div>
         ))}
@@ -104,7 +104,7 @@ export default async function DataSourcesPage() {
 
         <section className="card flex flex-col">
           <div className="card-h"><span className="card-t">Listings</span></div>
-          <div className="flex-1 px-5 py-4">
+          <div className="flex-1 px-4 py-3.5">
             <dl className="kv">
               <dt>Source</dt><dd>Nasdaq Trader symbol directories, matched to SEC company identifiers</dd>
               <dt>Updates</dt><dd>Every weekday and Saturday morning</dd>
@@ -136,14 +136,14 @@ export default async function DataSourcesPage() {
                 </tr>))}
               </tbody></table></div>
           ) : (
-            <p className="px-5 py-10 text-center text-fg-2">No changes yet. The universe was loaded on {fmtDateTime(run?.finished_at)}; each daily sync records new listings, renames and delistings here.</p>
+            <p className="px-4 py-10 text-center text-fg-2">No changes yet. The universe was loaded on {fmtDateTime(run?.finished_at)}; each daily sync records new listings, renames and delistings here.</p>
           )}
           <SourceFooter source="Listing updates" updated={fmtDateTime(run?.finished_at)} method="Differences between each update and the stored universe" />
         </section>
 
         <section className="card">
           <div className="card-h"><span className="card-t">Coverage and limitations</span></div>
-          <ul className="flex flex-col gap-2 px-5 py-4 text-[13px] leading-relaxed text-fg-2">
+          <ul className="flex flex-col gap-2 px-4 py-3.5 text-[13px] leading-relaxed text-fg-2">
             <li><b className="font-medium text-fg">Prices</b> are end of day and split-adjusted. There are no intraday quotes.</li>
             <li><b className="font-medium text-fg">Indexes, yields and futures</b> aren&apos;t covered, so markets appear through liquid ETFs that track them.</li>
             <li><b className="font-medium text-fg">Wave counts</b> cover single patterns at three degrees. Combination corrections aren&apos;t evaluated yet.</li>
@@ -162,7 +162,7 @@ function Methodology() {
   return (
     <section className="card">
       <div className="card-h"><span className="card-t">Prices and analysis</span></div>
-      <div className="flex flex-col gap-3 px-5 py-4 text-[13px] leading-relaxed text-fg-2">
+      <div className="flex flex-col gap-3 px-4 py-3.5 text-[13px] leading-relaxed text-fg-2">
         <p><b className="font-medium text-fg">Prices.</b> Daily prices are end of day and split-adjusted. The most-traded listings update after every session; others load the first time they are opened.</p>
         <p><b className="font-medium text-fg">Quality checks.</b> Recent history is checked for malformed prices, jumps that suggest an unadjusted split, unusually large moves, stale prices, duplicate listings and ticker changes.</p>
         <p><b className="font-medium text-fg">Analysis.</b> {PIVOT_METHOD} {CANDIDATE_METHOD} {FIB_METHOD}</p>
@@ -187,14 +187,14 @@ function MarketDataCard({ md, integrity }: { md: MarketStatus; integrity: { ran_
       </div>
       <div className="grid grid-cols-2 gap-px border-b border-line bg-line lg:grid-cols-4">
         {cells.map(([k, v, s]) => (
-          <div key={k} className="bg-panel px-5 py-4">
+          <div key={k} className="bg-panel px-4 py-3.5">
             <div className="text-[13px] text-fg-2">{k}</div>
-            <div className="num mt-1 text-[20px] font-[600] tracking-[-0.02em]">{v}</div>
+            <div className="num mt-1 text-[18px] font-[560] tracking-[-0.02em]">{v}</div>
             <div className="mt-0.5 text-[12.5px] text-fg-3">{s}</div>
           </div>
         ))}
       </div>
-      <p className="px-5 py-4 text-[12.5px] leading-relaxed text-fg-2">
+      <p className="px-4 py-3.5 text-[12.5px] leading-relaxed text-fg-2">
         <b className="font-medium text-fg">Integrity checks.</b> Every weekday evening the recent history of every security is checked for malformed bars,
         split-like jumps that suggest unadjusted history, moves over 40%, opens and closes on different adjustment bases, stale prices, duplicate
         listings, ticker changes and corporate actions. Flagged items are reviewed before they can distort an analysis.
@@ -223,20 +223,20 @@ function AnalysisCard({ a }: { a: AnalysisStatus }) {
         {tfs.map(([k, label]) => {
           const t = a.timeframes[k];
           return (
-            <div key={k} className="bg-panel px-5 py-4">
+            <div key={k} className="bg-panel px-4 py-3.5">
               <div className="text-[13px] text-fg-2">{label} analyses</div>
-              <div className="num mt-1 text-[20px] font-[600] tracking-[-0.02em]">{fmtInt(t?.stored ?? 0)}</div>
+              <div className="num mt-1 text-[18px] font-[560] tracking-[-0.02em]">{fmtInt(t?.stored ?? 0)}</div>
               <div className="mt-0.5 text-[12.5px] text-fg-3">{fmtInt(t?.current ?? 0)} on the latest data</div>
             </div>
           );
         })}
-        <div className="bg-panel px-5 py-4">
+        <div className="bg-panel px-4 py-3.5">
           <div className="text-[13px] text-fg-2">Securities analysed</div>
-          <div className="num mt-1 text-[20px] font-[600] tracking-[-0.02em]">{fmtInt(a.securities_with_bars)}</div>
+          <div className="num mt-1 text-[18px] font-[560] tracking-[-0.02em]">{fmtInt(a.securities_with_bars)}</div>
           <div className="mt-0.5 text-[12.5px] text-fg-3">Last update {timeAgo(a.last_run?.finished_at)}</div>
         </div>
       </div>
-      <p className="px-5 py-4 text-[12.5px] leading-relaxed text-fg-2">
+      <p className="px-4 py-3.5 text-[12.5px] leading-relaxed text-fg-2">
         Daily analyses are recomputed after every session; weekly analyses when a week completes. Each includes swing pivots at three degrees,
         every wave count that passes the hard rules, their ranking by Pattern Confidence, Fibonacci targets and confluence zones, and any setup the
         preferred count implies. Hourly and monthly pivots are computed when a chart is opened. Each session&apos;s analysis is compared with the previous

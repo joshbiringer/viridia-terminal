@@ -21,7 +21,7 @@ export default async function WatchlistPage() {
         title="Watchlist"
         description="Trend, swing structure and Fibonacci zones for everything you follow, at the last close."
       />
-      {error ? <p className="text-[13.5px] text-neg">Couldn&apos;t load your watchlist: {error.message}</p>
+      {error ? <p className="text-[13px] text-neg">Couldn&apos;t load your watchlist: {error.message}</p>
         : <WatchlistView userId={v.id} initial={rows} asOf={asOf} />}
     </>
   );

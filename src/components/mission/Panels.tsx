@@ -41,7 +41,7 @@ export function MarketRegime({ r, b, context = [] }: { r: Regime; b: Breadth | n
       <CardHead id="regime-t" title="Market regime" sub={b ? `${fmtInt(b.measured)} securities measured` : undefined}
         action={<Link href="/markets" className="btn ghost sm">Markets</Link>} />
       <div className="flex flex-1 flex-col gap-3 px-4 py-3">
-        <div className="text-[16px] font-[650] tracking-[-0.015em]" style={{ color: r.id.includes("up") ? "var(--pos)" : r.id.includes("down") ? "var(--neg)" : undefined }}>
+        <div className="text-[15px] font-[560] tracking-[-0.015em]" style={{ color: r.id.includes("up") ? "var(--pos)" : r.id.includes("down") ? "var(--neg)" : undefined }}>
           {REGIME_LABEL[r.id]}
         </div>
         <div className="flex h-7 overflow-hidden rounded-[var(--r-sm)] font-mono text-[12px] text-white font-medium" role="img"
@@ -84,7 +84,7 @@ function Stat({ k, v }: { k: string; v: string }) {
   return (
     <div className="px-2 py-1.5 first:pl-0 sm:border-l sm:border-line sm:first:border-l-0">
       <dt className="text-[11px] text-fg-3">{k}</dt>
-      <dd className="num text-[14px] font-[620]">{v}</dd>
+      <dd className="num text-[14px] font-[560]">{v}</dd>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function StructuralChanges({ changes, changeDay, counts }: { changes: Cha
               <Link href={c.href} className="flex h-full flex-col px-3 py-2 transition-colors hover:bg-hover" title={c.hint}>
                 <span className="truncate text-[11.5px] text-fg-3">{c.label}</span>
                 <span className="flex items-baseline gap-1.5">
-                  <span className="num text-[16px] font-[640] tracking-[-0.02em]">{n ? fmtInt(n.n_today) : "—"}</span>
+                  <span className="num text-[15px] font-[560] tracking-[-0.02em]">{n ? fmtInt(n.n_today) : "—"}</span>
                   {d != null && d !== 0 && <span className={`num text-[11px] ${d > 0 ? "text-pos" : "text-neg"}`}>{d > 0 ? `+${fmtInt(d)}` : `−${fmtInt(-d)}`}</span>}
                 </span>
               </Link>
@@ -121,7 +121,7 @@ export function StructuralChanges({ changes, changeDay, counts }: { changes: Cha
           {changes.map((g) => (
             <li key={g.id} className="grid grid-cols-[minmax(0,104px)_40px_minmax(0,1fr)] gap-2 px-4 py-2">
               <span className="pt-px text-[12px] font-medium text-fg-3">{g.label}</span>
-              <span className="num pt-px text-right text-[12.5px] font-[620]">{fmtInt(g.n)}</span>
+              <span className="num pt-px text-right text-[12.5px] font-[560]">{fmtInt(g.n)}</span>
               <span className="flex min-w-0 flex-col gap-0.5 text-[12.5px] leading-snug text-fg-2">
                 {g.examples.map((e) => (
                   <span key={e.symbol} className="flex gap-1.5">
@@ -145,7 +145,7 @@ export function AttentionSummary({ items }: { items: Attention[] }) {
       {items.map((it) => (
         <Link key={it.id} href={it.href} className="flex flex-col gap-0.5 bg-panel px-4 py-2.5 transition-colors hover:bg-hover">
           <span className="font-mono text-[12px] text-fg-3 font-medium">{it.label}</span>
-          <span className={`num text-[17px] font-[650] tracking-[-0.015em] ${it.tone === "pos" ? "text-pos" : it.tone === "neg" ? "text-neg" : ""}`}>{it.value}</span>
+          <span className={`num text-[15px] font-[560] tracking-[-0.015em] ${it.tone === "pos" ? "text-pos" : it.tone === "neg" ? "text-neg" : ""}`}>{it.value}</span>
           <span className="text-[12px] leading-snug text-fg-2">{it.detail}</span>
         </Link>
       ))}
@@ -239,7 +239,7 @@ export function PortfolioSlot({ saved, signedIn, now }: { saved: SavedSummary[];
         <ul className="divide-y divide-line">
           {saved.map((p) => (
             <li key={p.id} className="flex items-center gap-2 px-4 py-2">
-              <Link href={`/portfolio?id=${p.id}`} className="min-w-0 flex-1 truncate text-[13px] font-[560] hover:text-brand">{p.name}</Link>
+              <Link href={`/portfolio?id=${p.id}`} className="min-w-0 flex-1 truncate text-[13px] font-[500] hover:text-brand">{p.name}</Link>
               <span className="text-[11.5px] text-fg-3">{p.reviewed_at ? `reviewed ${ago(p.reviewed_at)}` : "not reviewed"}</span>
               <Link href={`/portfolio/review?id=${p.id}`} className="btn ghost sm px-2 text-[12px]">Prep</Link>
             </li>

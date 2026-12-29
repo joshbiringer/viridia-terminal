@@ -446,7 +446,7 @@ export function PriceChart({ symbol, zones: storedZones = [], counts = null }: {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-5 py-2.5 text-[12.5px]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line px-4 py-2.5 text-[12.5px]">
         <div className="seg max-w-full overflow-x-auto" role="group" aria-label="Indicator panes">
           <button aria-pressed={showRsi} onClick={() => setShowRsi((v) => !v)} title="RSI(14), Wilder smoothing, with 30/50/70">RSI</button>
           <button aria-pressed={showMacd} onClick={() => setShowMacd((v) => !v)} title="MACD(12,26,9): line, signal and histogram">MACD</button>
@@ -470,7 +470,7 @@ export function PriceChart({ symbol, zones: storedZones = [], counts = null }: {
       </div>
 
       {showPivots && pivots && (
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-5 py-2.5 text-[12.5px]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-4 py-2.5 text-[12.5px]">
           <div className="seg" role="tablist" aria-label="Pivot degree">
             {DEGREES.map((d) => (
               <button key={d} role="tab" aria-selected={degree === d} onClick={() => setDegree(d)}>{DEGREE_LABEL[d]}</button>
@@ -490,7 +490,7 @@ export function PriceChart({ symbol, zones: storedZones = [], counts = null }: {
         <div ref={box} className="absolute inset-0" />
         {(loading && !bars.length) && <div className="skel absolute inset-3 z-10" aria-label="Loading chart" />}
         {!loading && !bars.length && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-panel px-6 text-center text-fg-2">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-panel px-4 text-center text-fg-2">
             {error ? (
               <>
                 <b className="text-fg">The chart couldn&apos;t load</b><span>{error}</span>

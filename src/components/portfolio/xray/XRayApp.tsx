@@ -155,10 +155,10 @@ export function XRayApp() {
         {hidden}
         <section className="card overflow-hidden">
           <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <div className="flex flex-col gap-4 px-6 py-7 lg:border-r lg:border-line">
+            <div className="flex flex-col gap-4 px-4 py-7 lg:border-r lg:border-line">
               <p className="font-mono text-[12px] text-brand font-medium">Portfolio X-Ray</p>
               <h1 className="f-heading gradient-text max-w-[680px]">See what your portfolio is really exposed to.</h1>
-              <p className="max-w-[620px] text-[14.5px] leading-relaxed text-fg-2">Analyze concentration, factor exposure, correlations, downside risk, tax positioning, and Viridia market structure across every holding.</p>
+              <p className="max-w-[620px] text-[13.5px] leading-relaxed text-fg-2">Analyze concentration, factor exposure, correlations, downside risk, tax positioning, and Viridia market structure across every holding.</p>
               <div className="flex flex-wrap gap-2">
                 <button className="btn pri" onClick={() => fileRef.current?.click()} aria-busy={busy}><Icon name="download" className="h-[14px] w-[14px] rotate-180" /> Upload portfolio</button>
                 <button className="btn" onClick={() => { setPaste(true); setTimeout(() => pasteRef.current?.focus(), 0); }}>Paste holdings</button>
@@ -168,7 +168,7 @@ export function XRayApp() {
               {paste && input}
               {errorBox}
             </div>
-            <div className="flex flex-col bg-panel-2/60 px-6 py-7">
+            <div className="flex flex-col bg-panel-2/60 px-4 py-7">
               <h2 className="font-mono text-[12px] text-fg-2 font-medium">What the X-Ray measures</h2>
               <dl className="mt-3 grid grid-cols-[110px_minmax(0,1fr)] gap-x-4 gap-y-2 text-[13px]">
                 {[
@@ -178,7 +178,7 @@ export function XRayApp() {
                   ["Correlation", "Pairwise matrix, clusters, independent exposures"],
                   ["Structure", "Viridia's trend, wave counts, Fibonacci zones and invalidation levels, by weight"],
                   ["Tax", "Unrealized gains and losses by position and lot, short- and long-term"],
-                ].map(([k, v]) => <div key={k} className="contents"><dt className="font-[600]">{k}</dt><dd className="text-fg-2">{v}</dd></div>)}
+                ].map(([k, v]) => <div key={k} className="contents"><dt className="font-[560]">{k}</dt><dd className="text-fg-2">{v}</dd></div>)}
               </dl>
               {viewer && saved.length > 0 && (
                 <div className="mt-5 border-t border-line pt-4">
@@ -186,7 +186,7 @@ export function XRayApp() {
                   <ul className="mt-2 flex flex-col divide-y divide-line">
                     {saved.map((p) => (
                       <li key={p.id} className="flex items-center gap-2 py-1.5">
-                        <button className="min-w-0 flex-1 truncate text-left text-[13px] font-[560] hover:text-brand" onClick={() => open(p)}>{p.name}</button>
+                        <button className="min-w-0 flex-1 truncate text-left text-[13px] font-[500] hover:text-brand" onClick={() => open(p)}>{p.name}</button>
                         <span className="text-[11.5px] text-fg-3">{new Date(p.updated_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
                       </li>
                     ))}
@@ -209,8 +209,8 @@ export function XRayApp() {
         <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           {current ? (
             <input key={current.id + current.name} defaultValue={current.name} onBlur={(e) => rename(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-              className="min-w-[160px] max-w-[320px] rounded-[var(--r-sm)] border border-transparent bg-transparent px-1.5 py-0.5 text-[16px] font-[650] tracking-[-0.01em] hover:border-line focus:border-line focus:outline-none" aria-label="Portfolio name" maxLength={80} />
-          ) : <h1 className="px-1.5 text-[16px] font-[650] tracking-[-0.01em]">Unsaved portfolio</h1>}
+              className="min-w-[160px] max-w-[320px] rounded-[var(--r-sm)] border border-transparent bg-transparent px-1.5 py-0.5 text-[15px] font-[560] tracking-[-0.01em] hover:border-line focus:border-line focus:outline-none" aria-label="Portfolio name" maxLength={80} />
+          ) : <h1 className="px-1.5 text-[15px] font-[560] tracking-[-0.01em]">Unsaved portfolio</h1>}
           <span className="num text-[12px] text-fg-3">{ws.positions.length} holdings · closes through {ws.asOf ?? "—"}</span>
           <span className="ml-auto flex flex-wrap items-center gap-1.5">
             <label className="flex items-center gap-1.5 text-[12px] text-fg-3">Compare with
@@ -265,7 +265,7 @@ export function XRayApp() {
         )}
       </section>
       <WorkspaceView ws={ws} bench={bench === "custom" && !ws.perf.benchmarks.custom ? "spy" : bench} setBench={setBench} changes={changes} since={since}
-        targets={current ? <TargetsBlock key={`${current.id}-${current.updated_at}`} ws={ws} targets={current.targets} onSave={saveTargets} /> : viewer ? <p className="border-t border-line px-5 py-3 text-[12.5px] text-fg-3">Save this portfolio to set target weights and compare current vs target.</p> : null}
+        targets={current ? <TargetsBlock key={`${current.id}-${current.updated_at}`} ws={ws} targets={current.targets} onSave={saveTargets} /> : viewer ? <p className="border-t border-line px-4 py-3 text-[12.5px] text-fg-3">Save this portfolio to set target weights and compare current vs target.</p> : null}
         busy={busy} />
     </div>
   );
@@ -290,7 +290,7 @@ function WorkspaceView({ ws, bench, setBench, changes, since, targets, busy }: {
         <nav className="flex overflow-x-auto border-b border-line px-2" role="tablist" aria-label="X-Ray sections">
           {TABS.map(([k, l]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => go(k)}
-              className={`-mb-px whitespace-nowrap border-b-2 px-3.5 py-2.5 text-[13px] font-[560] transition-colors ${tab === k ? "border-brand text-fg" : "border-transparent text-fg-3 hover:text-fg"}`}>{l}</button>
+              className={`-mb-px whitespace-nowrap border-b-2 px-3.5 py-2.5 text-[13px] font-[500] transition-colors ${tab === k ? "border-brand text-fg" : "border-transparent text-fg-3 hover:text-fg"}`}>{l}</button>
           ))}
         </nav>
         <div role="tabpanel" className={busy ? "opacity-60 transition-opacity" : ""}>

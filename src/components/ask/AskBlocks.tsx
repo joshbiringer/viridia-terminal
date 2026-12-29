@@ -51,7 +51,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
       return (
         <div className={b.role === "interpretation" ? "rounded-[10px] border border-dashed border-line-2 px-4 py-3" : ""}>
           {ROLE_LABEL[b.role] && <Label>{ROLE_LABEL[b.role]}</Label>}
-          <p className={`text-[14.5px] leading-relaxed ${b.role === "note" ? "text-fg-2" : "text-fg"}`}>{b.text}<Cite ids={b.cite} onCite={onCite} /></p>
+          <p className={`text-[13.5px] leading-relaxed ${b.role === "note" ? "text-fg-2" : "text-fg"}`}>{b.text}<Cite ids={b.cite} onCite={onCite} /></p>
           {b.role === "interpretation" && <p className="mt-1.5 text-[11.5px] text-fg-3">Written by a language model from the evidence above and checked so it adds no figures of its own. Possible interpretation, not a recommendation.</p>}
         </div>
       );
@@ -59,8 +59,8 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
       return (
         <div>
           <Label>Definition</Label>
-          <h3 className="text-[20px] font-[500] tracking-[-0.01em]">{b.term}</h3>
-          <p className="mt-2 text-[15px] font-[400] leading-relaxed text-fg-2">{b.text}</p>
+          <h3 className="text-[18px] font-[480] tracking-[-0.01em]">{b.term}</h3>
+          <p className="mt-2 text-[14px] font-[400] leading-relaxed text-fg-2">{b.text}</p>
           {b.formula && <p className="mt-3 rounded-[8px] bg-hover px-3 py-2 font-mono text-[12.5px] text-fg">{b.formula}</p>}
           {b.related?.length ? <p className="mt-2 text-[12.5px] text-fg-3">Related: {b.related.map((r, i) => <button key={r} className="text-brand hover:underline" onClick={() => onAsk?.(`Explain ${r.replace(/ \(.*\)$/, "")}`)}>{i ? `, ${r}` : r}</button>)}</p> : null}
         </div>
@@ -80,11 +80,11 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
       return (
         <div className="rounded-[12px] border border-line">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-line px-4 py-3">
-            <Link href={`/terminal/${b.symbol}`} className="text-[20px] font-[600] hover:text-brand">{b.symbol}</Link>
+            <Link href={`/terminal/${b.symbol}`} className="text-[18px] font-[560] hover:text-brand">{b.symbol}</Link>
             <span className="truncate text-[13px] text-fg-3">{b.name}</span>
             <span className="ml-auto flex items-baseline gap-2">
-              <span className="num text-[20px] font-[500]">{b.price}</span>
-              <span className={`num text-[13px] font-[600] ${TONE(b.tone)}`}>{b.change}</span>
+              <span className="num text-[18px] font-[480]">{b.price}</span>
+              <span className={`num text-[13px] font-[560] ${TONE(b.tone)}`}>{b.change}</span>
               <Cite ids={[b.cite]} onCite={onCite} />
             </span>
           </div>
@@ -92,7 +92,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
             {b.metrics.map((m) => (
               <div key={m.label} className="border-b border-r border-line px-4 py-2 [&:nth-last-child(-n+4)]:border-b-0">
                 <dt className="text-[11px] text-fg-3">{m.label}</dt>
-                <dd className={`num text-[14px] font-[500] ${TONE(m.tone)}`}>{m.value}</dd>
+                <dd className={`num text-[14px] font-[480] ${TONE(m.tone)}`}>{m.value}</dd>
               </div>
             ))}
           </dl>
@@ -105,9 +105,9 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
           <div className="flex items-center gap-2 border-b border-line px-4 py-2.5"><span className="card-t">{b.symbol} · Viridia Intelligence</span><Cite ids={[b.cite]} onCite={onCite} /></div>
           <dl className="divide-y divide-line">
             {b.rows.map((r) => (
-              <div key={r.label} className="grid grid-cols-[150px_minmax(0,1fr)] gap-3 px-4 py-2 text-[13.5px]">
+              <div key={r.label} className="grid grid-cols-[150px_minmax(0,1fr)] gap-3 px-4 py-2 text-[13px]">
                 <dt className="font-mono text-[12px] text-fg-3 font-medium">{r.label}</dt>
-                <dd><span className="font-[500]">{r.value}</span>{r.note && <span className="text-fg-3"> · {r.note}</span>}</dd>
+                <dd><span className="font-[480]">{r.value}</span>{r.note && <span className="text-fg-3"> · {r.note}</span>}</dd>
               </div>
             ))}
           </dl>
@@ -115,7 +115,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
             {([["What this means", b.means], ["What would strengthen it", b.strengthen], ["What would weaken it", b.weaken], ["What to monitor", b.monitor]] as const).filter(([, l]) => l.length).map(([t, l]) => (
               <div key={t} className="bg-panel px-4 py-3">
                 <Label>{t}</Label>
-                <ul className="flex flex-col gap-1.5 text-[13.5px] leading-snug text-fg-2">{l.map((x) => <li key={x} className="flex gap-2"><span className="f-diamond mt-[6px] h-[6px] w-[6px]" /><span>{x}</span></li>)}</ul>
+                <ul className="flex flex-col gap-1.5 text-[13px] leading-snug text-fg-2">{l.map((x) => <li key={x} className="flex gap-2"><span className="f-diamond mt-[6px] h-[6px] w-[6px]" /><span>{x}</span></li>)}</ul>
               </div>
             ))}
           </div>
@@ -129,7 +129,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
             {b.zones.map((z, i) => (
               <li key={i} className="f-row py-2.5">
                 <div className="flex items-baseline gap-3">
-                  <span className="num text-[16px] font-[500] text-fib">${z.low.toFixed(2)} – ${z.high.toFixed(2)}</span>
+                  <span className="num text-[15px] font-[480] text-fib">${z.low.toFixed(2)} – ${z.high.toFixed(2)}</span>
                   <span className="num text-[12.5px] text-fg-3">{z.dist >= 0 ? "+" : "−"}{Math.abs(z.dist * 100).toFixed(1)}% from close</span>
                   {z.count > 0 && <span className="ml-auto font-mono text-[12px] text-fg-3 font-medium">{z.count} relationships · strength {z.strength.toFixed(1)}</span>}
                 </div>
@@ -154,7 +154,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
             </table>
           </div>
           <div className="mt-3"><Label>Key differences<Cite ids={b.cite} onCite={onCite} /></Label>
-            <ul className="flex flex-col gap-1.5 text-[13.5px] text-fg-2">{b.differences.map((d) => <li key={d} className="flex gap-2"><span className="f-diamond mt-[6px] h-[6px] w-[6px]" /><span>{d}</span></li>)}</ul>
+            <ul className="flex flex-col gap-1.5 text-[13px] text-fg-2">{b.differences.map((d) => <li key={d} className="flex gap-2"><span className="f-diamond mt-[6px] h-[6px] w-[6px]" /><span>{d}</span></li>)}</ul>
           </div>
         </div>
       );
@@ -163,12 +163,12 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
         <div>
           <Label>I interpreted your request as</Label>
           {b.interpreted.length ? (
-            <dl className="mb-2 flex flex-wrap gap-2">{b.interpreted.map((i) => <div key={i.label + i.value} className="rounded-full border border-line px-3 py-1 text-[12.5px]"><dt className="inline text-fg-3">{i.label}: </dt><dd className="inline font-[500]">{i.value}</dd></div>)}</dl>
+            <dl className="mb-2 flex flex-wrap gap-2">{b.interpreted.map((i) => <div key={i.label + i.value} className="rounded-full border border-line px-3 py-1 text-[12.5px]"><dt className="inline text-fg-3">{i.label}: </dt><dd className="inline font-[480]">{i.value}</dd></div>)}</dl>
           ) : <p className="mb-2 text-[13px] text-fg-3">No supported filters found.</p>}
           {b.ignored.length > 0 && <ul className="mb-3 flex flex-col gap-1 text-[12.5px]" style={{ color: "var(--warn)" }}>{b.ignored.map((x) => <li key={x}>Not applied: {x}.</li>)}</ul>}
           {b.total != null && (
             <>
-              <p className="mb-2 text-[14.5px]"><b className="num">{b.total.toLocaleString("en-US")}</b> securities match.<Cite ids={[b.cite]} onCite={onCite} /></p>
+              <p className="mb-2 text-[13.5px]"><b className="num">{b.total.toLocaleString("en-US")}</b> securities match.<Cite ids={[b.cite]} onCite={onCite} /></p>
               {b.rows.length > 0 && (
                 <div className="overflow-x-auto rounded-[12px] border border-line">
                   <table className="t dense text-[13px]">
@@ -188,7 +188,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
       return (
         <div className="rounded-[12px] border border-line">
           <div className="flex items-center gap-2 border-b border-line px-4 py-2.5"><Link href={b.href} className="card-t hover:text-brand">{b.name}</Link><Cite ids={[b.cite]} onCite={onCite} /></div>
-          <dl className="grid grid-cols-3 sm:grid-cols-6">{b.metrics.map((m) => <div key={m.label} className="border-r border-line px-3 py-2 last:border-r-0"><dt className="text-[11px] text-fg-3">{m.label}</dt><dd className={`num text-[14px] font-[500] ${TONE(m.tone)}`}>{m.value}</dd></div>)}</dl>
+          <dl className="grid grid-cols-3 sm:grid-cols-6">{b.metrics.map((m) => <div key={m.label} className="border-r border-line px-3 py-2 last:border-r-0"><dt className="text-[11px] text-fg-3">{m.label}</dt><dd className={`num text-[14px] font-[480] ${TONE(m.tone)}`}>{m.value}</dd></div>)}</dl>
           {b.holdings.length > 0 && <ul className="border-t border-line text-[13px]">{b.holdings.map((h) => <li key={h.symbol} className="flex gap-3 border-b border-line px-4 py-1.5 last:border-b-0"><span className="tk w-16">{h.symbol === "USD" ? "Cash" : h.symbol}</span><span className="num w-14 text-right">{h.weight}</span><span className="text-fg-3">{h.note}</span></li>)}</ul>}
         </div>
       );
@@ -196,8 +196,8 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
       return (
         <div>
           <Label>{b.title}<Cite ids={b.cite} onCite={onCite} /></Label>
-          {b.metrics.length > 0 && <dl className="mb-2 grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-line bg-line sm:grid-cols-3">{b.metrics.map((m) => <div key={m.label} className="bg-panel px-3 py-2"><dt className="text-[11px] text-fg-3">{m.label}</dt><dd className={`num text-[14px] font-[500] ${TONE(m.tone)}`}>{m.value}</dd></div>)}</dl>}
-          <ul className="flex flex-col gap-1.5 text-[13.5px] text-fg-2">{b.lines.map((l) => <li key={l} className="flex gap-2"><span className="f-diamond mt-[6px] h-[6px] w-[6px]" /><span>{l}</span></li>)}</ul>
+          {b.metrics.length > 0 && <dl className="mb-2 grid grid-cols-2 gap-px overflow-hidden rounded-[10px] border border-line bg-line sm:grid-cols-3">{b.metrics.map((m) => <div key={m.label} className="bg-panel px-3 py-2"><dt className="text-[11px] text-fg-3">{m.label}</dt><dd className={`num text-[14px] font-[480] ${TONE(m.tone)}`}>{m.value}</dd></div>)}</dl>}
+          <ul className="flex flex-col gap-1.5 text-[13px] text-fg-2">{b.lines.map((l) => <li key={l} className="flex gap-2"><span className="f-diamond mt-[6px] h-[6px] w-[6px]" /><span>{l}</span></li>)}</ul>
         </div>
       );
     case "events":
@@ -217,7 +217,7 @@ export function BlockView({ b, onCite, onAsk }: { b: Block; onCite?: OnCite; onA
       return (
         <div className="flex gap-3 rounded-[10px] px-4 py-3" style={{ background: "var(--warn-bg)" }}>
           <span className="font-mono text-[12px] font-medium" style={{ color: "var(--warn)" }}>Not available</span>
-          <p className="text-[13px] leading-snug text-fg-2"><b className="font-[600] text-fg">{b.what[0].toUpperCase() + b.what.slice(1)}.</b> {b.why}</p>
+          <p className="text-[13px] leading-snug text-fg-2"><b className="font-[560] text-fg">{b.what[0].toUpperCase() + b.what.slice(1)}.</b> {b.why}</p>
         </div>
       );
     case "actions":
@@ -244,7 +244,7 @@ export function CitationList({ citations, active, onCite }: { citations: Citatio
         <li key={c.id} id={`cite-${c.id}`} className={`rounded-[10px] border px-3 py-2 text-[12.5px] transition-colors ${active === c.id ? "border-brand bg-[var(--accent-bg)]" : "border-line"}`}>
           <button className="flex w-full items-baseline gap-2 text-left" onClick={() => onCite?.(c.id)}>
             <span className="rounded-[3px] bg-[var(--accent-bg)] px-1 font-mono text-[9.5px] text-brand">{c.id}</span>
-            <span className="font-[600] text-fg">{c.title}</span>
+            <span className="font-[560] text-fg">{c.title}</span>
           </button>
           <p className="mt-0.5 font-mono text-[11.5px] text-fg-3 font-medium">{({ market_data: "Market data provider", viridia_engine: "Viridia structure engine", viridia_scanner: "Viridia scanner", viridia_events: "Viridia change detection", viridia_portfolio: "Viridia portfolio calculation", viridia_regime: "Viridia market regime", glossary: "Viridia reference", user_data: "Your data" })[c.kind]}{c.asOf ? ` · ${c.asOf}` : ""}</p>
           {c.detail && <p className="mt-1 leading-snug text-fg-2">{c.detail}</p>}

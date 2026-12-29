@@ -44,10 +44,10 @@ export function WaveCounts({ data, glances, asOf }: {
       </div>
 
       {!data || !set ? (
-        <p className="px-5 py-6 text-[13.5px] text-fg-3">Appears once daily bars are stored.</p>
+        <p className="px-4 py-6 text-[13px] text-fg-3">Appears once daily bars are stored.</p>
       ) : (
         <div className="flex flex-col">
-          <p className="border-b border-line px-5 py-3.5 text-[13px] leading-relaxed text-fg-2">
+          <p className="border-b border-line px-4 py-3.5 text-[13px] leading-relaxed text-fg-2">
             {set.anchor ? (
               <>
                 Counts ending at the latest {DEGREE_LABEL[deg].toLowerCase()} swing {set.anchor.type},{" "}
@@ -59,7 +59,7 @@ export function WaveCounts({ data, glances, asOf }: {
           </p>
 
           {set.candidates.length === 0 && set.anchor && (
-            <p className="px-5 py-6 text-[13.5px] text-fg-2">
+            <p className="px-4 py-6 text-[13px] text-fg-2">
               No labeling of the recent {DEGREE_LABEL[deg].toLowerCase()} swings satisfies every rule. The structure may still be forming,
               or may be a combination pattern, which the engine does not yet evaluate.
             </p>
@@ -71,13 +71,13 @@ export function WaveCounts({ data, glances, asOf }: {
             ))}
           </ul>
           {set.candidates.length > SHOWN && (
-            <button className="border-t border-line px-5 py-2.5 text-left text-[13px] text-brand hover:bg-hover" onClick={() => setAll((v) => !v)} aria-expanded={all}>
+            <button className="border-t border-line px-4 py-2.5 text-left text-[13px] text-brand hover:bg-hover" onClick={() => setAll((v) => !v)} aria-expanded={all}>
               {all ? "Show the top five" : `View all ${set.candidates.length}${set.truncated ? "+" : ""} candidates`}
             </button>
           )}
 
           {set.eliminatedBy.length > 0 && (
-            <details className="border-t border-line px-5 py-3.5 text-[12.5px] text-fg-2">
+            <details className="border-t border-line px-4 py-3.5 text-[12.5px] text-fg-2">
               <summary className="cursor-pointer text-fg-3">Hard-rule evidence: why {set.eliminated.toLocaleString("en-US")} labelings were eliminated</summary>
               <ul className="mt-2 flex flex-col gap-1.5">
                 {set.eliminatedBy.map((e) => (
@@ -102,9 +102,9 @@ function CountRow({ c, rank, open, onToggle }: { c: ClientCandidate; rank: numbe
   const nextText = c.complete ? `Pattern complete; next move ${c.next.direction}` : `Wave ${c.next.label} in progress ${arrow}`;
   return (
     <li>
-      <button onClick={onToggle} aria-expanded={open} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-3.5 text-left hover:bg-hover">
+      <button onClick={onToggle} aria-expanded={open} className="flex w-full flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-3.5 text-left hover:bg-hover">
         {c.score != null ? (
-          <span className="num w-8 shrink-0 text-[14px] font-[650]" title={`Pattern Confidence ${c.score}: ${BAND_LABEL[band(c.score)]}`}>{c.score}</span>
+          <span className="num w-8 shrink-0 text-[14px] font-[560]" title={`Pattern Confidence ${c.score}: ${BAND_LABEL[band(c.score)]}`}>{c.score}</span>
         ) : <span className={`dot ${c.direction === "up" ? "bg-pos" : "bg-neg"}`} aria-hidden />}
         <span className="min-w-[150px] text-[14px] font-medium">
           {rank === 0 && <span className="chip acc mr-2 align-[1px]">Preferred</span>}
@@ -119,7 +119,7 @@ function CountRow({ c, rank, open, onToggle }: { c: ClientCandidate; rank: numbe
         </span>
       </button>
       {open && (
-        <div className="grid gap-4 bg-panel-2 px-5 py-4 text-[12.5px] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid gap-4 bg-panel-2 px-4 py-3.5 text-[12.5px] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div>
             <div className="label mb-1.5">Labeled points</div>
             <table className="num w-full">

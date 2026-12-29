@@ -57,39 +57,39 @@ export default async function FibonacciPage({ searchParams }: { searchParams: Pr
       />
 
       <section className="card">
-        <form action="/analysis/fibonacci" className="flex flex-wrap items-end gap-3 border-b border-line px-5 py-4">
+        <form action="/analysis/fibonacci" className="flex flex-wrap items-end gap-3 border-b border-line px-4 py-3.5">
           <Select name="dist" label="Distance from close" value={dist} options={DIST} />
           <Select name="side" label="Zone" value={side} options={SIDE} />
           <Select name="dv" label="Dollar volume" value={dv} options={DV} />
           <button type="submit" className="btn pri">Apply</button>
         </form>
-        <div className="flex flex-wrap items-center gap-3 px-5 py-3 text-[13px]">
+        <div className="flex flex-wrap items-center gap-3 px-4 py-3 text-[13px]">
           <span className="num font-medium">{rows.length} securities</span>
           <span className="text-fg-3">strongest daily zone per security, strongest first</span>
         </div>
         {error ? (
-          <p className="px-5 py-10 text-center text-fg-2">Could not load zones: {error.message}</p>
+          <p className="px-4 py-10 text-center text-fg-2">Could not load zones: {error.message}</p>
         ) : rows.length === 0 ? (
-          <p className="px-5 py-10 text-center text-fg-2">No securities have a qualifying zone this close to price. Widen the distance, or check back after the analysis cache refreshes.</p>
+          <p className="px-4 py-10 text-center text-fg-2">No securities have a qualifying zone this close to price. Widen the distance, or check back after the analysis cache refreshes.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-[13.5px]">
+            <table className="w-full min-w-[760px] text-[13px]">
               <thead>
                 <tr className="border-y border-line text-left text-[12px] text-fg-3">
-                  <th className="px-5 py-2.5 font-medium">Security</th>
+                  <th className="px-4 py-2.5 font-medium">Security</th>
                   <th className="px-3 py-2.5 text-right font-medium">Close</th>
                   <th className="px-3 py-2.5 text-right font-medium">Zone</th>
                   <th className="px-3 py-2.5 text-right font-medium">Distance</th>
                   <th className="px-3 py-2.5 text-right font-medium">Relationships</th>
                   <th className="px-3 py-2.5 font-medium">Degrees</th>
                   <th className="px-3 py-2.5 text-right font-medium">Strength</th>
-                  <th className="px-5 py-2.5 text-right font-medium">Dollar vol, 20d</th>
+                  <th className="px-4 py-2.5 text-right font-medium">Dollar vol, 20d</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {rows.map((r) => (
                   <tr key={r.symbol} className="hover:bg-hover">
-                    <td className="px-5 py-2.5">
+                    <td className="px-4 py-2.5">
                       <Link href={stockHref(r.symbol)} className="flex items-baseline gap-2.5">
                         <span className="tk w-14">{r.symbol}</span>
                         <span className="max-w-[260px] truncate text-fg-2">{r.name}</span>
@@ -104,7 +104,7 @@ export default async function FibonacciPage({ searchParams }: { searchParams: Pr
                     <td className="num px-3 py-2.5 text-right">{r.relationships}</td>
                     <td className="px-3 py-2.5 text-fg-2">{r.degrees.map((d) => DEGREE_LABEL[d]).join(", ")}</td>
                     <td className="num px-3 py-2.5 text-right font-medium">{r.strength}</td>
-                    <td className="num px-5 py-2.5 text-right text-fg-2">{fmtDollars(r.adv20)}</td>
+                    <td className="num px-4 py-2.5 text-right text-fg-2">{fmtDollars(r.adv20)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -117,21 +117,21 @@ export default async function FibonacciPage({ searchParams }: { searchParams: Pr
       <section className="card">
         <div className="card-h"><h2 className="card-t">Relationships the engine measures</h2></div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-[13.5px]">
+          <table className="w-full min-w-[640px] text-[13px]">
             <thead>
               <tr className="border-b border-line text-left text-[12px] text-fg-3">
-                <th className="px-5 py-2.5 font-medium">Wave</th><th className="px-3 py-2.5 font-medium">Relationship</th>
-                <th className="px-3 py-2.5 font-medium">Kind</th><th className="px-5 py-2.5 font-medium">Source</th>
+                <th className="px-4 py-2.5 font-medium">Wave</th><th className="px-3 py-2.5 font-medium">Relationship</th>
+                <th className="px-3 py-2.5 font-medium">Kind</th><th className="px-4 py-2.5 font-medium">Source</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {RELATIONSHIPS.map(([w, rel, kind, src], i) => (
-                <tr key={i}><td className="px-5 py-2.5 font-medium">{w}</td><td className="px-3 py-2.5 text-fg-2">{rel}</td><td className="px-3 py-2.5 text-fg-2">{kind}</td><td className="px-5 py-2.5 text-fg-3">{src}</td></tr>
+                <tr key={i}><td className="px-4 py-2.5 font-medium">{w}</td><td className="px-3 py-2.5 text-fg-2">{rel}</td><td className="px-3 py-2.5 text-fg-2">{kind}</td><td className="px-4 py-2.5 text-fg-3">{src}</td></tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="border-t border-line px-5 py-4 text-[12.5px] leading-relaxed text-fg-3">
+        <p className="border-t border-line px-4 py-3.5 text-[12.5px] leading-relaxed text-fg-3">
           Targets a hard rule forbids are dropped (for example, a wave 4 level inside wave 1&apos;s territory). Levels price has already
           traded through are not used for zones. Sources: Prechter, <i>Learn the Essentials of the Elliott Wave Principle</i>; EWI,
           <i> Basics of the Elliott Wave Principle</i>; Frost &amp; Prechter, <i>Elliott Wave Principle</i> (EWP); Elliott Wave Forecast (EWF).

@@ -61,17 +61,17 @@ export function AskChat({ session, context, contextLabel, compact = false, onCit
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className={`min-h-0 flex-1 overflow-y-auto ${compact ? "px-4" : "px-6 lg:px-10"}`}>
+      <div className={`min-h-0 flex-1 overflow-y-auto ${compact ? "px-4" : "px-4 lg:px-10"}`}>
         {!turns.length && !pending ? (
           <div className={`mx-auto flex max-w-[760px] flex-col ${compact ? "py-6" : "py-14"}`}>
             <p className="f-eyebrow text-brand">Ask Viridia</p>
-            <h1 className={`${compact ? "text-[28px]" : "f-heading"} gradient-text mt-3`}>Your AI financial research copilot.</h1>
-            <p className="mt-3 max-w-[600px] text-[15px] font-[300] leading-relaxed text-fg-2">Ask about markets, companies, portfolios, financial concepts, or Viridia&apos;s analysis. Answers are built from Viridia&apos;s data first, with sources, and say plainly when data isn&apos;t available.</p>
+            <h1 className={`${compact ? "text-[24px]" : "f-heading"} gradient-text mt-3`}>Your AI financial research copilot.</h1>
+            <p className="mt-3 max-w-[600px] text-[14px] font-[300] leading-relaxed text-fg-2">Ask about markets, companies, portfolios, financial concepts, or Viridia&apos;s analysis. Answers are built from Viridia&apos;s data first, with sources, and say plainly when data isn&apos;t available.</p>
             <div className={`mt-8 grid gap-2 ${compact ? "" : "sm:grid-cols-2 lg:grid-cols-3"}`}>
               {HOME.map((h) => (
                 <button key={h.title} onClick={() => ask(h.q)} className="group rounded-[12px] border border-line bg-panel px-4 py-3 text-left transition-colors hover:border-brand">
                   <p className="f-label text-fg-3">{h.title}</p>
-                  <p className="mt-1 flex items-center gap-2 text-[14.5px]"><span className="flex-1">&ldquo;{h.q}&rdquo;</span><span className="f-arrow h-6 w-6">→</span></p>
+                  <p className="mt-1 flex items-center gap-2 text-[13.5px]"><span className="flex-1">&ldquo;{h.q}&rdquo;</span><span className="f-arrow h-6 w-6">→</span></p>
                 </button>
               ))}
             </div>
@@ -86,7 +86,7 @@ export function AskChat({ session, context, contextLabel, compact = false, onCit
               <div className="flex flex-col gap-4">
                 {pending.status && <p className="flex items-center gap-2 font-mono text-[12px] text-fg-3 font-medium"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />{pending.status}</p>}
                 {pending.blocks.map((b, j) => <BlockView key={j} b={b} />)}
-                {pending.text && <p className="rounded-[10px] border border-dashed border-line-2 px-4 py-3 text-[14.5px] leading-relaxed">{pending.text}</p>}
+                {pending.text && <p className="rounded-[10px] border border-dashed border-line-2 px-4 py-3 text-[13.5px] leading-relaxed">{pending.text}</p>}
               </div>
             )}
             {error && <p className="text-[13px] text-neg" role="alert">{error}</p>}
@@ -96,7 +96,7 @@ export function AskChat({ session, context, contextLabel, compact = false, onCit
         )}
       </div>
 
-      <form className={`border-t border-line bg-panel ${compact ? "px-3 py-3" : "px-6 py-4 lg:px-10"}`} onSubmit={(e) => { e.preventDefault(); ask(q); }}>
+      <form className={`border-t border-line bg-panel ${compact ? "px-3 py-3" : "px-4 py-4 lg:px-10"}`} onSubmit={(e) => { e.preventDefault(); ask(q); }}>
         <div className="relative mx-auto max-w-[860px]">
           {slashOpen && (
             <ul className="absolute bottom-full left-0 z-10 mb-2 w-[340px] rounded-[12px] border border-line bg-panel p-1.5" style={{ boxShadow: "var(--shadow-lg)" }}>
@@ -110,7 +110,7 @@ export function AskChat({ session, context, contextLabel, compact = false, onCit
           <div className="rounded-[14px] border border-line-2 bg-bg px-3 pb-2 pt-2.5 focus-within:border-brand">
             <textarea ref={inputRef} rows={compact ? 2 : 2} value={q} onChange={(e) => setQ(e.target.value)} aria-label="Ask Viridia"
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(q); } }}
-              placeholder="Ask Viridia anything about markets, companies, portfolios, or finance…" className="w-full resize-none bg-transparent text-[15px] outline-none placeholder:text-fg-3" />
+              placeholder="Ask Viridia anything about markets, companies, portfolios, or finance…" className="w-full resize-none bg-transparent text-[14px] outline-none placeholder:text-fg-3" />
             <div className="mt-1 flex flex-wrap items-center gap-2">
               {contextLabel && (
                 <button type="button" onClick={() => setUseCtx((v) => !v)} aria-pressed={useCtx} title="Use what this page is showing as context"
@@ -143,7 +143,7 @@ function Question({ q, audience }: { q: string; audience: Audience }) {
     <div className="flex items-start gap-3">
       <span className="mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-hover font-mono text-[10px] text-fg-2">YOU</span>
       <div>
-        <p className="text-[17px] font-[500] leading-snug">{q}</p>
+        <p className="text-[15px] font-[480] leading-snug">{q}</p>
         {audience !== "professional" && <p className="mt-0.5 font-mono text-[12px] text-fg-3 font-medium">Explained as {AUDIENCE_LABEL[audience]}</p>}
       </div>
     </div>
@@ -162,7 +162,7 @@ function AnswerView({ a, compact, onAsk, onWatch, onCite, activeCite, onClient }
       <span className="mt-1 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[var(--near-black)]"><ViridiaMark size={15} className="text-emerald" /></span>
       <div className="flex min-w-0 flex-1 flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-[13px] font-[600] text-fg-2">{a.title}</h2>
+          <h2 className="text-[13px] font-[560] text-fg-2">{a.title}</h2>
           <EvidenceBadge ev={a.evidence} />
           {a.intent !== "WATCHLIST_ACTION" && <button className="ml-auto font-mono text-[12px] text-brand hover:underline font-medium" onClick={onClient}>Explain to client</button>}
         </div>

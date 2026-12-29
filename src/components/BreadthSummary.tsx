@@ -19,14 +19,14 @@ export function BreadthSummary({ b }: { b: Breadth }) {
         </div>
         <span className="card-s ml-auto">As of close {fmtDate(b.as_of)}</span>
       </div>
-      <div className="grid gap-8 px-5 py-5 lg:grid-cols-[1fr_1.1fr]">
+      <div className="grid gap-8 px-4 py-3.5 lg:grid-cols-[1fr_1.1fr]">
         {ready ? (
           <div>
             <div className="grid grid-cols-3 gap-6">
               {rows.map(([k, n, c]) => (
                 <div key={k}>
                   <div className="flex items-center gap-2 text-[13px] text-fg-2"><span className="dot" style={{ background: c }} />{k}</div>
-                  <div className="num mt-1 text-[30px] font-[620] tracking-[-0.03em]">{fmtInt(n)}</div>
+                  <div className="num mt-1 text-[26px] font-[560] tracking-[-0.03em]">{fmtInt(n)}</div>
                   <div className="num text-[12.5px] text-fg-3">{((n / total) * 100).toFixed(0)}%</div>
                 </div>
               ))}
@@ -37,8 +37,8 @@ export function BreadthSummary({ b }: { b: Breadth }) {
           </div>
         ) : (
           <div className="flex flex-col justify-center gap-2">
-            <div className="text-[15px] font-medium">Trend classification needs 200 sessions of history</div>
-            <p className="text-[13.5px] text-fg-2">
+            <div className="text-[14px] font-medium">Trend classification needs 200 sessions of history</div>
+            <p className="text-[13px] text-fg-2">
               Securities with less history aren&apos;t classified yet; the measures on the right use the history available.
             </p>
           </div>
@@ -59,7 +59,7 @@ function Stat({ k, v, sub }: { k: string; v: string; sub: string }) {
   return (
     <div>
       <dt className="text-[13px] text-fg-2">{k}</dt>
-      <dd className="num mt-0.5 text-[20px] font-[600] tracking-[-0.02em]">{v}</dd>
+      <dd className="num mt-0.5 text-[18px] font-[560] tracking-[-0.02em]">{v}</dd>
       <dd className="text-[12.5px] text-fg-3">{sub}</dd>
     </div>
   );
