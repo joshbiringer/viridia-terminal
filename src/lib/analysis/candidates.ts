@@ -9,15 +9,24 @@ import { DEGREES, type Degree, type PivotBar, type Timeframe } from "@engine/piv
 import { RULEBOOK } from "@engine/rules";
 import { PERSONALITY, band, decodeFactors, type ConfidenceBand } from "@engine/rank";
 import { GLANCE_DEGREES, glanceOf, type Glance } from "@engine/glance";
-import { SETUP_LABEL, setupOf, setupVerdict, type Setup, type SetupKind } from "@engine/setup";
+import { SETUP_LABEL, setupOf, setupVerdict, type Setup as EngineSetup, type SetupKind } from "@engine/setup";
+
+/** Sent to the browser, so it carries no engine version. */
+export type Setup = Omit<EngineSetup, "version">;
 
 export { ANALYSIS_VERSION, CANDIDATES_VERSION, PATTERN_LABEL, GLANCE_DEGREES, SETUP_LABEL };
-export type { CandidatePattern, ConfluenceZone, Glance, ConfidenceBand, Setup, SetupKind };
+export type { CandidatePattern, ConfluenceZone, Glance, ConfidenceBand, SetupKind };
 
 export type Setups = Record<Degree, Setup | null>;
 /** The preferred count's setup at every degree (engine setup.ts), from the stored compact counts. */
 export function setupsOf(sets: Partial<Record<Degree, CompactCandidateSet | null>>, fib: { close: number; zones: ConfluenceZone[] } | null): Setups {
-  return Object.fromEntries(DEGREES.map((d) => [d, setupOf(sets[d], d, fib?.close ?? null, fib?.zones ?? [])])) as Setups;
+  return Object.fromEntries(DEGREES.map((d) => {
+    const setup = setupOf(sets[d], d, fib?.close ?? null, fib?.zones ?? []);
+    if (!setup) return [d, null];
+    const { version: _engine, ...rest } = setup;
+    void _engine;
+    return [d, rest];
+  })) as Setups;
 }
 
 /** Why the preferred count defines no setup, per degree (null where it does). */

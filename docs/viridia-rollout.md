@@ -912,7 +912,7 @@ The brief asked the product to show the sophistication the engine already has. O
 - **`/system`** (admins only) now lists every engine version. Versions are gone from the security page, wave counts, chart footer, rulebook, track record and the `/api/bars` response.
 - **Data and methodology:** visitors see sources, update times, method and limitations. Admins also see the market-data and analysis cards.
 - **`/api/health/engine`** answers 404 unless the caller is an admin.
-- **Migration 0048** makes the matching database functions admin-only.
+- **Migration 0048** (applied 2026-12-29) makes the matching database functions admin-only.
 - **Still public on purpose:** backtest results and their caveats, price dates and known limitations.
 
 ## Original wording (2026-12-29)
